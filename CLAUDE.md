@@ -1,0 +1,137 @@
+# CLAUDE.md — JamiiLite 5G
+
+Faili hili ni "kumbukumbu" ya project. Linasomwa kiotomatiki mwanzoni mwa kila session. Ni chanzo kikuu cha ukweli kuhusu project hii: lisome kwanza, liamini, na liweke likiwa sahihi.
+
+## 🔒 SHERIA ZA KUDUMU (Claude: soma na fuata hizi kila session)
+
+### A. Mwanzo wa session
+- Soma faili hili lote kabla ya kufanya kitu chochote.
+- Kama sehemu zilizo chini bado zina [placeholders]: project hii haijaandikiwa bado. Chunguza code (folders, package.json/requirements, config files), jaza kila sehemu, commit na push, kisha nieleze kwa ufupi ulichojaza.
+- Kama faili tayari limejazwa: nieleze kwa mistari 3-5 hali ilivyo sasa na hatua inayofuata, kisha niulize tuanze na nini. Usianze kazi kabla sijajibu.
+- Usisome files nyingi bila sababu. Soma tu zinazohitajika kwa kazi iliyopo, ili kuokoa token.
+
+### B. Wakati wa kazi
+- Fuata Maamuzi muhimu na Conventions zilizo hapa chini. Usizijadili upya bila sababu.
+- Ukitaka kufanya kitu kinachopingana na faili hili, niulize kwanza.
+- Kabla ya mabadiliko makubwa (kufuta files, kubadilisha database schema, kubadilisha stack, ku-install dependencies mpya), nieleze mpango kwa ufupi na usubiri nikubali.
+- Kazi ikiwa na hatua nyingi, fanya hatua moja baada ya nyingine na uthibitishe kila moja inafanya kazi.
+- Majibu yawe mafupi na ya moja kwa moja. Usirudie code nzima kama umebadilisha mistari michache tu.
+
+### C. Ku-update faili hili (kiotomatiki)
+- Kila unapokamilisha kazi kamili (feature, bug fix, refactor, au badiliko la muundo), update faili hili KABLA ya ku-commit, na mabadiliko yake yaingie kwenye commit ile ile.
+- Sehemu za ku-update:
+  - Hali ilivyo sasa: ongeza kilichokamilika, ondoa kilichopitwa na wakati.
+  - Hatua zinazofuata: futa zilizokamilika, ongeza mpya, panga kwa kipaumbele.
+  - Maamuzi muhimu: ongeza uamuzi mpya pamoja na sababu (mstari mmoja).
+  - Bugs zinazojulikana: ongeza mpya, futa zilizotatuliwa.
+  - Stack / Muundo / Commands / Env vars: ikiwa zimebadilika.
+- Usi-update kwa kila badiliko dogo (typo, mstari mmoja). Ni kwa kila kazi iliyokamilika tu.
+- Nikisema "tumemaliza", fanya update ya mwisho, commit, push, kisha nionyeshe kwa ufupi ulichobadilisha.
+
+### D. Ubora wa faili hili
+- Andika hali ya sasa tu, sio historia ("leo tulifanya…" hapana).
+- Lisizidi mistari ~200. Likikaribia, fupisha na ondoa maelezo yaliyopitwa na wakati.
+- Usiguse sehemu ambazo hazijabadilika.
+- KAMWE usiweke password, API keys, tokens, au data binafsi humu.
+
+### E. Git
+- Commit messages ziwe wazi, kwa mfano: `feat: ongeza login ya Google`, `fix: rekebisha hesabu ya bei`.
+- Usi-push kwenye main moja kwa moja kama project inatumia branches. Angalia sehemu ya Conventions.
+- Usi-commit .env au files zenye siri.
+
+## 📌 Project ni nini
+JamiiLite 5G (wifi.jamiitek.co.tz) ni SaaS ya Tanzania kwa wamiliki wa WiFi hotspot wenye router ya MikroTik. Wateja wao wananunua vifurushi kwa simu (Pesapal) kwenye ukurasa wa hotspot, wanaunganishwa na kukatwa wenyewe muda ukiisha. Mmiliki anaona mauzo, vocha na salio kwenye dashboard, na analipa ada ya mwezi (siku za bure kwanza).
+
+## 🛠️ Tech stack
+- Lugha: Python 3.13, HTML/CSS/JS (bila framework ya frontend)
+- Frontend: Django templates, CSS na JS za kawaida (`static/`, `ui/static/ui/`)
+- Backend: Django 5.2, gunicorn (gthread), whitenoise (Brotli)
+- Database: Supabase Postgres (session pooler, port 5432; region us-east-1)
+- Faili (logo, media): Supabase Storage kupitia django-storages S3
+- Auth: Django auth (mmiliki = User + `core.Owner`; Super Admin = superuser)
+- Hosting / Deploy: Render (service `jamiilite`, region virginia, Blueprint `render.yaml`), Cloudflare mbele ya domain
+- Huduma za nje: Pesapal (Airtel Money, Mixx by Yas, Visa, Amex), Sentry (si lazima), RouterOS ya MikroTik (7.15+)
+- PDF: reportlab (vocha), Playwright (mwongozo `docs/guide/build.py`, nje ya production tu)
+
+## 📁 Muundo wa project
+- `config/` — settings, urls, wsgi, test runner (majaribio yanaendeshwa kwa Kiswahili kama msingi)
+- `core/` — models kuu (Owner, Router, Package, PlatformConfig), `config.py` (mipangilio iliyohifadhiwa kwenye cache), healthz
+- `dashboard/` — dashboard ya mmiliki: routers, vifurushi, vocha (PDF), mauzo, salio, usajili, signup/login
+- `portal/` — ukurasa wa hotspot kwa wateja (`/p/<router>/`): vifurushi, malipo, vocha
+- `billing/` — malipo (Pesapal), vocha, salio/kutoa pesa, usajili wa mmiliki
+- `radius/` — mstari wa usanidi wa MikroTik (`routeros.py`), check-in za router, usawazishaji wa vocha
+- `control/` — Super Admin (`/control/`): wamiliki, kutoa pesa, routers, mipangilio ya jukwaa, tangazo
+- `pages/` — website ya nje: mwanzo, mahitaji, mwongozo, makala, masharti/faragha, SEO, sitemap
+- `ui/` — base ya app, middleware za lugha/cache, template tags (`icon`, `flag`, `lang_href`), app.css/auth.css
+- `locale/en`, `locale/sw` — tafsiri (msgid ni Kiswahili; sw ni nakala ya utambulisho)
+- `static/` — css, js, fonts, img, `docs/` (PDF za mwongozo)
+- `deploy/` — chaguo la GCP kwa RADIUS (si lazima); `docs/DEPLOY.md` — maelekezo ya deploy
+
+## ▶️ Jinsi ya ku-run
+```
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+DEBUG=True DATABASE_URL=sqlite:////tmp/jamii.sqlite3 DB_SSL_REQUIRE=False .venv/bin/python manage.py migrate
+DEBUG=True DATABASE_URL=sqlite:////tmp/jamii.sqlite3 DB_SSL_REQUIRE=False .venv/bin/python manage.py runserver
+DEBUG=True DATABASE_URL=sqlite:////tmp/jamii.sqlite3 DB_SSL_REQUIRE=False .venv/bin/python manage.py test
+```
+- Build ya Render: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py ensure_superuser`
+- Mwongozo PDF: `python docs/guide/build.py` (inahitaji Playwright + Chromium)
+
+## 🔑 Environment variables
+Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git). Mfano kamili: `.env.example`.
+- `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`: msingi wa Django
+- `DATABASE_URL`, `DB_SSL_REQUIRE`, `DB_CONN_MAX_AGE`: Supabase Postgres
+- `SUPABASE_PROJECT_REF`, `SUPABASE_STORAGE_BUCKET`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`, `SUPABASE_S3_REGION`: hifadhi ya faili
+- `PAYMENT_PROVIDER`, `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET`, `PESAPAL_ENV`, `PESAPAL_IPN_ID`, `ALLOW_SANDBOX_PAYMENTS`: malipo
+- `JAMIILITE_PUBLIC_URL`, `JAMIILITE_AUTH_MODE` (local), `JAMIILITE_CHECKIN_SECONDS`, `JAMIILITE_HOTSPOT_INTERFACE`, `JAMIILITE_WALLED_GARDEN_EXTRA`: routers
+- `JAMIILITE_MONTHLY_FEE`, `JAMIILITE_TRIAL_DAYS`, `JAMIILITE_MIN_WITHDRAWAL`, `JAMIILITE_SALE_FEE_PERCENT`, `JAMIILITE_WHATSAPP_NUMBER`: biashara (control › mipangilio inazishinda)
+- `JAMIILITE_PAYMENT_METHODS`, `JAMIILITE_VOUCHER_SITE`, `JAMIILITE_CONTACT_EMAIL`: maandishi kwa wateja
+- `JAMIILITE_CACHE_PAGES`, `JAMIILITE_CACHE_DIR`: cache ya kurasa za nje
+- `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`: Super Admin wa kwanza (`ensure_superuser`)
+- `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`: makosa kwa email
+- `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: SEO
+- `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
+
+## 🧭 Maamuzi muhimu
+- Routers zinahifadhi vocha zenyewe (`JAMIILITE_AUTH_MODE=local`), kwa sababu hakuna VPS/RADIUS server inayohitajika.
+- Mstari mmoja wa usanidi unatengeneza hotspot wenyewe, kwa sababu wamiliki si mafundi (hakuna "Hotspot Setup" ya mkono).
+- Kiingereza ni lugha ya msingi, Kiswahili kwa `?lang=sw` au cookie, kwa sababu ya SEO na wateja wa nje.
+- msgid ni Kiswahili na `locale/sw` ni nakala ya utambulisho, kwa sababu bila hiyo Kiswahili kinaonyesha Kiingereza.
+- Kurasa za nje zinahifadhiwa (FileBasedCache, dakika 10) na hazina CSRF, kwa sababu Render Free ina CPU ndogo.
+- Pesapal pekee ndiyo njia ya malipo, kwa sababu ina Airtel, Mixx na kadi (si M-Pesa wala HaloPesa).
+- Ukurasa wa hotspot hauna picha nzito, kwa sababu unafunguliwa kabla mteja hajaunganishwa.
+- "Maarufu" inatoka kwenye mauzo halisi tu (siku 30, ≥3), na hakuna alama za punguzo.
+- Tangazo la Super Admin ni la dhahabu; mtindo (utepe au fremu) unachaguliwa kwenye control.
+
+## 📐 Conventions
+- Naming: snake_case (Python), majina ya URL/views kwa Kiswahili (mfano `mahitaji`, `vifurushi`).
+- Mtindo wa code: Django ya kawaida, templates + CSS/JS ndogo bila build step; comments kwa Kiswahili.
+- Lugha ya UI: Kiingereza kwanza, Kiswahili kamili; kila neno jipya liongezwe kwenye `locale/en` na `locale/sw` (polib).
+- Git workflow: kazi kwenye branch ya Claude, kisha PR kwenda `main`; mmiliki ndiye anayemerge.
+- Majaribio: `manage.py test` lazima yapite kabla ya push; kila kipengele kipya kipate jaribio.
+- Epuka: siri kwenye code au chat, force-push, kubadilisha muundo bila kuonyesha picha (screenshot) kwanza.
+
+## ✅ Hali ilivyo sasa
+Imekamilika:
+- Website ya nje (usiku navy, router hero, skyline), SEO, makala, sitemap, picha ya link (og.jpg)
+- Dashboard ya mmiliki, vocha PDF, usajili (siku za bure kutoka control), mwongozo PDF wa kuunganisha
+- Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
+- Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
+- Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
+
+Inaendelea:
+- Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
+
+## 🐛 Bugs zinazojulikana
+- Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
+- Ukurasa wa Mwongozo (`/mwongozo/`) bado una hatua ya "Hotspot Setup" isiyohitajika; haufanani na PDF.
+- Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
+
+## 🎯 Hatua zinazofuata (kwa kipaumbele)
+1. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
+2. Jaribio la malipo halisi kwa Airtel Money na Mixx
+3. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
+4. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
+5. Backup za kila wiki na Sentry
+
+Ilisasishwa mwisho: 2026-12-10 (Claude ataisasisha kila update).
