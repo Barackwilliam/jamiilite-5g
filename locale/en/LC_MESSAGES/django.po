@@ -4378,3 +4378,71 @@ msgstr "8 simple steps. You can print it."
 
 msgid "Pakua mwongozo (PDF)"
 msgstr "Download the guide (PDF)"
+
+msgid "App ya Android"
+msgstr "Android app"
+
+msgid ""
+"Pakua app ya JamiiLite 5G kwa Android: ona mauzo, tengeneza vocha na simamia"
+" routers zako popote ulipo."
+msgstr ""
+"Download the JamiiLite 5G app for Android: see sales, create vouchers and "
+"manage your routers wherever you are."
+
+msgid "Biashara yako ya WiFi, mfukoni mwako"
+msgstr "Your WiFi business, in your pocket"
+
+msgid ""
+"Ona mauzo yanavyoingia, tengeneza vocha na uzishiriki kwa WhatsApp, na "
+"simamia routers zako bila kufungua kivinjari."
+msgstr ""
+"Watch sales come in, create vouchers and share them on WhatsApp, and manage "
+"your routers without opening a browser."
+
+msgid "Toleo %(version)s"
+msgstr "Version %(version)s"
+
+msgid "Pakua APK"
+msgstr "Download APK"
+
+msgid ""
+"App ni ya wamiliki wa WiFi waliojisajili. Ingia kwa namba ya simu na "
+"password ile ile ya website."
+msgstr ""
+"The app is for registered WiFi owners. Sign in with the same phone number "
+"and password as the website."
+
+msgid "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari."
+msgstr "The app is coming soon. For now, use the dashboard in your browser."
+
+msgid "Ingia kwenye dashboard"
+msgstr "Sign in to the dashboard"
+
+msgid "Jinsi ya kusakinisha"
+msgstr "How to install"
+
+msgid "Ruhusu kusakinisha"
+msgstr "Allow the install"
+
+msgid "Tumia namba ya simu na password ile ile unayotumia kwenye website."
+msgstr "Use the same phone number and password you use on the website."
+
+msgid ""
+"Fungua ukurasa huu kwenye simu yako ya Android na ubonyeze “Pakua APK”."
+msgstr "Open this page on your Android phone and tap “Download APK”."
+
+msgid ""
+"Fungua faili ulilopakua. Simu ikiuliza, ruhusu “Sakinisha app "
+"zisizojulikana” kwa kivinjari chako. Ukiona onyo la Play Protect, chagua "
+"“Sakinisha hata hivyo”: app haiko Play Store bado."
+msgstr ""
+"Open the file you downloaded. If your phone asks, allow “Install unknown "
+"apps” for your browser. If you see a Play Protect warning, choose “Install "
+"anyway”: the app is not on the Play Store yet."
+
+msgid ""
+"Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, "
+"bonyeza “Sasisha” na app itajisasisha."
+msgstr ""
+"New versions arrive inside the app itself: when it tells you there is a new "
+"version, tap “Update” and the app updates itself."

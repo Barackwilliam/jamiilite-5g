@@ -4382,3 +4382,72 @@ msgstr "Hatua 8 rahisi. Unaweza kuuchapisha."
 
 msgid "Pakua mwongozo (PDF)"
 msgstr "Pakua mwongozo (PDF)"
+
+msgid "App ya Android"
+msgstr "App ya Android"
+
+msgid ""
+"Pakua app ya JamiiLite 5G kwa Android: ona mauzo, tengeneza vocha na simamia"
+" routers zako popote ulipo."
+msgstr ""
+"Pakua app ya JamiiLite 5G kwa Android: ona mauzo, tengeneza vocha na simamia"
+" routers zako popote ulipo."
+
+msgid "Biashara yako ya WiFi, mfukoni mwako"
+msgstr "Biashara yako ya WiFi, mfukoni mwako"
+
+msgid ""
+"Ona mauzo yanavyoingia, tengeneza vocha na uzishiriki kwa WhatsApp, na "
+"simamia routers zako bila kufungua kivinjari."
+msgstr ""
+"Ona mauzo yanavyoingia, tengeneza vocha na uzishiriki kwa WhatsApp, na "
+"simamia routers zako bila kufungua kivinjari."
+
+msgid "Toleo %(version)s"
+msgstr "Toleo %(version)s"
+
+msgid "Pakua APK"
+msgstr "Pakua APK"
+
+msgid ""
+"App ni ya wamiliki wa WiFi waliojisajili. Ingia kwa namba ya simu na "
+"password ile ile ya website."
+msgstr ""
+"App ni ya wamiliki wa WiFi waliojisajili. Ingia kwa namba ya simu na "
+"password ile ile ya website."
+
+msgid "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari."
+msgstr "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari."
+
+msgid "Ingia kwenye dashboard"
+msgstr "Ingia kwenye dashboard"
+
+msgid "Jinsi ya kusakinisha"
+msgstr "Jinsi ya kusakinisha"
+
+msgid "Ruhusu kusakinisha"
+msgstr "Ruhusu kusakinisha"
+
+msgid "Tumia namba ya simu na password ile ile unayotumia kwenye website."
+msgstr "Tumia namba ya simu na password ile ile unayotumia kwenye website."
+
+msgid ""
+"Fungua ukurasa huu kwenye simu yako ya Android na ubonyeze “Pakua APK”."
+msgstr ""
+"Fungua ukurasa huu kwenye simu yako ya Android na ubonyeze “Pakua APK”."
+
+msgid ""
+"Fungua faili ulilopakua. Simu ikiuliza, ruhusu “Sakinisha app "
+"zisizojulikana” kwa kivinjari chako. Ukiona onyo la Play Protect, chagua "
+"“Sakinisha hata hivyo”: app haiko Play Store bado."
+msgstr ""
+"Fungua faili ulilopakua. Simu ikiuliza, ruhusu “Sakinisha app "
+"zisizojulikana” kwa kivinjari chako. Ukiona onyo la Play Protect, chagua "
+"“Sakinisha hata hivyo”: app haiko Play Store bado."
+
+msgid ""
+"Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, "
+"bonyeza “Sasisha” na app itajisasisha."
+msgstr ""
+"Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, "
+"bonyeza “Sasisha” na app itajisasisha."

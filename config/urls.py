@@ -23,6 +23,7 @@ urlpatterns = [
     path("malipo/", include("billing.urls")),
     path("r/", include("radius.urls")),
     path("control/", include("control.urls")),
+    path("api/v1/", include("api.urls")),
     path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
     path("", include("ui.urls")),
     path("", include("dashboard.urls")),
