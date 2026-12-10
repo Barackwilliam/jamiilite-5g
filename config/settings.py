@@ -159,13 +159,15 @@ USE_TZ = True
 # --- API ya app ya simu ----------------------------------------------------------
 # Token pekee (header "Authorization: Token ..."): hakuna session wala CSRF kwenye /api/.
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.TokenAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["api.auth.ExpiringTokenAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "UNAUTHENTICATED_USER": None,
 }
 # Toleo la app ya Android: app inaliuliza ili kumwambia mmiliki apakue jipya.
+# Siku ambazo token ya app inadumu kabla mmiliki aingie tena.
+JAMIILITE_APP_TOKEN_DAYS = int(os.environ.get("JAMIILITE_APP_TOKEN_DAYS", "30"))
 JAMIILITE_APP_VERSION = os.environ.get("JAMIILITE_APP_VERSION", "")
 JAMIILITE_APP_MIN_VERSION = os.environ.get("JAMIILITE_APP_MIN_VERSION", "")
 JAMIILITE_APP_APK_URL = os.environ.get("JAMIILITE_APP_APK_URL", "")

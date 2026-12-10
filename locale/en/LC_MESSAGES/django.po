@@ -4446,3 +4446,9 @@ msgid ""
 msgstr ""
 "New versions arrive inside the app itself: when it tells you there is a new "
 "version, tap “Update” and the app updates itself."
+
+msgid "Muda wa kuingia umeisha. Ingia tena."
+msgstr "Your session has expired. Please sign in again."
+
+msgid "Password si sahihi."
+msgstr "Wrong password."

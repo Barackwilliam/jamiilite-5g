@@ -1,7 +1,7 @@
 # API ya app ya simu (v1)
 
 Kwa wamiliki wa WiFi pekee. Msingi: `https://wifi.jamiitek.co.tz/api/v1/`. JSON kila mahali.
-Kuingia: `POST auth/login/` kisha tuma `Authorization: Token <token>` kwenye kila ombi.
+Kuingia: `POST auth/login/` kisha tuma `Authorization: Token <token>` kwenye kila ombi. Token inaisha baada ya siku `JAMIILITE_APP_TOKEN_DAYS` (30): jibu ni 401, mmiliki aingie tena.
 Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lugha ya mmiliki.
 
 | Njia | Ombi | Jibu |
@@ -19,5 +19,5 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `GET vouchers/` · `POST vouchers/` | `{router, package, count}` (1–100) | makundi 20 ya karibuni · `{batch, codes, pdf_url}` · 402 usajili umeisha |
 | `GET vouchers/<batch>/pdf/` | – | PDF ya vocha (kwa token) |
 | `GET wallet/` | – | salio, kiasi cha chini cha kutoa, rekodi 30, maombi 10 ya kutoa |
-| `POST wallet/withdraw/` | `{amount, phone}` | ombi jipya na salio jipya |
+| `POST wallet/withdraw/` | `{amount, phone, password}` | ombi jipya na salio jipya · 400 `errors.password` · 429 baada ya majaribio 5 mabaya |
 | `GET app/version/` | bila kuingia | `{latest_version, latest_build, min_version, apk_url, size_bytes, download_page}`; chanzo ni `app/latest.json` kwenye Supabase Storage (Codemagic inaliandika) |

@@ -91,6 +91,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`: Super Admin wa kwanza (`ensure_superuser`)
 - `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`: makosa kwa email
 - `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: SEO
+- `JAMIILITE_APP_TOKEN_DAYS`: siku ambazo token ya app inadumu (30)
 - `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: hiari, zinashinda `app/latest.json` ya Supabase (dharura tu)
 - `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
 
@@ -108,6 +109,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - App inasambazwa kama APK kutoka website (Android tu) mpaka Play Store; ufunguo wa kusaini ukae Codemagic tu.
 - Codemagic inapakia APK na `app/latest.json` kwenye Supabase Storage; website na app zinasoma faili hilo, kwa sababu toleo jipya lisihitaji kubadilisha Render.
 - App inajisasisha yenyewe (inapakua APK na kufungua installer), kwa sababu wamiliki hawatarudi website kila toleo.
+- Token ya app inaisha (siku 30) na kutoa pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
 - Naming: snake_case (Python), majina ya URL/views kwa Kiswahili (mfano `mahitaji`, `vifurushi`).

@@ -4451,3 +4451,9 @@ msgid ""
 msgstr ""
 "Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, "
 "bonyeza “Sasisha” na app itajisasisha."
+
+msgid "Muda wa kuingia umeisha. Ingia tena."
+msgstr "Muda wa kuingia umeisha. Ingia tena."
+
+msgid "Password si sahihi."
+msgstr "Password si sahihi."
