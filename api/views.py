@@ -39,6 +39,8 @@ from radius import routeros
 from ui import ratelimit
 from ui.charts import daily_totals
 
+from .release import latest_release
+
 # Namba moja: majaribio 5 kwa dakika 15. IP moja: 30 kwa dakika 15 (sawa na dashboard).
 LOGIN_LIMITS = ((5, timedelta(minutes=15)), (30, timedelta(minutes=15)))
 
@@ -439,9 +441,15 @@ class AppVersionView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
+        release = latest_release()
+        apk_url = release.get("apk_url", "")
+        if apk_url.startswith("/"):
+            apk_url = request.build_absolute_uri(apk_url)
         return Response({
-            "latest_version": settings.JAMIILITE_APP_VERSION,
-            "min_version": settings.JAMIILITE_APP_MIN_VERSION,
-            "apk_url": settings.JAMIILITE_APP_APK_URL,
-            "download_page": request.build_absolute_uri("/app/"),
+            "latest_version": release.get("version", ""),
+            "latest_build": release.get("build", 0),
+            "min_version": release.get("min_version", ""),
+            "apk_url": apk_url,
+            "size_bytes": release.get("size_bytes", 0),
+            "download_page": request.build_absolute_uri(reverse("pages:app")),
         })

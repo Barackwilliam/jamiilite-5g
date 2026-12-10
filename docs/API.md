@@ -20,4 +20,4 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `GET vouchers/<batch>/pdf/` | – | PDF ya vocha (kwa token) |
 | `GET wallet/` | – | salio, kiasi cha chini cha kutoa, rekodi 30, maombi 10 ya kutoa |
 | `POST wallet/withdraw/` | `{amount, phone}` | ombi jipya na salio jipya |
-| `GET app/version/` | bila kuingia | `{latest_version, min_version, apk_url, download_page}` |
+| `GET app/version/` | bila kuingia | `{latest_version, latest_build, min_version, apk_url, size_bytes, download_page}`; chanzo ni `app/latest.json` kwenye Supabase Storage (Codemagic inaliandika) |

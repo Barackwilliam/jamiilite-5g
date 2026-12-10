@@ -1,0 +1,67 @@
+{% extends "pages/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "App ya Android" %} · JamiiLite 5G{% endblock %}
+{% block description %}{% translate "Pakua app ya JamiiLite 5G kwa Android: ona mauzo, tengeneza vocha na simamia routers zako popote ulipo." %}{% endblock %}
+
+{% block head %}
+<style>
+  .app-hero { display: grid; gap: 28px; align-items: center; }
+  .app-card { padding: 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-align: center; }
+  .app-icon { width: 84px; height: 84px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 24px; background: var(--grad); color: var(--brand-text); }
+  .app-card .btn { width: 100%; justify-content: center; margin-top: 16px; }
+  .app-meta { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+  .app-note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--brand-soft); color: var(--text); font-size: 0.95rem; text-align: left; }
+  @media (min-width: 820px) { .app-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap app-hero">
+    <div>
+      <p class="eyebrow">{% translate "App ya Android" %}</p>
+      <h1>{% translate "Biashara yako ya WiFi, mfukoni mwako" %}</h1>
+      <p class="lead">{% translate "Ona mauzo yanavyoingia, tengeneza vocha na uzishiriki kwa WhatsApp, na simamia routers zako bila kufungua kivinjari." %}</p>
+    </div>
+    <div class="app-card" id="pakua">
+      <div class="app-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 10.5a11 11 0 0 1 15 0"/><path d="M7.8 13.8a6.5 6.5 0 0 1 8.4 0"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h2>JamiiLite 5G</h2>
+      {% if release.apk_url %}
+        <p class="app-meta">{% blocktranslate with version=release.version %}Toleo {{ version }}{% endblocktranslate %}{% if release_size_mb %} · {{ release_size_mb }} MB{% endif %} · Android</p>
+        <a class="btn btn-primary" href="{{ release.apk_url }}" download>{% translate "Pakua APK" %}</a>
+        <p class="app-note">{% translate "App ni ya wamiliki wa WiFi waliojisajili. Ingia kwa namba ya simu na password ile ile ya website." %}</p>
+      {% else %}
+        <p class="app-meta">{% translate "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari." %}</p>
+        <a class="btn btn-primary" href="{% url 'dashboard:login' %}">{% translate "Ingia kwenye dashboard" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <h2 class="section-title left">{% translate "Jinsi ya kusakinisha" %}</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num">1</span>
+        <h3>{% translate "Pakua APK" %}</h3>
+        <p>{% translate "Fungua ukurasa huu kwenye simu yako ya Android na ubonyeze “Pakua APK”." %}</p>
+      </li>
+      <li class="step">
+        <span class="step-num">2</span>
+        <h3>{% translate "Ruhusu kusakinisha" %}</h3>
+        <p>{% translate "Fungua faili ulilopakua. Simu ikiuliza, ruhusu “Sakinisha app zisizojulikana” kwa kivinjari chako. Ukiona onyo la Play Protect, chagua “Sakinisha hata hivyo”: app haiko Play Store bado." %}</p>
+      </li>
+      <li class="step">
+        <span class="step-num">3</span>
+        <h3>{% translate "Ingia" %}</h3>
+        <p>{% translate "Tumia namba ya simu na password ile ile unayotumia kwenye website." %}</p>
+      </li>
+    </ol>
+    <p class="muted">{% translate "Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, bonyeza “Sasisha” na app itajisasisha." %}</p>
+  </div>
+</section>
+{% endblock %}

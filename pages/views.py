@@ -180,9 +180,25 @@ class ArticleDetail(SwahiliPage):
         return context
 
 
+class AppDownloadPage(PublicPage):
+    """Kupakua app ya Android (APK) moja kwa moja, mpaka iwe Play Store."""
+
+    template_name = "pages/app.html"
+
+    def get_context_data(self, **kwargs):
+        from api.release import latest_release
+
+        context = super().get_context_data(**kwargs)
+        release = latest_release()
+        size = release.get("size_bytes") or 0
+        context["release"] = release
+        context["release_size_mb"] = f"{size / 1048576:.1f}" if size else ""
+        return context
+
+
 # Kurasa ambazo Google inapaswa kuzijua, kwa kila lugha.
 SITEMAP_PAGES = [
-    "pages:home", "pages:mahitaji", "pages:mwongozo", "dashboard:signup", "pages:masharti", "pages:faragha",
+    "pages:home", "pages:mahitaji", "pages:mwongozo", "pages:app", "dashboard:signup", "pages:masharti", "pages:faragha",
 ]
 
 

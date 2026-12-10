@@ -91,7 +91,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`: Super Admin wa kwanza (`ensure_superuser`)
 - `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`: makosa kwa email
 - `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: SEO
-- `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: toleo la app ya Android la kupakua
+- `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: hiari, zinashinda `app/latest.json` ya Supabase (dharura tu)
 - `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
 
 ## 🧭 Maamuzi muhimu
@@ -106,6 +106,8 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Tangazo la Super Admin ni la dhahabu; mtindo (utepe au fremu) unachaguliwa kwenye control.
 - App ya simu (Flutter, repo `jamiilite-app`) ni ya wamiliki tu na inatumia API hii hii juu ya fomu na mantiki za dashboard, kwa sababu sheria ziwe moja.
 - App inasambazwa kama APK kutoka website (Android tu) mpaka Play Store; ufunguo wa kusaini ukae Codemagic tu.
+- Codemagic inapakia APK na `app/latest.json` kwenye Supabase Storage; website na app zinasoma faili hilo, kwa sababu toleo jipya lisihitaji kubadilisha Render.
+- App inajisasisha yenyewe (inapakua APK na kufungua installer), kwa sababu wamiliki hawatarudi website kila toleo.
 
 ## 📐 Conventions
 - Naming: snake_case (Python), majina ya URL/views kwa Kiswahili (mfano `mahitaji`, `vifurushi`).
@@ -123,10 +125,11 @@ Imekamilika:
 - Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
 - Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
 - API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app)
+- App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; ukurasa wa kupakua `/app/`
 
 Inaendelea:
 - Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
-- App ya Flutter (`jamiilite-app`) na Codemagic, ukurasa wa kupakua `/app/`
+- Build ya kwanza ya APK kwenye Codemagic (keystore + kundi la env `supabase`)
 
 ## 🐛 Bugs zinazojulikana
 - Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
@@ -134,7 +137,7 @@ Inaendelea:
 - Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. App ya Flutter: msingi + `codemagic.yaml` (APK iliyosainiwa), kisha ukurasa wa `/app/`
+1. Codemagic: pakia keystore, weka kundi la env `supabase`, push tag `v1.0.0`; jaribu APK kwenye simu halisi
 2. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
 3. Jaribio la malipo halisi kwa Airtel Money na Mixx
 4. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
