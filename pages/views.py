@@ -195,6 +195,7 @@ def robots_txt(request):
         "Disallow: /admin/",
         "Disallow: /r/",
         "Disallow: /p/",
+        "Disallow: /api/",
         "Disallow: /lugha/",
         "Disallow: /healthz/",
         f"Sitemap: {request.build_absolute_uri(reverse('sitemap'))}",

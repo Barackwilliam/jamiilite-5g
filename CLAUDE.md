@@ -45,7 +45,7 @@ JamiiLite 5G (wifi.jamiitek.co.tz) ni SaaS ya Tanzania kwa wamiliki wa WiFi hots
 ## 🛠️ Tech stack
 - Lugha: Python 3.13, HTML/CSS/JS (bila framework ya frontend)
 - Frontend: Django templates, CSS na JS za kawaida (`static/`, `ui/static/ui/`)
-- Backend: Django 5.2, gunicorn (gthread), whitenoise (Brotli)
+- Backend: Django 5.2, gunicorn (gthread), whitenoise (Brotli), Django REST Framework (API ya app, token)
 - Database: Supabase Postgres (session pooler, port 5432; region us-east-1)
 - Faili (logo, media): Supabase Storage kupitia django-storages S3
 - Auth: Django auth (mmiliki = User + `core.Owner`; Super Admin = superuser)
@@ -62,6 +62,7 @@ JamiiLite 5G (wifi.jamiitek.co.tz) ni SaaS ya Tanzania kwa wamiliki wa WiFi hots
 - `radius/` — mstari wa usanidi wa MikroTik (`routeros.py`), check-in za router, usawazishaji wa vocha
 - `control/` — Super Admin (`/control/`): wamiliki, kutoa pesa, routers, mipangilio ya jukwaa, tangazo
 - `pages/` — website ya nje: mwanzo, mahitaji, mwongozo, makala, masharti/faragha, SEO, sitemap
+- `api/` — API ya JSON ya app ya simu (`/api/v1/`, token); maelezo: `docs/API.md`
 - `ui/` — base ya app, middleware za lugha/cache, template tags (`icon`, `flag`, `lang_href`), app.css/auth.css
 - `locale/en`, `locale/sw` — tafsiri (msgid ni Kiswahili; sw ni nakala ya utambulisho)
 - `static/` — css, js, fonts, img, `docs/` (PDF za mwongozo)
@@ -90,6 +91,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`: Super Admin wa kwanza (`ensure_superuser`)
 - `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`: makosa kwa email
 - `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: SEO
+- `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: toleo la app ya Android la kupakua
 - `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
 
 ## 🧭 Maamuzi muhimu
@@ -102,6 +104,8 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Ukurasa wa hotspot hauna picha nzito, kwa sababu unafunguliwa kabla mteja hajaunganishwa.
 - "Maarufu" inatoka kwenye mauzo halisi tu (siku 30, ≥3), na hakuna alama za punguzo.
 - Tangazo la Super Admin ni la dhahabu; mtindo (utepe au fremu) unachaguliwa kwenye control.
+- App ya simu (Flutter, repo `jamiilite-app`) ni ya wamiliki tu na inatumia API hii hii juu ya fomu na mantiki za dashboard, kwa sababu sheria ziwe moja.
+- App inasambazwa kama APK kutoka website (Android tu) mpaka Play Store; ufunguo wa kusaini ukae Codemagic tu.
 
 ## 📐 Conventions
 - Naming: snake_case (Python), majina ya URL/views kwa Kiswahili (mfano `mahitaji`, `vifurushi`).
@@ -118,9 +122,11 @@ Imekamilika:
 - Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
 - Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
 - Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
+- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app)
 
 Inaendelea:
 - Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
+- App ya Flutter (`jamiilite-app`) na Codemagic, ukurasa wa kupakua `/app/`
 
 ## 🐛 Bugs zinazojulikana
 - Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
@@ -128,10 +134,11 @@ Inaendelea:
 - Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
-2. Jaribio la malipo halisi kwa Airtel Money na Mixx
-3. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
-4. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
-5. Backup za kila wiki na Sentry
+1. App ya Flutter: msingi + `codemagic.yaml` (APK iliyosainiwa), kisha ukurasa wa `/app/`
+2. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
+3. Jaribio la malipo halisi kwa Airtel Money na Mixx
+4. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
+5. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
+6. Backup za kila wiki na Sentry
 
 Ilisasishwa mwisho: 2026-12-10 (Claude ataisasisha kila update).
