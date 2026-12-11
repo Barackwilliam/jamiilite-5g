@@ -13,3 +13,5 @@ reportlab==5.1.0
 djangorestframework==3.16.1
 # Whitenoise inatengeneza nakala za .br za CSS/JS (ndogo kuliko gzip).
 Brotli==1.2.0
+# Arifa (push) za app kupitia Firebase Cloud Messaging (service account, HTTP v1).
+google-auth==2.63.5

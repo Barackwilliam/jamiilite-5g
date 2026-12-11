@@ -50,6 +50,22 @@ class AuthTests(ApiTestCase):
         self.assertFalse(Token.objects.filter(user=self.owner.user).exists())
         self.assertEqual(self.client.get(self.url("me")).status_code, 401)
 
+    @override_settings(JAMIILITE_APP_TOKEN_DAYS=30)
+    def test_expired_token_is_refused_and_login_issues_new_one(self):
+        Token.objects.filter(pk=self.token.pk).update(created=timezone.now() - timezone.timedelta(days=31))
+        self.assertEqual(self.client.get(self.url("me")).status_code, 401)
+        self.assertFalse(Token.objects.filter(pk=self.token.pk).exists())
+        response = APIClient().post(self.url("login"), {"phone": "0712345678", "password": "test-pass-123"}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotEqual(response.json()["token"], self.token.key)
+
+    @override_settings(JAMIILITE_APP_TOKEN_DAYS=30)
+    def test_login_replaces_stale_token(self):
+        Token.objects.filter(pk=self.token.pk).update(created=timezone.now() - timezone.timedelta(days=40))
+        response = APIClient().post(self.url("login"), {"phone": "0712345678", "password": "test-pass-123"}, format="json")
+        self.assertNotEqual(response.json()["token"], self.token.key)
+        self.assertEqual(Token.objects.filter(user=self.owner.user).count(), 1)
+
     def test_suspended_owner_is_refused(self):
         self.owner.is_active = False
         self.owner.save()
@@ -116,14 +132,27 @@ class OwnerDataTests(ApiTestCase):
     @override_settings(JAMIILITE_MIN_WITHDRAWAL=1000)
     def test_withdraw(self):
         self.paid_sale(5000)
-        too_much = self.client.post(self.url("withdraw"), {"amount": 9000, "phone": "0712345678"}, format="json")
+        too_much = self.client.post(self.url("withdraw"), {"amount": 9000, "phone": "0712345678", "password": "test-pass-123"}, format="json")
         self.assertEqual(too_much.status_code, 400)
-        ok = self.client.post(self.url("withdraw"), {"amount": 3000, "phone": "0712345678"}, format="json")
+        ok = self.client.post(self.url("withdraw"), {"amount": 3000, "phone": "0712345678", "password": "test-pass-123"}, format="json")
         self.assertEqual(ok.status_code, 201, ok.content)
         self.assertEqual(ok.json()["balance"], 2000)
         wallet_data = self.client.get(self.url("wallet")).json()
         self.assertEqual(wallet_data["withdrawals"][0]["amount"], 3000)
         self.assertTrue(LedgerEntry.objects.filter(owner=self.owner, kind=LedgerEntry.Kind.WITHDRAWAL).exists())
+
+    @override_settings(JAMIILITE_MIN_WITHDRAWAL=1000)
+    def test_withdraw_needs_correct_password_and_is_rate_limited(self):
+        self.paid_sale(5000)
+        body = {"amount": 3000, "phone": "0712345678"}
+        missing = self.client.post(self.url("withdraw"), body, format="json")
+        self.assertEqual(missing.status_code, 400)
+        self.assertIn("password", missing.json()["errors"])
+        for _ in range(4):
+            self.client.post(self.url("withdraw"), {**body, "password": "si-yenyewe"}, format="json")
+        blocked = self.client.post(self.url("withdraw"), {**body, "password": "test-pass-123"}, format="json")
+        self.assertEqual(blocked.status_code, 429)
+        self.assertFalse(LedgerEntry.objects.filter(owner=self.owner, kind=LedgerEntry.Kind.WITHDRAWAL).exists())
 
     def test_errors_use_owner_language(self):
         bad = self.client.post(self.url("packages"), {"name": "", "price": 500, "duration_minutes": 60}, format="json")

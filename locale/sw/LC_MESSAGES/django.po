@@ -4451,3 +4451,30 @@ msgid ""
 msgstr ""
 "Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, "
 "bonyeza “Sasisha” na app itajisasisha."
+
+msgid "Muda wa kuingia umeisha. Ingia tena."
+msgstr "Muda wa kuingia umeisha. Ingia tena."
+
+msgid "Password si sahihi."
+msgstr "Password si sahihi."
+
+#, python-format
+msgid "Mauzo mapya: Tsh %(amount)s"
+msgstr "Mauzo mapya: Tsh %(amount)s"
+
+msgid "Pesa imetumwa"
+msgstr "Pesa imetumwa"
+
+#, python-format
+msgid "Tsh %(amount)s imetumwa kwenda %(phone)s."
+msgstr "Tsh %(amount)s imetumwa kwenda %(phone)s."
+
+msgid "Ombi la kutoa pesa limekataliwa"
+msgstr "Ombi la kutoa pesa limekataliwa"
+
+#, python-format
+msgid "Tsh %(amount)s imerudishwa kwenye salio lako."
+msgstr "Tsh %(amount)s imerudishwa kwenye salio lako."
+
+msgid "Token si sahihi."
+msgstr "Token si sahihi."

@@ -12,6 +12,7 @@ from django.db.models import Sum
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from api import push
 from core import config
 from core.models import Owner
 
@@ -77,6 +78,7 @@ def mark_withdrawal_paid(withdrawal_id, by, reference=""):
         withdrawal = _process(withdrawal_id, by, Withdrawal.Status.PAID)
         withdrawal.reference = reference[:100]
         withdrawal.save()
+        push.withdrawal(withdrawal)
     return withdrawal
 
 
@@ -92,4 +94,5 @@ def reject_withdrawal(withdrawal_id, by, note=""):
             withdrawal=withdrawal,
             description="Ombi la kutoa pesa limekataliwa, pesa imerudishwa",
         )
+        push.withdrawal(withdrawal)
     return withdrawal

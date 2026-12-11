@@ -39,6 +39,9 @@ from radius import routeros
 from ui import ratelimit
 from ui.charts import daily_totals
 
+from . import push
+from .auth import token_expired
+from .models import Device
 from .release import latest_release
 
 # Namba moja: majaribio 5 kwa dakika 15. IP moja: 30 kwa dakika 15 (sawa na dashboard).
@@ -117,13 +120,39 @@ class LoginView(APIView):
             return Response({"errors": {"detail": _("Akaunti yako imesimamishwa. Wasiliana nasi.")}},
                             status=status.HTTP_403_FORBIDDEN)
         token, _created = Token.objects.get_or_create(user=form.user)
+        if token_expired(token):
+            token.delete()
+            token = Token.objects.create(user=form.user)
         translation.activate(owner.language or settings.LANGUAGE_CODE)
         return Response({"token": token.key, "owner": _owner_data(request, owner)})
 
 
 class LogoutView(OwnerView):
     def post(self, request):
+        device = str(request.data.get("device", ""))
+        if device:
+            Device.objects.filter(owner=request.user.owner, token=device).delete()
         Token.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class DeviceView(OwnerView):
+    """Simu inajisajili kupokea arifa (POST) au inajiondoa (DELETE)."""
+
+    def post(self, request):
+        token = str(request.data.get("token", "")).strip()
+        if not token or len(token) > 255:
+            return Response({"errors": {"token": _("Token si sahihi.")}}, status=status.HTTP_400_BAD_REQUEST)
+        owner = request.user.owner
+        Device.objects.update_or_create(token=token, defaults={"owner": owner})
+        # Simu za zamani zaidi ya kikomo zinaondolewa.
+        stale = owner.devices.values_list("pk", flat=True)[push.MAX_DEVICES:]
+        Device.objects.filter(pk__in=list(stale)).delete()
+        return Response({"push_enabled": push.enabled()}, status=status.HTTP_201_CREATED)
+
+    def delete(self, request):
+        token = str(request.data.get("token", "")).strip()
+        Device.objects.filter(owner=request.user.owner, token=token).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -419,8 +448,20 @@ class WalletView(OwnerView):
 
 
 class WithdrawView(OwnerView):
+    """Kutoa pesa kunahitaji password tena: token peke yake (simu iliyoibiwa) haitoshi."""
+
     def post(self, request):
         owner = request.owner
+        key = f"api-withdraw-pw:{request.user.pk}"
+        if ratelimit.is_blocked(key, 5):
+            return Response(
+                {"errors": {"detail": _("Umejaribu mara nyingi. Subiri dakika %(n)s, kisha ujaribu tena.") % {"n": ratelimit.minutes_left(key)}}},
+                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            )
+        if not request.user.check_password(str(request.data.get("password", ""))):
+            ratelimit.hit(key, timedelta(minutes=15))
+            return Response({"errors": {"password": _("Password si sahihi.")}}, status=status.HTTP_400_BAD_REQUEST)
+        ratelimit.clear(key)
         form = WithdrawForm(request.data)
         if not form.is_valid():
             return _form_errors(form)

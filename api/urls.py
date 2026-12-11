@@ -19,5 +19,6 @@ urlpatterns = [
     path("vouchers/<str:batch>/pdf/", views.VoucherPdfView.as_view(), name="voucher_pdf"),
     path("wallet/", views.WalletView.as_view(), name="wallet"),
     path("wallet/withdraw/", views.WithdrawView.as_view(), name="withdraw"),
+    path("devices/", views.DeviceView.as_view(), name="devices"),
     path("app/version/", views.AppVersionView.as_view(), name="app_version"),
 ]

@@ -4446,3 +4446,30 @@ msgid ""
 msgstr ""
 "New versions arrive inside the app itself: when it tells you there is a new "
 "version, tap “Update” and the app updates itself."
+
+msgid "Muda wa kuingia umeisha. Ingia tena."
+msgstr "Your session has expired. Please sign in again."
+
+msgid "Password si sahihi."
+msgstr "Wrong password."
+
+#, python-format
+msgid "Mauzo mapya: Tsh %(amount)s"
+msgstr "New sale: Tsh %(amount)s"
+
+msgid "Pesa imetumwa"
+msgstr "Money sent"
+
+#, python-format
+msgid "Tsh %(amount)s imetumwa kwenda %(phone)s."
+msgstr "Tsh %(amount)s was sent to %(phone)s."
+
+msgid "Ombi la kutoa pesa limekataliwa"
+msgstr "Withdrawal request declined"
+
+#, python-format
+msgid "Tsh %(amount)s imerudishwa kwenye salio lako."
+msgstr "Tsh %(amount)s was returned to your balance."
+
+msgid "Token si sahihi."
+msgstr "Invalid token."
