@@ -50,7 +50,7 @@ JamiiLite 5G (wifi.jamiitek.co.tz) ni SaaS ya Tanzania kwa wamiliki wa WiFi hots
 - Faili (logo, media): Supabase Storage kupitia django-storages S3
 - Auth: Django auth (mmiliki = User + `core.Owner`; Super Admin = superuser)
 - Hosting / Deploy: Render (service `jamiilite`, region virginia, Blueprint `render.yaml`), Cloudflare mbele ya domain
-- Huduma za nje: Pesapal (Airtel Money, Mixx by Yas, Visa, Amex), Sentry (si lazima), RouterOS ya MikroTik (7.15+)
+- Huduma za nje: Pesapal (Airtel Money, Mixx by Yas, Visa, Amex), Firebase Cloud Messaging (arifa za app, bure), Sentry (si lazima), RouterOS ya MikroTik (7.15+)
 - PDF: reportlab (vocha), Playwright (mwongozo `docs/guide/build.py`, nje ya production tu)
 
 ## 📁 Muundo wa project
@@ -92,6 +92,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - `SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`: makosa kwa email
 - `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`: SEO
 - `JAMIILITE_APP_TOKEN_DAYS`: siku ambazo token ya app inadumu (30)
+- `FIREBASE_SERVICE_ACCOUNT`: JSON ya service account ya Firebase kwa arifa (push) za app; tupu = zimezimwa
 - `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: hiari, zinashinda `app/latest.json` ya Supabase (dharura tu)
 - `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
 
@@ -109,6 +110,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - App inasambazwa kama APK kutoka website (Android tu) mpaka Play Store; ufunguo wa kusaini ukae Codemagic tu.
 - Codemagic inapakia APK na `app/latest.json` kwenye Supabase Storage; website na app zinasoma faili hilo, kwa sababu toleo jipya lisihitaji kubadilisha Render.
 - App inajisasisha yenyewe (inapakua APK na kufungua installer), kwa sababu wamiliki hawatarudi website kila toleo.
+- Arifa za app zinatumwa na backend kupitia FCM HTTP v1 (`api/push.py`, google-auth) baada ya transaction na kwenye thread, kwa sababu malipo ya mteja yasisubiri Google na kosa la arifa lisivunje malipo.
 - Token ya app inaisha (siku 30) na kutoa pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
@@ -126,12 +128,12 @@ Imekamilika:
 - Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
 - Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
 - Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
-- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app)
+- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
+- Arifa (push) za mauzo mapya na kutoa pesa kupitia FCM (zinahitaji `FIREBASE_SERVICE_ACCOUNT` kwenye Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; ukurasa wa kupakua `/app/`
 
 Inaendelea:
 - Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
-- Build ya kwanza ya APK kwenye Codemagic (keystore + kundi la env `supabase`)
 
 ## 🐛 Bugs zinazojulikana
 - Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
@@ -139,11 +141,11 @@ Inaendelea:
 - Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Codemagic: pakia keystore, weka kundi la env `supabase`, push tag `v1.0.0`; jaribu APK kwenye simu halisi
+1. Firebase: tengeneza project, weka `FIREBASE_SERVICE_ACCOUNT` (Render) na vitambulisho vya app (Codemagic), toa APK 1.1.0
 2. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
 3. Jaribio la malipo halisi kwa Airtel Money na Mixx
 4. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
 5. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
 6. Backup za kila wiki na Sentry
 
-Ilisasishwa mwisho: 2026-12-10 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-11 (Claude ataisasisha kila update).

@@ -168,6 +168,9 @@ REST_FRAMEWORK = {
 # Toleo la app ya Android: app inaliuliza ili kumwambia mmiliki apakue jipya.
 # Siku ambazo token ya app inadumu kabla mmiliki aingie tena.
 JAMIILITE_APP_TOKEN_DAYS = int(os.environ.get("JAMIILITE_APP_TOKEN_DAYS", "30"))
+# Arifa (push) za app kupitia Firebase Cloud Messaging: JSON nzima ya service account.
+# Ikiwa tupu, arifa za nje ya app zimezimwa (app bado inaonyesha arifa ikiwa wazi).
+FIREBASE_SERVICE_ACCOUNT = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "")
 JAMIILITE_APP_VERSION = os.environ.get("JAMIILITE_APP_VERSION", "")
 JAMIILITE_APP_MIN_VERSION = os.environ.get("JAMIILITE_APP_MIN_VERSION", "")
 JAMIILITE_APP_APK_URL = os.environ.get("JAMIILITE_APP_APK_URL", "")

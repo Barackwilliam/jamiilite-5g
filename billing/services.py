@@ -5,6 +5,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from api import push
 from core import events
 
 from .models import Payment, Voucher
@@ -78,6 +79,7 @@ def confirm_payment(payment_id, reference=""):
         payment.save(update_fields=update_fields)
 
         credit_sale(payment)
+        push.sale(payment)
         events.record(
             payment.router, events.Kind.PAYMENT_PAID, mac=payment.client_mac, amount=payment.amount,
             detail=payment.package.name,
