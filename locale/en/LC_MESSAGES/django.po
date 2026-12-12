@@ -4473,3 +4473,10 @@ msgstr "Tsh %(amount)s was returned to your balance."
 
 msgid "Token si sahihi."
 msgstr "Invalid token."
+
+#, python-format
+msgid "Toleo jipya %(version)s liko tayari"
+msgstr "New version %(version)s is ready"
+
+msgid "Gusa kusasisha JamiiLite 5G."
+msgstr "Tap to update JamiiLite 5G."

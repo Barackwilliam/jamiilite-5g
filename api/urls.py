@@ -21,4 +21,5 @@ urlpatterns = [
     path("wallet/withdraw/", views.WithdrawView.as_view(), name="withdraw"),
     path("devices/", views.DeviceView.as_view(), name="devices"),
     path("app/version/", views.AppVersionView.as_view(), name="app_version"),
+    path("app/announce/", views.AppAnnounceView.as_view(), name="app_announce"),
 ]

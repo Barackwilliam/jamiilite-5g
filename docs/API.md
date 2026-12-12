@@ -21,8 +21,9 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `GET wallet/` | – | salio, kiasi cha chini cha kutoa, rekodi 30, maombi 10 ya kutoa |
 | `POST wallet/withdraw/` | `{amount, phone, password}` | ombi jipya na salio jipya · 400 `errors.password` · 429 baada ya majaribio 5 mabaya |
 | `POST devices/` · `DELETE devices/` | `{token}` (token ya FCM) | 201 `{push_enabled}` · 204; simu 10 za karibuni tu zinabaki |
+| `POST app/announce/` | bila kuingia (Codemagic baada ya kupakia) | `{announced, version, devices}` au `reason` (`already`, `too_old`, `no_release`); toleo jipya (≤ saa 24) linatangazwa kwa arifa mara moja tu · 429 baada ya maombi 10/saa |
 | `GET app/version/` | bila kuingia | `{latest_version, latest_build, min_version, apk_url, size_bytes, download_page}`; chanzo ni `app/latest.json` kwenye Supabase Storage (Codemagic inaliandika) |
 
 ## Arifa (push)
 
-Zinatumwa kupitia Firebase Cloud Messaging (HTTP v1) ikiwa `FIREBASE_SERVICE_ACCOUNT` ipo. Kila arifa ina `data.kind` (`sale` au `withdrawal`) na `data.id`; channel ya Android ni `jamiilite_events`. Matukio: mauzo mapya (malipo yakithibitishwa), kutoa pesa kumelipwa au kumekataliwa. Maandishi yako kwa lugha ya mmiliki.
+Zinatumwa kupitia Firebase Cloud Messaging (HTTP v1) ikiwa `FIREBASE_SERVICE_ACCOUNT` ipo. Kila arifa ina `data.kind` (`sale` au `withdrawal`) na `data.id`; channel ya Android ni `jamiilite_events`. Matukio: mauzo mapya (malipo yakithibitishwa), kutoa pesa kumelipwa au kumekataliwa, na toleo jipya la app (`kind=update`, kwa simu zote). Maandishi yako kwa lugha ya mmiliki.

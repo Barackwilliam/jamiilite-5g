@@ -4478,3 +4478,10 @@ msgstr "Tsh %(amount)s imerudishwa kwenye salio lako."
 
 msgid "Token si sahihi."
 msgstr "Token si sahihi."
+
+#, python-format
+msgid "Toleo jipya %(version)s liko tayari"
+msgstr "Toleo jipya %(version)s liko tayari"
+
+msgid "Gusa kusasisha JamiiLite 5G."
+msgstr "Gusa kusasisha JamiiLite 5G."
