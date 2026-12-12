@@ -136,3 +136,20 @@ def withdrawal(withdrawal):
             _("Tsh %(amount)s imerudishwa kwenye salio lako.") % {"amount": amount},
         ))
     notify(owner, title, body, kind="withdrawal", id=withdrawal.pk)
+
+
+def app_update(version):
+    """Toleo jipya la app: arifa kwa simu zote, kila mmiliki kwa lugha yake. Inarudisha idadi ya simu."""
+    from .models import Device
+
+    if not enabled():
+        return 0
+    groups = {}
+    for token, lang in Device.objects.values_list("token", "owner__language"):
+        groups.setdefault(lang or settings.LANGUAGE_CODE, []).append(token)
+    for lang, tokens in groups.items():
+        with translation.override(lang):
+            title = _("Toleo jipya %(version)s liko tayari") % {"version": version}
+            body = _("Gusa kusasisha JamiiLite 5G.")
+        threading.Thread(target=_run, args=(tokens, title, body, {"kind": "update", "version": version}), daemon=True).start()
+    return sum(len(t) for t in groups.values())

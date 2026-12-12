@@ -56,3 +56,12 @@ def latest_release():
         release = _from_storage()
         cache.set(CACHE_KEY, release, CACHE_SECONDS)
     return release
+
+
+def refresh_release():
+    """Soma latest.json upya (si kutoka cache) na usasishe cache. Kwa tangazo la toleo jipya."""
+    if settings.JAMIILITE_APP_VERSION:
+        return latest_release()
+    release = _from_storage()
+    cache.set(CACHE_KEY, release, CACHE_SECONDS)
+    return release

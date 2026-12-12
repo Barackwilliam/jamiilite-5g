@@ -18,3 +18,20 @@ class Device(models.Model):
 
     def __str__(self):
         return f"{self.owner} ({self.token[:12]}…)"
+
+
+class AppAnnouncement(models.Model):
+    """Toleo la app lililotangazwa kwa arifa: kila build inatangazwa mara moja tu."""
+
+    build = models.PositiveIntegerField("build", unique=True)
+    version = models.CharField("toleo", max_length=20)
+    devices = models.PositiveIntegerField("simu zilizotumiwa", default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "tangazo la toleo"
+        verbose_name_plural = "matangazo ya toleo"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.version} ({self.build})"

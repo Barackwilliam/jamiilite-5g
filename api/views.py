@@ -18,6 +18,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone, translation
+from django.utils.dateparse import parse_datetime
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from rest_framework import status
@@ -41,8 +42,8 @@ from ui.charts import daily_totals
 
 from . import push
 from .auth import token_expired
-from .models import Device
-from .release import latest_release
+from .models import AppAnnouncement, Device
+from .release import latest_release, refresh_release
 
 # Namba moja: majaribio 5 kwa dakika 15. IP moja: 30 kwa dakika 15 (sawa na dashboard).
 LOGIN_LIMITS = ((5, timedelta(minutes=15)), (30, timedelta(minutes=15)))
@@ -494,3 +495,34 @@ class AppVersionView(APIView):
             "size_bytes": release.get("size_bytes", 0),
             "download_page": request.build_absolute_uri(reverse("pages:app")),
         })
+
+
+class AppAnnounceView(APIView):
+    """
+    Codemagic inaita hii baada ya kupakia APK: toleo jipya linatangazwa kwa arifa kwa simu zote.
+
+    Haihitaji siri: inasoma `app/latest.json` yenyewe (si data ya mwombaji), kila build inatangazwa
+    mara moja tu, na toleo la zamani kuliko saa 24 halitangazwi.
+    """
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        key = f"app-announce:{ratelimit.client_ip(request)}"
+        if ratelimit.is_blocked(key, limit=10):
+            return Response({"announced": False, "reason": "rate_limited"}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+        ratelimit.hit(key, timedelta(hours=1))
+        release = refresh_release()
+        version, build = release.get("version", ""), release.get("build", 0)
+        if not version or build <= 0:
+            return Response({"announced": False, "reason": "no_release"})
+        released = parse_datetime(release.get("released_at") or "")
+        if released is None or timezone.now() - released > timedelta(hours=24):
+            return Response({"announced": False, "reason": "too_old", "version": version})
+        announcement, created = AppAnnouncement.objects.get_or_create(build=build, defaults={"version": version})
+        if not created:
+            return Response({"announced": False, "reason": "already", "version": version})
+        announcement.devices = push.app_update(version)
+        announcement.save(update_fields=["devices"])
+        return Response({"announced": True, "version": version, "devices": announcement.devices})
