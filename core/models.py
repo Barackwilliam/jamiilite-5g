@@ -155,6 +155,13 @@ class Router(models.Model):
     # nani ameingia au ametoka, na lini kurekodi matumizi.
     active_sessions = models.JSONField("vipindi vilivyo online", default=dict, blank=True)
 
+    # Udhibiti wa mbali kutoka app/dashboard. Router inatekeleza kwenye ripoti inayofuata.
+    wifi_enabled = models.BooleanField("WiFi imewaka", default=True)
+    speed_limit = models.CharField(
+        "kikomo cha kasi ya router", max_length=20, blank=True, validators=[rate_limit_validator],
+        help_text=_("Kasi ya juu kwa wateja wote wa hotspot (upload/download). Tupu = bila kikomo."),
+    )
+
     class Meta:
         verbose_name = "router"
         verbose_name_plural = "routers"
@@ -262,11 +269,18 @@ class RouterCommand(models.Model):
     class Action(models.TextChoices):
         REBOOT = "reboot", _("Washa upya (reboot)")
         REAPPLY_SETUP = "reapply_setup", _("Weka upya usanidi wa JamiiLite")
+        KICK = "kick", _("Kata mteja")
+        ADD_TIME = "add_time", _("Ongeza muda wa bure")
+        WIFI = "wifi", _("Washa/zima WiFi")
+        SPEED = "speed", _("Weka kasi")
 
     router = models.ForeignKey(
         Router, on_delete=models.CASCADE, related_name="commands", verbose_name="router"
     )
     action = models.CharField("agizo", max_length=20, choices=Action.choices)
+    # Maelezo ya agizo: {"user": vocha, "mac": ...} (kick), {"user", "seconds"} (add_time),
+    # {"on": bool} (wifi), {"limit": "2M/5M"} (speed).
+    payload = models.JSONField("maelezo", default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     delivered_at = models.DateTimeField("lilipokelewa", null=True, blank=True)
 

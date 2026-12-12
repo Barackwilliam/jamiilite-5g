@@ -4485,3 +4485,37 @@ msgstr "Toleo jipya %(version)s liko tayari"
 
 msgid "Gusa kusasisha JamiiLite 5G."
 msgstr "Gusa kusasisha JamiiLite 5G."
+
+msgid "Kata mteja"
+msgstr "Kata mteja"
+
+msgid "Ongeza muda wa bure"
+msgstr "Ongeza muda wa bure"
+
+msgid "Washa/zima WiFi"
+msgstr "Washa/zima WiFi"
+
+msgid "Weka kasi"
+msgstr "Weka kasi"
+
+msgid ""
+"Kasi ya juu kwa wateja wote wa hotspot (upload/download). Tupu = bila "
+"kikomo."
+msgstr ""
+"Kasi ya juu kwa wateja wote wa hotspot (upload/download). Tupu = bila "
+"kikomo."
+
+msgid "Hadi 20 Mbps"
+msgstr "Hadi 20 Mbps"
+
+msgid "Hadi 50 Mbps"
+msgstr "Hadi 50 Mbps"
+
+msgid "Mteja huyu hayuko online tena."
+msgstr "Mteja huyu hayuko online tena."
+
+msgid "Chagua muda kwenye orodha."
+msgstr "Chagua muda kwenye orodha."
+
+msgid "Chagua kasi kwenye orodha."
+msgstr "Chagua kasi kwenye orodha."

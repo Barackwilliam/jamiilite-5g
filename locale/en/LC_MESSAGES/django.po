@@ -4480,3 +4480,36 @@ msgstr "New version %(version)s is ready"
 
 msgid "Gusa kusasisha JamiiLite 5G."
 msgstr "Tap to update JamiiLite 5G."
+
+msgid "Kata mteja"
+msgstr "Disconnect client"
+
+msgid "Ongeza muda wa bure"
+msgstr "Add free time"
+
+msgid "Washa/zima WiFi"
+msgstr "Turn WiFi on/off"
+
+msgid "Weka kasi"
+msgstr "Set speed"
+
+msgid ""
+"Kasi ya juu kwa wateja wote wa hotspot (upload/download). Tupu = bila "
+"kikomo."
+msgstr ""
+"Top speed for all hotspot clients (upload/download). Empty = no limit."
+
+msgid "Hadi 20 Mbps"
+msgstr "Up to 20 Mbps"
+
+msgid "Hadi 50 Mbps"
+msgstr "Up to 50 Mbps"
+
+msgid "Mteja huyu hayuko online tena."
+msgstr "This client is no longer online."
+
+msgid "Chagua muda kwenye orodha."
+msgstr "Choose a time from the list."
+
+msgid "Chagua kasi kwenye orodha."
+msgstr "Choose a speed from the list."

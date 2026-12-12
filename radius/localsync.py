@@ -21,7 +21,7 @@ from django.utils.dateparse import parse_datetime
 from billing.models import RouterVoucher, Voucher, VoucherDevice
 from core import events
 
-from .routeros import COMMENT, ros_string
+from .routeros import COMMENT, SPEED_QUEUE, ros_string
 
 # Majibu ya check-in yanasomwa ndani ya kumbukumbu ya router (output=user), na
 # RouterOS 6 inakubali hadi 4KB. Vocha za ziada zinatumwa kwenye ripoti zinazofuata.
@@ -118,11 +118,19 @@ def live_vouchers(router, now):
     )
 
 
-def _profile_lines(package):
+def _profile_lines(package, router=None):
     name = ros_string(profile_name(package))
     settings = f"shared-users={package.shared_users}"
     if package.rate_limit:
         settings += f" rate-limit={ros_string(package.rate_limit)}"
+    capped = [] if router is None or not router.speed_limit else [
+        # Kikomo cha kasi ya router nzima (queue ya mzazi); ikikosekana, profile inabaki bila.
+        f':do {{ /ip hotspot user profile set [find name={name}] parent-queue={ros_string(SPEED_QUEUE)} }} on-error={{}}',
+    ]
+    return _profile_base(name, settings) + capped
+
+
+def _profile_base(name, settings):
     return [
         f":if ([:len [/ip hotspot user profile find name={name}]] = 0) do={{ /ip hotspot user profile add name={name} }}",
         f"/ip hotspot user profile set [find name={name}] {settings}",
@@ -173,7 +181,7 @@ def sync_lines(router, reported_count, now):
     for voucher in batch:
         profiles.setdefault(voucher.package.pk, voucher.package)
     for package in profiles.values():
-        lines += _profile_lines(package)
+        lines += _profile_lines(package, router)
     for voucher in batch:
         lines += _add_lines(voucher, now)
     RouterVoucher.objects.bulk_create(

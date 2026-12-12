@@ -12,8 +12,8 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `GET overview/` | – | salio, `summary` (leo/wiki/mwezi), `week` [7 siku], routers online, wateja online, mauzo 6 ya karibuni, hatua ya kuanza |
 | `GET sales/?page=N` | – | mauzo 30 kwa ukurasa, `pages`, `summary` |
 | `GET routers/` · `POST routers/` | `{name, location?, wifi_name?}` | orodha · router mpya pamoja na `setup_command` |
-| `GET routers/<id>/` | – | router + `setup_command`, `portal_url` |
-| `POST routers/<id>/action/` | `{action: reboot | reapply | rotate}` | router (rotate = siri mpya ya mstari) |
+| `GET routers/<id>/` · `PATCH routers/<id>/` | `{name?, location?, wifi_name?}` | router + `setup_command`, `portal_url`, `clients` (walio online: code, mac, package, seconds_left, down, up), `pending` (maagizo yanayosubiri), `wifi_enabled`, `speed_limit`, `speed_choices`, `add_time_choices`. WiFi mpya = reapply kwenye router |
+| `POST routers/<id>/action/` | `{action: reboot \| reapply \| rotate}` · `{action: kick, code, mac?, end?}` · `{action: add_time, code, seconds}` · `{action: wifi, on}` · `{action: speed, limit}` | router. Maagizo yanatekelezwa kwenye ripoti inayofuata ya router (~sekunde 10). `end` = vocha inaisha sasa; `add_time` inaongeza muda kwenye kila router yenye vocha |
 | `GET packages/` · `POST packages/` | `{name, price, duration_minutes, rate_limit?, shared_users?, is_active?}` au `{starter: true}` | vifurushi (na `sold_30_days`) |
 | `PATCH packages/<id>/` | sehemu yoyote kati ya hizo | kifurushi |
 | `GET vouchers/` · `POST vouchers/` | `{router, package, count}` (1–100) | makundi 20 ya karibuni · `{batch, codes, pdf_url}` · 402 usajili umeisha |
