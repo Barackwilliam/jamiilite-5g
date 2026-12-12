@@ -21,6 +21,7 @@ from django.utils import timezone, translation
 from django.utils.dateparse import parse_datetime
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, BasePermission
@@ -231,6 +232,49 @@ class SalesView(OwnerView):
 
 # --- Routers ------------------------------------------------------------------------------
 
+# Kasi ya juu ya router nzima (wateja wote kwa pamoja), upload/download.
+ROUTER_SPEED_CHOICES = [
+    ("", _lazy("Bila kikomo")),
+    ("2M/5M", _lazy("Hadi 5 Mbps")),
+    ("3M/10M", _lazy("Hadi 10 Mbps")),
+    ("5M/20M", _lazy("Hadi 20 Mbps")),
+    ("10M/50M", _lazy("Hadi 50 Mbps")),
+]
+# Muda wa bure ambao mmiliki anaweza kumwongezea mteja aliye online (sekunde).
+ADD_TIME_CHOICES = (30 * 60, 60 * 60, 3 * 60 * 60, 24 * 60 * 60)
+
+
+def _clients(router):
+    """Wateja walio online sasa (kutoka ripoti ya mwisho ya router), wenye vocha za mmiliki."""
+    sessions = router.active_sessions if isinstance(router.active_sessions, dict) else {}
+    if not router.is_online or not sessions:
+        return []
+    keys = [key.partition("|") for key in sessions]
+    vouchers = {
+        v.code: v for v in Voucher.objects.select_related("package").filter(
+            router__owner=router.owner, code__in={code for code, _sep, _mac in keys}
+        )
+    }
+    now = timezone.now()
+    clients = []
+    for code, _sep, mac in keys:
+        voucher = vouchers.get(code)
+        if voucher is None:
+            continue
+        state = sessions.get(f"{code}|{mac}") or {}
+        clients.append({
+            "code": code,
+            "mac": mac,
+            "package": voucher.package.name,
+            "expires_at": _when(voucher.expires_at),
+            "seconds_left": voucher.remaining_seconds(now=now),
+            "down": state.get("down", 0) if isinstance(state, dict) else 0,
+            "up": state.get("up", 0) if isinstance(state, dict) else 0,
+        })
+    clients.sort(key=lambda c: c["seconds_left"])
+    return clients
+
+
 def _router_data(request, router, today_amount=0, detail=False):
     data = {
         "id": router.pk,
@@ -243,10 +287,17 @@ def _router_data(request, router, today_amount=0, detail=False):
         "today_amount": today_amount,
         "routeros_version": router.routeros_version,
         "routeros_too_old": routeros.version_supported(router.routeros_version) is False,
+        "uptime": router.uptime if router.is_online else "",
+        "wifi_enabled": router.wifi_enabled,
+        "speed_limit": router.speed_limit,
     }
     if detail:
         data["setup_command"] = routeros.provision_command(router) if router.nas_identifier else ""
         data["portal_url"] = request.build_absolute_uri(reverse("portal:home", args=[router.slug]))
+        data["clients"] = _clients(router)
+        data["pending"] = list(router.commands.filter(delivered_at__isnull=True).values_list("action", flat=True))
+        data["speed_choices"] = [{"value": v, "label": str(label)} for v, label in ROUTER_SPEED_CHOICES]
+        data["add_time_choices"] = list(ADD_TIME_CHOICES)
     return data
 
 
@@ -277,22 +328,103 @@ class RouterDetailView(OwnerView):
         router = get_object_or_404(request.owner.routers, pk=pk)
         return Response(_router_data(request, router, _today_by_router(request.owner).get(router.pk, 0), detail=True))
 
+    def patch(self, request, pk):
+        """Badilisha jina la eneo, mahali au jina la WiFi (WiFi inabadilika kwenye router yenyewe)."""
+        router = get_object_or_404(request.owner.routers, pk=pk)
+        before = router.wifi_name
+        values = {f: request.data.get(f, getattr(router, f)) for f in ("name", "location", "wifi_name")}
+        form = RouterForm(values, instance=router)
+        if not form.is_valid():
+            return _form_errors(form)
+        router = form.save()
+        if router.wifi_name and router.wifi_name != before:
+            RouterCommand.objects.create(router=router, action=RouterCommand.Action.REAPPLY_SETUP)
+        return Response(_router_data(request, router, _today_by_router(request.owner).get(router.pk, 0), detail=True))
+
+
+def _bad(field, message):
+    return Response({"errors": {field: message}}, status=status.HTTP_400_BAD_REQUEST)
+
+
+def _client_voucher(router, code):
+    """Vocha ya mteja aliye online kwenye router hii (si vocha yoyote ya mmiliki)."""
+    sessions = router.active_sessions if isinstance(router.active_sessions, dict) else {}
+    code = str(code or "").strip().upper()[:16]
+    if not code or not any(key.partition("|")[0] == code for key in sessions):
+        return None
+    return Voucher.objects.select_related("package").filter(router__owner=router.owner, code=code).first()
+
 
 class RouterActionView(OwnerView):
-    """reboot · reapply · rotate (siri mpya ya mstari wa usanidi)."""
+    """
+    reboot · reapply · rotate (siri mpya ya mstari wa usanidi) · kick · add_time · wifi · speed.
+    Maagizo yanatekelezwa na router kwenye ripoti yake inayofuata (sekunde chache).
+    """
 
     def post(self, request, pk):
         router = get_object_or_404(request.owner.routers, pk=pk)
         action = request.data.get("action")
+        Action = RouterCommand.Action
         if action == "rotate":
             router.provision_token = generate_provision_token()
             router.save(update_fields=["provision_token"])
         elif action in ("reboot", "reapply"):
-            kind = RouterCommand.Action.REBOOT if action == "reboot" else RouterCommand.Action.REAPPLY_SETUP
+            kind = Action.REBOOT if action == "reboot" else Action.REAPPLY_SETUP
             RouterCommand.objects.create(router=router, action=kind)
+        elif action == "kick":
+            voucher = _client_voucher(router, request.data.get("code"))
+            if voucher is None:
+                return _bad("code", _("Mteja huyu hayuko online tena."))
+            mac = str(request.data.get("mac") or "").strip().upper()[:17]
+            with transaction.atomic():
+                if _truthy(request.data.get("end")):
+                    # Vocha inaisha sasa: kila router ya mmiliki itaiondoa kwenye ripoti inayofuata.
+                    now = timezone.now()
+                    voucher.activated_at = voucher.activated_at or now
+                    voucher.expires_at = now
+                    voucher.save(update_fields=["activated_at", "expires_at"])
+                RouterCommand.objects.create(router=router, action=Action.KICK, payload={"user": voucher.code, "mac": mac})
+        elif action == "add_time":
+            voucher = _client_voucher(router, request.data.get("code"))
+            if voucher is None:
+                return _bad("code", _("Mteja huyu hayuko online tena."))
+            try:
+                seconds = int(request.data.get("seconds"))
+            except (TypeError, ValueError):
+                seconds = 0
+            if seconds not in ADD_TIME_CHOICES:
+                return _bad("seconds", _("Chagua muda kwenye orodha."))
+            with transaction.atomic():
+                voucher.activate()
+                voucher.expires_at = max(voucher.expires_at, timezone.now()) + timedelta(seconds=seconds)
+                voucher.save(update_fields=["expires_at"])
+                # Vocha iko kwenye kila router ya mmiliki: zote zinaongeza muda.
+                routers = request.owner.routers.filter(pushed_vouchers__voucher=voucher).distinct()
+                RouterCommand.objects.bulk_create([
+                    RouterCommand(router=r, action=Action.ADD_TIME, payload={"user": voucher.code, "seconds": seconds})
+                    for r in routers
+                ])
+        elif action == "wifi":
+            on = _truthy(request.data.get("on"))
+            with transaction.atomic():
+                router.wifi_enabled = on
+                router.save(update_fields=["wifi_enabled"])
+                RouterCommand.objects.create(router=router, action=Action.WIFI, payload={"on": on})
+        elif action == "speed":
+            limit = str(request.data.get("limit") or "")
+            if limit not in dict(ROUTER_SPEED_CHOICES):
+                return _bad("limit", _("Chagua kasi kwenye orodha."))
+            with transaction.atomic():
+                router.speed_limit = limit
+                router.save(update_fields=["speed_limit"])
+                RouterCommand.objects.create(router=router, action=Action.SPEED, payload={"limit": limit})
         else:
-            return Response({"errors": {"action": _("Agizo halijulikani.")}}, status=status.HTTP_400_BAD_REQUEST)
-        return Response(_router_data(request, router, detail=True))
+            return _bad("action", _("Agizo halijulikani."))
+        return Response(_router_data(request, router, _today_by_router(request.owner).get(router.pk, 0), detail=True))
+
+
+def _truthy(value):
+    return value is True or str(value).lower() in ("1", "true", "yes", "on")
 
 
 # --- Vifurushi ----------------------------------------------------------------------------

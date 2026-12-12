@@ -328,6 +328,7 @@ def setup_script(router):
         ':foreach f in=[/file find where name~"hotspot/login.html\\$"] do={ '
         f"/file set $f contents={ros_string(_login_html(router))} }}",
         *_wifi_name_lines(router),
+        *(speed_lines(router.speed_limit) if router.speed_limit else []),
         f"/system script remove [find name={CHECKIN_NAME}]",
         f"/system script add name={CHECKIN_NAME} source={ros_string(checkin_source(router))}",
         f"/system scheduler remove [find name={CHECKIN_NAME}]",
@@ -339,6 +340,79 @@ def setup_script(router):
     return "\n".join(lines) + "\n"
 
 
+SPEED_QUEUE = "jamiilite-cap"
+
+
+def _safe(command, warning=""):
+    """
+    Endesha amri moja bila kuvunja jibu zima: :parse ikishindwa (menyu isiyokuwepo
+    kwenye toleo hili la RouterOS), kosa linanaswa na vocha zinaendelea kufanya kazi.
+    """
+    fail = f":log warning {ros_string(warning)}" if warning else ""
+    return f":do {{ :local run [:parse {ros_string(command)}]; $run }} on-error={{ {fail} }}"
+
+
+def kick_lines(user, mac=""):
+    """Mkate mteja (vipindi vyote vya vocha hiyo, au kifaa kimoja tu)."""
+    where = f"user={ros_string(user)}"
+    if mac:
+        where += f" mac-address={ros_string(mac)}"
+    return [_safe(f"/ip hotspot active remove [find {where}]", "JamiiLite: imeshindwa kumkata mteja")]
+
+
+def add_time_lines(user, seconds):
+    """Ongeza muda kwenye kikomo cha vocha iliyo ndani ya router."""
+    user = ros_string(user)
+    seconds = max(1, int(seconds))
+    return [
+        _safe(
+            f":local u [/ip hotspot user find name={user}]; "
+            f":if ([:len $u] > 0) do={{ /ip hotspot user set $u limit-uptime=([/ip hotspot user get $u limit-uptime] + {seconds}s) }}",
+            "JamiiLite: imeshindwa kuongeza muda",
+        )
+    ]
+
+
+def wifi_lines(on):
+    """
+    Washa au zima WiFi ya wateja (AP tu). Interface inayopokea internet haiguswi,
+    kwa hiyo router inaendelea kuripoti na inaweza kuwashwa tena kutoka mbali.
+    """
+    disabled = "no" if on else "yes"
+    return [
+        _safe(f"/interface wireless set [find where mode=ap-bridge] disabled={disabled}"),
+        _safe(f'/interface wifi set [find where configuration.mode="ap"] disabled={disabled}'),
+        f':log info "JamiiLite: WiFi {"imewashwa" if on else "imezimwa"} kutoka mbali"',
+    ]
+
+
+def speed_lines(limit):
+    """
+    Kasi ya juu ya hotspot nzima: queue moja juu ya interface ya hotspot, na
+    queues za wateja (zinazotengenezwa na hotspot) zinakaa chini yake (parent-queue).
+    """
+    name = ros_string(SPEED_QUEUE)
+    profiles = '/ip hotspot user profile set [find where name~"^jl-"]'
+    if not limit:
+        return [
+            _safe(f"{profiles} parent-queue=none"),
+            _safe(f"/queue simple remove [find name={name}]"),
+            ':log info "JamiiLite: kikomo cha kasi kimeondolewa"',
+        ]
+    limit = ros_string(limit)
+    interface = "[/ip hotspot get [:pick [/ip hotspot find] 0] interface]"
+    return [
+        _safe(
+            f":if ([:len [/queue simple find name={name}]] = 0) do={{ "
+            f"/queue simple add name={name} target={interface} max-limit={limit} comment={COMMENT} }} "
+            f"else={{ /queue simple set [find name={name}] max-limit={limit} }}",
+            "JamiiLite: imeshindwa kuweka kasi",
+        ),
+        _safe(f"{profiles} parent-queue={name}"),
+        f":log info (\"JamiiLite: kasi ya juu \" . {limit})",
+    ]
+
+
 def command_script(commands, sync=()):
     """
     Jibu la ripoti: amri za vocha (njia ya local), kisha maagizo yanayosubiri.
@@ -346,12 +420,22 @@ def command_script(commands, sync=()):
     """
     lines = list(sync)
     reboot = False
+    Action = RouterCommand.Action
     for command in commands:
-        if command.action == RouterCommand.Action.REAPPLY_SETUP:
+        data = command.payload if isinstance(command.payload, dict) else {}
+        if command.action == Action.REAPPLY_SETUP:
             lines += [':log info "JamiiLite: inaweka upya usanidi"']
             lines += fetch_and_import(setup_url(command.router), SETUP_FILE)
-        elif command.action == RouterCommand.Action.REBOOT:
+        elif command.action == Action.REBOOT:
             reboot = True
+        elif command.action == Action.KICK and data.get("user"):
+            lines += kick_lines(str(data["user"]), str(data.get("mac") or ""))
+        elif command.action == Action.ADD_TIME and data.get("user"):
+            lines += add_time_lines(str(data["user"]), data.get("seconds") or 0)
+        elif command.action == Action.WIFI:
+            lines += wifi_lines(bool(data.get("on")))
+        elif command.action == Action.SPEED:
+            lines += speed_lines(str(data.get("limit") or ""))
     if reboot:
         # Reboot iwe ya mwisho ili maagizo mengine yatekelezwe kwanza.
         lines += [':log info "JamiiLite: reboot kutoka mbali"', "/system reboot"]
