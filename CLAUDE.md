@@ -115,6 +115,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - "Nini kipya" (`notes` za `latest.json`, en/sw, ≤ 6) zinarudishwa na `app/version/` kwa lugha ya simu na kuingia kwenye arifa ya toleo, kwa sababu karatasi ya sasisho ni ya app iliyosakinishwa na inahitaji maandishi kutoka server.
 - Udhibiti wa router kutoka app (kata mteja, muda wa bure, WiFi, kasi, jina) ni foleni ya `RouterCommand` inayotekelezwa kwenye check-in (~sekunde 10), kwa sababu router iko nyuma ya NAT na haipokei miunganisho kutoka nje; kila amri iko ndani ya `:parse` + on-error ili kosa moja lisivunje vocha.
 - Ukurasa wa `/app/` unaeleza kwa utulivu kila ujumbe wa Android (Chrome, ruhusa, Play Protect) kwa michoro ya HTML/CSS, si picha za simu halisi, kwa sababu maneno yanatofautiana kwa simu na michoro inatafsirika; picha halisi za app ziko `static/img/app/*.webp` (540px).
+- Mwongozo unaelekeza app rasmi ya MikroTik ya simu (Play Store) kwanza na Winbox kama mbadala, kwa sababu wamiliki wengi hawana kompyuta.
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
@@ -137,6 +138,7 @@ Imekamilika:
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app
 - Ukurasa wa `/app/` (premium): simu zenye picha halisi za app, ruhusa 4, hatua 7 za kusakinisha zenye michoro ya dirisha la Android na kitufe cha kugusa, maswali; homepage ina kitufe na sehemu ya app, menyu ina "App"
+- Mwongozo `/mwongozo/` hatua 8 kama PDF, kwa picha halisi za app ya MikroTik (`static/img/mikrotik/*.webp`): kuingia, Quick Setup › MAIN MENU, RouterOS 7.15+, Terminal; kitufe cha Play Store
 - Wasifu kwa API (`PATCH me/`): jina, namba, lugha na logo (WebP 256px, fomu ile ile ya dashboard)
 
 Inaendelea:
@@ -144,7 +146,6 @@ Inaendelea:
 
 ## 🐛 Bugs zinazojulikana
 - Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
-- Ukurasa wa Mwongozo (`/mwongozo/`) bado una hatua ya "Hotspot Setup" isiyohitajika; haufanani na PDF.
 - Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
@@ -152,8 +153,7 @@ Inaendelea:
 2. Toa app 1.4.1 (kichupo cha Live, karatasi mpya ya sasisho); thibitisha arifa, logo na udhibiti wa router kwenye simu halisi
 3. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
 4. Jaribio la malipo halisi kwa Airtel Money na Mixx
-5. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
-6. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
-7. Backup za kila wiki na Sentry
+5. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
+6. Backup za kila wiki na Sentry
 
 Ilisasishwa mwisho: 2026-12-13 (Claude ataisasisha kila update).

@@ -2,13 +2,13 @@
 {% load i18n static %}
 
 {% block title %}{% translate "Mwongozo wa kuunganisha" %} · JamiiLite 5G{% endblock %}
-{% block description %}{% translate "Hatua 7 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa michoro inayosogea." %}{% endblock %}
+{% block description %}{% translate "Hatua 8 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa picha halisi za app ya MikroTik." %}{% endblock %}
 
 {% block content %}
 <section class="page-head">
   <div class="wrap narrow">
     <p class="eyebrow">{% translate "Mwongozo" %}</p>
-    <h1>{% translate "Unganisha router yako kwa hatua 7" %}</h1>
+    <h1>{% translate "Unganisha router yako kwa hatua 8" %}</h1>
     <p class="lead">{% translate "Takribani dakika 10." %}</p>
   </div>
 </section>
@@ -38,7 +38,7 @@
             </svg>
           </div>
           <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 1 kati ya 7" %}</p>
+            <p class="scene-step">{% translate "Hatua ya 1 kati ya 8" %}</p>
             <h2>{% translate "Unganisha vifaa" %}</h2>
             <p>{% blocktranslate %}Unganisha waya kutoka kwenye router yako ya intaneti hadi kwenye <strong>port ya kwanza (ether1)</strong> ya MikroTik, kisha washa kifaa.{% endblocktranslate %}</p>
             <p class="muted small">{% translate "Kama una MiFi isiyo na sehemu ya kuunganisha waya, wasiliana nasi tukuelekeze jinsi ya kuunganisha MikroTik kwenye WiFi ya MiFi yako." %}</p>
@@ -58,71 +58,78 @@
             </svg>
           </div>
           <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 2 kati ya 7" %}</p>
+            <p class="scene-step">{% translate "Hatua ya 2 kati ya 8" %}</p>
             <h2>{% translate "Pakua app ya MikroTik" %}</h2>
             <p>{% blocktranslate %}Kwenye simu yako, fungua <strong>Play Store</strong> au <strong>App Store</strong>, tafuta <strong>“MikroTik”</strong>, kisha pakua app rasmi ya MikroTik bila malipo.{% endblocktranslate %}</p>
+            <a class="btn btn-primary mt-store" href="https://play.google.com/store/apps/details?id=com.mikrotik.android.tikapp" target="_blank" rel="noopener">{% translate "Fungua Play Store" %}</a>
             <p class="muted small">{% translate "Kama unatumia kompyuta, unaweza kutumia programu ya Winbox badala ya app ya simu." %}</p>
           </div>
         </li>
 
-        <li class="scene" data-duration="9000">
-          <div class="scene-art">
-            <svg viewBox="0 0 320 180" role="img" aria-label="{% translate 'Fomu ya kuingia kwenye router' %}">
-              <rect class="art-phone-big" x="96" y="6" width="128" height="168" rx="14"/>
-              <text class="art-small" x="112" y="38">{% translate "Anwani" %}</text>
-              <rect class="art-field" x="112" y="44" width="96" height="22" rx="5"/>
-              <text class="art-mono" x="118" y="59">192.168.88.1</text>
-              <text class="art-small" x="112" y="84">{% translate "Jina la mtumiaji" %}</text>
-              <rect class="art-field" x="112" y="90" width="96" height="22" rx="5"/>
-              <text class="art-mono" x="118" y="105">{% translate "admin" %}</text>
-              <rect class="art-btn art-pulse" x="112" y="130" width="96" height="26" rx="6"/>
-              <text class="art-btn-text" x="160" y="147" text-anchor="middle">{% translate "Connect" %}</text>
-            </svg>
-          </div>
-          <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 3 kati ya 7" %}</p>
-            <h2>{% translate "Ingia kwenye MikroTik" %}</h2>
-            <p>{% blocktranslate %}Unganisha simu yako kwenye WiFi ya MikroTik (jina lake kwa kawaida huanza na <strong>MikroTik-</strong>). Fungua app, weka anwani <strong>192.168.88.1</strong> na jina la mtumiaji <strong>admin</strong>.{% endblocktranslate %}</p>
-            <p class="muted small">{% translate "Nenosiri linaweza kupatikana kwenye kibandiko kilicho chini ya kifaa cha MikroTik. Kwa baadhi ya modeli za zamani, sehemu ya nenosiri inaweza kuachwa wazi." %}</p>
-          </div>
-        </li>
-
-        <li class="scene" data-duration="9000">
-          <div class="scene-art">
-            <svg viewBox="0 0 320 180" role="img" aria-label="{% translate 'Menyu ya IP, Hotspot na kitufe cha Hotspot Setup' %}">
-              <rect class="art-phone-big" x="96" y="6" width="128" height="168" rx="14"/>
-              <rect class="art-row" x="108" y="26" width="104" height="22" rx="5"/>
-              <text class="art-label" x="116" y="41">{% translate "IP" %}</text>
-              <rect class="art-row art-row-active" x="116" y="54" width="96" height="22" rx="5"/>
-              <text class="art-label art-on-hero" x="124" y="69">{% translate "Hotspot" %}</text>
-              <rect class="art-btn art-pulse" x="108" y="96" width="104" height="28" rx="6"/>
-              <text class="art-btn-text" x="160" y="114" text-anchor="middle">{% translate "Hotspot Setup" %}</text>
-              <text class="art-small" x="160" y="150" text-anchor="middle">{% translate "interface: bridge → Next…" %}</text>
-            </svg>
-          </div>
-          <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 4 kati ya 7" %}</p>
-            <h2>{% translate "Sanidi hotspot" %}</h2>
-            <p>{% blocktranslate %}Nenda kwenye <strong>IP → Hotspot</strong>, kisha bonyeza <strong>Hotspot Setup</strong>. Chagua interface ya <strong>bridge</strong>, halafu endelea kubonyeza <strong>Next</strong> hadi mwisho bila kubadilisha mipangilio iliyojazwa tayari.{% endblocktranslate %}</p>
-          </div>
-        </li>
-
         <li class="scene" data-duration="11000">
-          <div class="scene-art">
-            <svg viewBox="0 0 320 180" role="img" aria-label="{% translate 'Terminal ikibandikiwa mstari wa JamiiLite' %}">
-              <rect class="art-term" x="14" y="16" width="292" height="148" rx="10"/>
-              <circle class="art-dot-r" cx="30" cy="30" r="4"/><circle class="art-dot-y" cx="42" cy="30" r="4"/><circle class="art-dot-g" cx="54" cy="30" r="4"/>
-              <text class="art-term-text" x="28" y="60">{% translate "[admin@MikroTik] &gt;" %}</text>
-              <text class="art-term-text art-type" x="28" y="80">{% translate '/tool fetch url="https://…/setup.rsc"' %}</text>
-              <text class="art-term-text art-type art-type-2" x="28" y="98">{% translate '; /import file-name="jamiilite-setup.rsc"' %}</text>
-              <text class="art-term-ok art-appear" x="28" y="132">{% translate "✓ JamiiLite: usanidi umekamilika" %}</text>
-            </svg>
+          <div class="scene-art scene-shot">
+            <figure class="mt-phone">
+              <span class="mt-screen">
+                <img src="{% static 'img/mikrotik/login.webp' %}" width="540" height="705" loading="lazy" alt="{% translate 'Skrini ya kuingia ya app ya MikroTik: Address 192.168.88.1, Username admin na kitufe cha CONNECT' %}">
+                <span class="mt-hot mt-hot-login" aria-hidden="true"></span>
+              </span>
+            </figure>
           </div>
           <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 5 kati ya 7" %}</p>
-            <h2>{% translate "Weka msimbo wa usanidi wa JamiiLite" %}</h2>
-            <p>{% blocktranslate %}Fungua <strong>Terminal</strong> ndani ya app. Nakili <strong>mstari wa usanidi</strong> uliopewa kwenye akaunti yako ya JamiiLite, ubandike kwenye Terminal, kisha bonyeza Enter.{% endblocktranslate %}</p>
-            <p class="muted small">{% translate "Kila router ina msimbo wake wa siri. Usimshirikishe mtu mwingine msimbo huo." %}</p>
+            <p class="scene-step">{% translate "Hatua ya 3 kati ya 8" %}</p>
+            <h2>{% translate "Ingia kwenye MikroTik" %}</h2>
+            <p>{% blocktranslate %}Unganisha simu yako kwenye WiFi ya MikroTik (jina lake huanza na <strong>MikroTik-</strong>). Fungua app, kwenye <strong>LOG IN</strong> weka <strong>192.168.88.1</strong> na <strong>admin</strong>, kisha bonyeza <strong>CONNECT</strong>.{% endblocktranslate %}</p>
+            <p class="muted small">{% translate "Nenosiri liko kwenye kibandiko chini ya kifaa; kwa modeli za zamani acha wazi. Simu ikisema WiFi hii haina intaneti, chagua kubaki umeunganishwa: ni kawaida kwa sasa." %}</p>
+          </div>
+        </li>
+
+        <li class="scene" data-duration="9000">
+          <div class="scene-art scene-shot">
+            <figure class="mt-phone">
+              <span class="mt-screen">
+                <img src="{% static 'img/mikrotik/quicksetup.webp' %}" width="540" height="420" loading="lazy" alt="{% translate 'Skrini ya Quick Setup ya app ya MikroTik yenye vitufe MAIN MENU na START' %}">
+                <span class="mt-hot mt-hot-menu" aria-hidden="true"></span>
+              </span>
+            </figure>
+          </div>
+          <div class="scene-text">
+            <p class="scene-step">{% translate "Hatua ya 4 kati ya 8" %}</p>
+            <h2>{% translate "Ruka Quick Setup" %}</h2>
+            <p>{% blocktranslate %}Ikifunguka skrini ya <strong>Quick Setup</strong>, bonyeza <strong>MAIN MENU</strong>, si START. Usibadilishe chochote hapa: mstari wa JamiiLite utasanidi hotspot yote wenyewe.{% endblocktranslate %}</p>
+          </div>
+        </li>
+
+        <li class="scene" data-duration="10000">
+          <div class="scene-art scene-shot">
+            <figure class="mt-phone">
+              <span class="mt-screen">
+                <img src="{% static 'img/mikrotik/home.webp' %}" width="540" height="510" loading="lazy" alt="{% translate 'Skrini ya mwanzo ya app ya MikroTik inayoonyesha toleo la RouterOS' %}">
+                <span class="mt-hot mt-hot-version" aria-hidden="true"></span>
+              </span>
+            </figure>
+          </div>
+          <div class="scene-text">
+            <p class="scene-step">{% translate "Hatua ya 5 kati ya 8" %}</p>
+            <h2>{% translate "Angalia toleo la RouterOS" %}</h2>
+            <p>{% blocktranslate %}Juu ya skrini ya mwanzo kuna mstari wa <strong>RouterOS</strong>. Unatakiwa uwe <strong>7.15</strong> au zaidi.{% endblocktranslate %}</p>
+            <p class="muted small">{% translate "Kama namba inaanza na 6 (kama kwenye picha hii), router inahitaji kupandishwa hadi 7 kwanza. Tuandikie WhatsApp, tutakuelekeza hatua kwa hatua." %}</p>
+          </div>
+        </li>
+
+        <li class="scene" data-duration="12000">
+          <div class="scene-art scene-shot">
+            <figure class="mt-phone mt-phone-dark">
+              <span class="mt-screen">
+                <img src="{% static 'img/mikrotik/terminal.webp' %}" width="540" height="570" loading="lazy" alt="{% translate 'Terminal ya app ya MikroTik ikisubiri amri' %}">
+                <span class="mt-hot mt-hot-prompt" aria-hidden="true"></span>
+              </span>
+            </figure>
+          </div>
+          <div class="scene-text">
+            <p class="scene-step">{% translate "Hatua ya 6 kati ya 8" %}</p>
+            <h2>{% translate "Bandika mstari kwenye Terminal" %}</h2>
+            <p>{% blocktranslate %}Kwenye akaunti yako ya JamiiLite fungua <strong>Routers</strong>, chagua router, kisha bonyeza <strong>Nakili</strong>. Rudi kwenye app ya MikroTik, fungua <strong>Terminal</strong>, gusa na ushikilie ili ubandike mstari, kisha bonyeza <strong>Enter</strong>.{% endblocktranslate %}</p>
+            <p class="muted small">{% translate "Maandishi yatapita kwa sekunde chache, ni kawaida. Kila router ina mstari wake wa siri: usimpe mtu." %}</p>
           </div>
         </li>
 
@@ -137,7 +144,7 @@
             </svg>
           </div>
           <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 6 kati ya 7" %}</p>
+            <p class="scene-step">{% translate "Hatua ya 7 kati ya 8" %}</p>
             <h2>{% translate "Subiri kwa dakika moja" %}</h2>
             <p>{% blocktranslate %}Router yako itaunganishwa na JamiiLite na kutuma taarifa zake yenyewe. Ukiona alama ya <strong>🟢 Online</strong> kwenye akaunti yako, maana yake router imeunganishwa kikamilifu.{% endblocktranslate %}</p>
           </div>
@@ -158,7 +165,7 @@
             </svg>
           </div>
           <div class="scene-text">
-            <p class="scene-step">{% translate "Hatua ya 7 kati ya 7" %}</p>
+            <p class="scene-step">{% translate "Hatua ya 8 kati ya 8" %}</p>
             <h2>{% translate "Jaribu huduma kama mteja" %}</h2>
             <p>{% translate "Tumia simu nyingine kuunganisha kwenye WiFi ya hotspot. Ukurasa wa vifurushi utafunguka wenyewe. Nunua kifurushi cha bei nafuu ili kuthibitisha kuwa kila kitu kinafanya kazi vizuri. 🎉" %}</p>
           </div>
