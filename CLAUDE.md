@@ -112,6 +112,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - App inajisasisha yenyewe (inapakua APK na kufungua installer), kwa sababu wamiliki hawatarudi website kila toleo.
 - Arifa za app zinatumwa na backend kupitia FCM HTTP v1 (`api/push.py`, google-auth) baada ya transaction na kwenye thread, kwa sababu malipo ya mteja yasisubiri Google na kosa la arifa lisivunje malipo.
 - Toleo jipya linatangazwa na Codemagic kwa `POST /api/v1/app/announce/` bila siri, kwa sababu backend inasoma `latest.json` yenyewe, inatangaza kila build mara moja tu na si toleo la zamani kuliko saa 24.
+- "Nini kipya" (`notes` za `latest.json`, en/sw, ≤ 6) zinarudishwa na `app/version/` kwa lugha ya simu na kuingia kwenye arifa ya toleo, kwa sababu karatasi ya sasisho ni ya app iliyosakinishwa na inahitaji maandishi kutoka server.
 - Udhibiti wa router kutoka app (kata mteja, muda wa bure, WiFi, kasi, jina) ni foleni ya `RouterCommand` inayotekelezwa kwenye check-in (~sekunde 10), kwa sababu router iko nyuma ya NAT na haipokei miunganisho kutoka nje; kila amri iko ndani ya `:parse` + on-error ili kosa moja lisivunje vocha.
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 

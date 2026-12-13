@@ -48,6 +48,20 @@ class AppReleaseTests(TestCase):
         self.assertEqual(data["apk_url"], "http://testserver/media/app/jamiilite-5g-1.0.3.apk")
         self.assertTrue(data["download_page"].endswith("/app/"))
 
+    def test_notes_follow_language_and_are_trimmed(self):
+        self.publish(notes={"en": ["New menu", " ", "x" * 300] + ["more"] * 10, "sw": ["Menu mpya"], "fr": ["Nouveau"]})
+        en = APIClient().get(reverse("api:app_version")).json()["notes"]
+        self.assertEqual(en[0], "New menu")
+        self.assertEqual(len(en[1]), 140)
+        self.assertEqual(len(en), 6)
+        sw = APIClient().get(reverse("api:app_version"), HTTP_ACCEPT_LANGUAGE="sw").json()["notes"]
+        self.assertEqual(sw, ["Menu mpya"])
+        self.assertNotIn("fr", latest_release()["notes"])
+
+    def test_missing_notes_are_empty(self):
+        self.publish()
+        self.assertEqual(APIClient().get(reverse("api:app_version")).json()["notes"], [])
+
     def test_download_page_links_the_apk(self):
         self.publish()
         page = self.client.get(reverse("pages:app"))

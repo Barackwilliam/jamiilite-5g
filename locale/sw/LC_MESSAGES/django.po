@@ -4519,3 +4519,12 @@ msgstr "Chagua muda kwenye orodha."
 
 msgid "Chagua kasi kwenye orodha."
 msgstr "Chagua kasi kwenye orodha."
+
+msgid "JamiiLite 5G %(version)s imefika!"
+msgstr "JamiiLite 5G %(version)s imefika!"
+
+msgid "Gusa kusasisha sasa."
+msgstr "Gusa kusasisha sasa."
+
+msgid "Maboresho mapya yanakusubiri. Gusa kusasisha sasa."
+msgstr "Maboresho mapya yanakusubiri. Gusa kusasisha sasa."

@@ -45,7 +45,7 @@ from ui.charts import daily_totals
 from . import push
 from .auth import token_expired
 from .models import AppAnnouncement, Device
-from .release import latest_release, refresh_release
+from .release import latest_release, refresh_release, release_notes
 
 # Namba moja: majaribio 5 kwa dakika 15. IP moja: 30 kwa dakika 15 (sawa na dashboard).
 LOGIN_LIMITS = ((5, timedelta(minutes=15)), (30, timedelta(minutes=15)))
@@ -649,6 +649,8 @@ class AppVersionView(APIView):
             "min_version": release.get("min_version", ""),
             "apk_url": apk_url,
             "size_bytes": release.get("size_bytes", 0),
+            # Nini kipya: app ya zamani inaonyesha hii kwenye karatasi ya kusasisha.
+            "notes": release_notes(release, "sw" if request.headers.get("Accept-Language", "").lower().startswith("sw") else "en"),
             "download_page": request.build_absolute_uri(reverse("pages:app")),
         })
 
@@ -679,6 +681,6 @@ class AppAnnounceView(APIView):
         announcement, created = AppAnnouncement.objects.get_or_create(build=build, defaults={"version": version})
         if not created:
             return Response({"announced": False, "reason": "already", "version": version})
-        announcement.devices = push.app_update(version)
+        announcement.devices = push.app_update(version, release)
         announcement.save(update_fields=["devices"])
         return Response({"announced": True, "version": version, "devices": announcement.devices})

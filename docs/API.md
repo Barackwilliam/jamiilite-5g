@@ -23,7 +23,7 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `POST wallet/withdraw/` | `{amount, phone, password}` | ombi jipya na salio jipya · 400 `errors.password` · 429 baada ya majaribio 5 mabaya |
 | `POST devices/` · `DELETE devices/` | `{token}` (token ya FCM) | 201 `{push_enabled}` · 204; simu 10 za karibuni tu zinabaki |
 | `POST app/announce/` | bila kuingia (Codemagic baada ya kupakia) | `{announced, version, devices}` au `reason` (`already`, `too_old`, `no_release`); toleo jipya (≤ saa 24) linatangazwa kwa arifa mara moja tu · 429 baada ya maombi 10/saa |
-| `GET app/version/` | bila kuingia | `{latest_version, latest_build, min_version, apk_url, size_bytes, download_page}`; chanzo ni `app/latest.json` kwenye Supabase Storage (Codemagic inaliandika) |
+| `GET app/version/` | bila kuingia | `{latest_version, latest_build, min_version, apk_url, size_bytes, notes, download_page}` (`notes` = "Nini kipya" kwa lugha ya `Accept-Language`, sw au en); chanzo ni `app/latest.json` kwenye Supabase Storage (Codemagic inaliandika) |
 
 ## Arifa (push)
 
