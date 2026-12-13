@@ -68,6 +68,18 @@ class AppReleaseTests(TestCase):
         self.assertContains(page, "/media/app/jamiilite-5g-1.0.3.apk")
         self.assertContains(page, "22.0 MB")
 
+    def test_download_page_walks_through_every_install_step(self):
+        self.publish()
+        page = self.client.get(reverse("pages:app"), HTTP_ACCEPT_LANGUAGE="sw")
+        self.assertContains(page, 'class="ap-step"', count=7)
+        for button in ("Download anyway", "Allow from this source", "Install anyway"):
+            self.assertContains(page, button)
+        self.assertContains(page, "img/app/home")
+
+    def test_homepage_links_to_app(self):
+        page = self.client.get(reverse("pages:home"))
+        self.assertContains(page, 'class="lp-app-link" href="%s"' % reverse("pages:app"))
+
     @override_settings(JAMIILITE_APP_VERSION="2.0.0", JAMIILITE_APP_APK_URL="https://example.test/app.apk")
     def test_env_overrides_manifest(self):
         self.publish()

@@ -114,6 +114,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Toleo jipya linatangazwa na Codemagic kwa `POST /api/v1/app/announce/` bila siri, kwa sababu backend inasoma `latest.json` yenyewe, inatangaza kila build mara moja tu na si toleo la zamani kuliko saa 24.
 - "Nini kipya" (`notes` za `latest.json`, en/sw, ≤ 6) zinarudishwa na `app/version/` kwa lugha ya simu na kuingia kwenye arifa ya toleo, kwa sababu karatasi ya sasisho ni ya app iliyosakinishwa na inahitaji maandishi kutoka server.
 - Udhibiti wa router kutoka app (kata mteja, muda wa bure, WiFi, kasi, jina) ni foleni ya `RouterCommand` inayotekelezwa kwenye check-in (~sekunde 10), kwa sababu router iko nyuma ya NAT na haipokei miunganisho kutoka nje; kila amri iko ndani ya `:parse` + on-error ili kosa moja lisivunje vocha.
+- Ukurasa wa `/app/` unaeleza kwa utulivu kila ujumbe wa Android (Chrome, ruhusa, Play Protect) kwa michoro ya HTML/CSS, si picha za simu halisi, kwa sababu maneno yanatofautiana kwa simu na michoro inatafsirika; picha halisi za app ziko `static/img/app/*.webp` (540px).
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
@@ -134,7 +135,8 @@ Imekamilika:
 - API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
-- App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; ukurasa wa kupakua `/app/`
+- App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app
+- Ukurasa wa `/app/` (premium): simu zenye picha halisi za app, ruhusa 4, hatua 7 za kusakinisha zenye michoro ya dirisha la Android na kitufe cha kugusa, maswali; homepage ina kitufe na sehemu ya app, menyu ina "App"
 - Wasifu kwa API (`PATCH me/`): jina, namba, lugha na logo (WebP 256px, fomu ile ile ya dashboard)
 
 Inaendelea:

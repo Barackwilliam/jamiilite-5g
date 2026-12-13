@@ -601,3 +601,22 @@ body.page-landing {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%); }
 }
+
+/* --- App ya Android: link ya hero na sehemu yake --- */
+.lp-app-link { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 10px 16px 10px 10px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--lp-line); text-decoration: none; transition: background 0.2s, transform 0.2s; }
+.page-landing .lp-app-link { color: var(--lp-text); }
+.lp-app-link:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
+.lp-app-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(245, 166, 35, 0.15); color: #FFC456; flex: none; }
+.lp-app-link b { display: block; font-size: 0.95rem; line-height: 1.2; }
+.lp-app-link small { display: block; color: var(--lp-muted); font-size: 0.8rem; }
+.lp-app-arrow { margin-left: 4px; color: #FFC456; transition: transform 0.2s; }
+.lp-app-link:hover .lp-app-arrow { transform: translateX(3px); }
+.lp-app-grid { display: grid; gap: 40px; align-items: center; padding: clamp(26px, 5vw, 48px); border-radius: 28px; background: radial-gradient(520px 300px at 15% 50%, rgba(245, 166, 35, 0.18), transparent 70%), var(--lp-card); border: 1px solid var(--lp-line); }
+.lp-app-phone { justify-self: center; width: min(230px, 64vw); aspect-ratio: 540 / 1170; padding: 7px; border-radius: 34px; background: linear-gradient(160deg, #2a3b5c, #0b1428 55%, #1c2a46); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08); transform: rotate(-4deg); }
+.lp-app-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 28px; }
+.lp-app-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; color: var(--lp-muted); }
+.lp-app-list li { position: relative; padding-left: 30px; }
+.lp-app-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: rgba(60, 207, 126, 0.16); color: #3ccf7e; font-size: 0.72rem; font-weight: 800; }
+@media (min-width: 820px) { .lp-app-grid { grid-template-columns: 300px minmax(0, 1fr); } }
+.lp-appsec .lp-eyebrow { text-align: left; }
+@media (max-width: 819px) { .lp-appsec .lp-eyebrow, .lp-appsec .lp-title.left { text-align: center; margin-left: auto; } .lp-appsec .lp-actions { justify-content: center; } }

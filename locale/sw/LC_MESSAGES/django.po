@@ -4528,3 +4528,413 @@ msgstr "Gusa kusasisha sasa."
 
 msgid "Maboresho mapya yanakusubiri. Gusa kusasisha sasa."
 msgstr "Maboresho mapya yanakusubiri. Gusa kusasisha sasa."
+
+msgid ""
+"Ona kila malipo yakiingia, tengeneza vocha na uzitume kwa WhatsApp, kata "
+"mteja au zima WiFi, yote kutoka kwenye simu yako."
+msgstr ""
+"Ona kila malipo yakiingia, tengeneza vocha na uzitume kwa WhatsApp, kata "
+"mteja au zima WiFi, yote kutoka kwenye simu yako."
+
+msgid "Pakua app bure"
+msgstr "Pakua app bure"
+
+msgid "Android"
+msgstr "Android"
+
+msgid "Inachukua chini ya dakika 2."
+msgstr "Inachukua chini ya dakika 2."
+
+msgid "Tazama hatua za kusakinisha"
+msgstr "Tazama hatua za kusakinisha"
+
+msgid "Uko kwenye kompyuta? Fungua"
+msgstr "Uko kwenye kompyuta? Fungua"
+
+msgid "kwenye simu yako ya Android."
+msgstr "kwenye simu yako ya Android."
+
+msgid "Imesainiwa na JamiiTek"
+msgstr "Imesainiwa na JamiiTek"
+
+msgid "Haisomi SMS wala picha zako"
+msgstr "Haisomi SMS wala picha zako"
+
+msgid "Inajisasisha yenyewe"
+msgstr "Inajisasisha yenyewe"
+
+msgid "Malipo mapya sasa hivi"
+msgstr "Malipo mapya sasa hivi"
+
+msgid "Dakika 2"
+msgstr "Dakika 2"
+
+msgid "Kusakinisha"
+msgstr "Kusakinisha"
+
+msgid "Ndani ya app"
+msgstr "Ndani ya app"
+
+msgid "Kila kitu cha dashboard, kwa kidole kimoja"
+msgstr "Kila kitu cha dashboard, kwa kidole kimoja"
+
+msgid "Arifa ya kila malipo"
+msgstr "Arifa ya kila malipo"
+
+msgid "Simu inalia mteja akilipa, hata app ikiwa imefungwa."
+msgstr "Simu inalia mteja akilipa, hata app ikiwa imefungwa."
+
+msgid "Vocha kwa sekunde"
+msgstr "Vocha kwa sekunde"
+
+msgid "Tengeneza vocha na uzitume kwa WhatsApp au SMS papo hapo."
+msgstr "Tengeneza vocha na uzitume kwa WhatsApp au SMS papo hapo."
+
+msgid "Router mkononi"
+msgstr "Router mkononi"
+
+msgid "Ona walio online, kata mteja, ongeza muda, zima WiFi au punguza kasi."
+msgstr "Ona walio online, kata mteja, ongeza muda, zima WiFi au punguza kasi."
+
+msgid "Salio na kutoa pesa"
+msgstr "Salio na kutoa pesa"
+
+msgid "Ona salio lako na utoe pesa kwenda namba yako, kwa password."
+msgstr "Ona salio lako na utoe pesa kwenda namba yako, kwa password."
+
+msgid "Kabla hujaanza, jua utakachokiona"
+msgstr "Kabla hujaanza, jua utakachokiona"
+
+msgid ""
+"App hii inapakuliwa kutoka website yetu, si Play Store. Kwa hiyo Android "
+"itakuonyesha jumbe chache za tahadhari na kukuomba ruhusa kabla ya "
+"kusakinisha. Ni kawaida kwa kila app inayopakuliwa nje ya Play Store, na "
+"kila ujumbe una kitufe chake cha kuendelea."
+msgstr ""
+"App hii inapakuliwa kutoka website yetu, si Play Store. Kwa hiyo Android "
+"itakuonyesha jumbe chache za tahadhari na kukuomba ruhusa kabla ya "
+"kusakinisha. Ni kawaida kwa kila app inayopakuliwa nje ya Play Store, na "
+"kila ujumbe una kitufe chake cha kuendelea."
+
+msgid "1. Chrome itauliza"
+msgstr "1. Chrome itauliza"
+
+msgid ""
+"Inakuuliza kama unataka kuweka faili la app. Unagusa “Download anyway”."
+msgstr ""
+"Inakuuliza kama unataka kuweka faili la app. Unagusa “Download anyway”."
+
+msgid "2. Simu itaomba ruhusa"
+msgstr "2. Simu itaomba ruhusa"
+
+msgid ""
+"Mara ya kwanza tu, unairuhusu Chrome kusakinisha app. Unawasha kitufe kimoja"
+" na kurudi."
+msgstr ""
+"Mara ya kwanza tu, unairuhusu Chrome kusakinisha app. Unawasha kitufe kimoja"
+" na kurudi."
+
+msgid "3. Play Protect inaweza kuuliza"
+msgstr "3. Play Protect inaweza kuuliza"
+
+msgid ""
+"Inasema haimjui msanidi kwa sababu app haiko Play Store. Unagusa “More "
+"details”, kisha “Install anyway”."
+msgstr ""
+"Inasema haimjui msanidi kwa sababu app haiko Play Store. Unagusa “More "
+"details”, kisha “Install anyway”."
+
+msgid "Ruhusa 4 tu ambazo app inaomba"
+msgstr "Ruhusa 4 tu ambazo app inaomba"
+
+msgid "Intaneti"
+msgstr "Intaneti"
+
+msgid "Kupata mauzo na vocha zako kutoka server."
+msgstr "Kupata mauzo na vocha zako kutoka server."
+
+msgid "Arifa"
+msgstr "Arifa"
+
+msgid "Kukuambia mteja akilipa au pesa ikitoka."
+msgstr "Kukuambia mteja akilipa au pesa ikitoka."
+
+msgid "Alama ya kidole"
+msgstr "Alama ya kidole"
+
+msgid "Kufunga app ukitaka. Alama yako haitoki kwenye simu."
+msgstr "Kufunga app ukitaka. Alama yako haitoki kwenye simu."
+
+msgid "Kusakinisha sasisho"
+msgstr "Kusakinisha sasisho"
+
+msgid "Ili app ijisasishe yenyewe toleo jipya likitoka."
+msgstr "Ili app ijisasishe yenyewe toleo jipya likitoka."
+
+msgid "Vitu ambavyo app haiwezi kuona"
+msgstr "Vitu ambavyo app haiwezi kuona"
+
+msgid "Majina ya simu"
+msgstr "Majina ya simu"
+
+msgid "Picha na faili"
+msgstr "Picha na faili"
+
+msgid "Mahali ulipo"
+msgstr "Mahali ulipo"
+
+msgid "Kamera"
+msgstr "Kamera"
+
+msgid "Maikrofoni"
+msgstr "Maikrofoni"
+
+msgid "Pesa za simu yako"
+msgstr "Pesa za simu yako"
+
+msgid "Hatua kwa hatua"
+msgstr "Hatua kwa hatua"
+
+msgid "Jinsi ya kusakinisha, bila kukwama"
+msgstr "Jinsi ya kusakinisha, bila kukwama"
+
+msgid ""
+"Picha zinaonyesha simu nyingi za Android. Kwenye simu yako maneno au rangi "
+"zinaweza kutofautiana kidogo, lakini hatua ni zile zile. Kitufe chenye "
+"mduara wa dhahabu ndicho cha kugusa."
+msgstr ""
+"Picha zinaonyesha simu nyingi za Android. Kwenye simu yako maneno au rangi "
+"zinaweza kutofautiana kidogo, lakini hatua ni zile zile. Kitufe chenye "
+"mduara wa dhahabu ndicho cha kugusa."
+
+msgid "Pakua"
+msgstr "Pakua"
+
+msgid "Gusa “Pakua app bure”, kisha “Download anyway”"
+msgstr "Gusa “Pakua app bure”, kisha “Download anyway”"
+
+msgid ""
+"Chrome itauliza kama unataka kupakua faili kwa sababu ni app (.apk). Hii ni "
+"kawaida kwa kila app inayopakuliwa nje ya Play Store."
+msgstr ""
+"Chrome itauliza kama unataka kupakua faili kwa sababu ni app (.apk). Hii ni "
+"kawaida kwa kila app inayopakuliwa nje ya Play Store."
+
+msgid "Gusa:"
+msgstr "Gusa:"
+
+msgid ""
+"Ujumbe huu unatokea kwa kila faili la app (.apk) linalopakuliwa kwenye "
+"Chrome."
+msgstr ""
+"Ujumbe huu unatokea kwa kila faili la app (.apk) linalopakuliwa kwenye "
+"Chrome."
+
+msgid "Ikimaliza kupakua, gusa “Open”"
+msgstr "Ikimaliza kupakua, gusa “Open”"
+
+msgid ""
+"Utaona ujumbe chini ya skrini au kwenye arifa. Kama umeukosa, fungua app ya "
+"“Files” au “Downloads” na uguse JamiiLite-5G.apk."
+msgstr ""
+"Utaona ujumbe chini ya skrini au kwenye arifa. Kama umeukosa, fungua app ya "
+"“Files” au “Downloads” na uguse JamiiLite-5G.apk."
+
+msgid "Ruhusu"
+msgstr "Ruhusu"
+
+msgid "Simu ikisema “not allowed”, gusa “Settings”"
+msgstr "Simu ikisema “not allowed”, gusa “Settings”"
+
+msgid ""
+"Mara ya kwanza tu, simu inataka uthibitishe kwamba unaruhusu Chrome (au "
+"Files) kusakinisha app. Hii haiwashi kitu kingine."
+msgstr ""
+"Mara ya kwanza tu, simu inataka uthibitishe kwamba unaruhusu Chrome (au "
+"Files) kusakinisha app. Hii haiwashi kitu kingine."
+
+msgid "Washa “Allow from this source”, kisha rudi nyuma"
+msgstr "Washa “Allow from this source”, kisha rudi nyuma"
+
+msgid ""
+"Washa kitufe hicho kimoja, kisha bonyeza kishale cha kurudi (←). Dirisha la "
+"kusakinisha litarudi lenyewe."
+msgstr ""
+"Washa kitufe hicho kimoja, kisha bonyeza kishale cha kurudi (←). Dirisha la "
+"kusakinisha litarudi lenyewe."
+
+msgid "Washa:"
+msgstr "Washa:"
+
+msgid ""
+"Ukimaliza kusakinisha unaweza kuzima ruhusa hii tena. App itaendelea kufanya"
+" kazi."
+msgstr ""
+"Ukimaliza kusakinisha unaweza kuzima ruhusa hii tena. App itaendelea kufanya"
+" kazi."
+
+msgid "Sakinisha"
+msgstr "Sakinisha"
+
+msgid "Gusa “Install”"
+msgstr "Gusa “Install”"
+
+msgid "Play Protect"
+msgstr "Play Protect"
+
+msgid "Play Protect ikiuliza: “More details”, kisha “Install anyway”"
+msgstr "Play Protect ikiuliza: “More details”, kisha “Install anyway”"
+
+msgid ""
+"Play Protect inasema haimjui msanidi (developer) kwa sababu app haiko Play "
+"Store bado. Gusa “More details” ili kuona kitufe cha “Install anyway”."
+msgstr ""
+"Play Protect inasema haimjui msanidi (developer) kwa sababu app haiko Play "
+"Store bado. Gusa “More details” ili kuona kitufe cha “Install anyway”."
+
+msgid ""
+"Ikikupa “Scan app”, iguse: itaichunguza app na kukuambia haina tatizo, kisha"
+" uguse “Install”. Usizime Play Protect."
+msgstr ""
+"Ikikupa “Scan app”, iguse: itaichunguza app na kukuambia haina tatizo, kisha"
+" uguse “Install”. Usizime Play Protect."
+
+msgid "Tayari"
+msgstr "Tayari"
+
+msgid "Fungua app na uingie"
+msgstr "Fungua app na uingie"
+
+msgid ""
+"Tumia namba ya simu na password ile ile unayotumia kwenye website. Huna "
+"akaunti? Jisajili bure kwenye website kwanza."
+msgstr ""
+"Tumia namba ya simu na password ile ile unayotumia kwenye website. Huna "
+"akaunti? Jisajili bure kwenye website kwanza."
+
+msgid ""
+"Kuanzia hapo, matoleo mapya yanakuja ndani ya app: ukiambiwa kuna toleo "
+"jipya, gusa “Sasisha” na app itajisasisha yenyewe."
+msgstr ""
+"Kuanzia hapo, matoleo mapya yanakuja ndani ya app: ukiambiwa kuna toleo "
+"jipya, gusa “Sasisha” na app itajisasisha yenyewe."
+
+msgid "Ukikwama"
+msgstr "Ukikwama"
+
+msgid "Maswali ya kawaida"
+msgstr "Maswali ya kawaida"
+
+msgid "Sioni kitufe cha “Install anyway”."
+msgstr "Sioni kitufe cha “Install anyway”."
+
+msgid ""
+"Gusa “More details” au kishale (⌄) chini ya ujumbe wa Play Protect, kitufe "
+"kinajitokeza hapo. Kwenye simu nyingine unagusa “Scan app” kwanza, kisha "
+"“Install”."
+msgstr ""
+"Gusa “More details” au kishale (⌄) chini ya ujumbe wa Play Protect, kitufe "
+"kinajitokeza hapo. Kwenye simu nyingine unagusa “Scan app” kwanza, kisha "
+"“Install”."
+
+msgid "Simu inasema “App not installed”."
+msgstr "Simu inasema “App not installed”."
+
+msgid ""
+"Mara nyingi ni nafasi ndogo kwenye simu, au faili halikumaliza kupakuliwa. "
+"Futa APK ya zamani kwenye Downloads, hakikisha kuna nafasi ya MB 100, kisha "
+"pakua tena kutoka ukurasa huu."
+msgstr ""
+"Mara nyingi ni nafasi ndogo kwenye simu, au faili halikumaliza kupakuliwa. "
+"Futa APK ya zamani kwenye Downloads, hakikisha kuna nafasi ya MB 100, kisha "
+"pakua tena kutoka ukurasa huu."
+
+msgid "Je, app hii ni salama kweli?"
+msgstr "Je, app hii ni salama kweli?"
+
+msgid ""
+"Ndiyo. Ni app ile ile ya JamiiLite 5G unayotumia kwenye website, "
+"imetengenezwa na kusainiwa na JamiiTek. Inaomba ruhusa 4 tu zilizoorodheshwa"
+" hapo juu, na haina uwezo wa kusoma SMS, picha, majina au pesa za simu yako."
+msgstr ""
+"Ndiyo. Ni app ile ile ya JamiiLite 5G unayotumia kwenye website, "
+"imetengenezwa na kusainiwa na JamiiTek. Inaomba ruhusa 4 tu zilizoorodheshwa"
+" hapo juu, na haina uwezo wa kusoma SMS, picha, majina au pesa za simu yako."
+
+msgid "Nitapataje matoleo mapya?"
+msgstr "Nitapataje matoleo mapya?"
+
+msgid ""
+"Hupaswi kurudi hapa. App inakuletea arifa toleo jipya likitoka, na ukigusa "
+"“Sasisha” inajipakua na kujisakinisha juu ya ile ya zamani. Data yako "
+"haipotei."
+msgstr ""
+"Hupaswi kurudi hapa. App inakuletea arifa toleo jipya likitoka, na ukigusa "
+"“Sasisha” inajipakua na kujisakinisha juu ya ile ya zamani. Data yako "
+"haipotei."
+
+msgid "Nina iPhone. Naweza kutumia?"
+msgstr "Nina iPhone. Naweza kutumia?"
+
+msgid ""
+"Kwa sasa app ni ya Android tu. Kwenye iPhone, fungua dashboard kwenye "
+"Safari: ina kila kitu ambacho app inacho."
+msgstr ""
+"Kwa sasa app ni ya Android tu. Kwenye iPhone, fungua dashboard kwenye "
+"Safari: ina kila kitu ambacho app inacho."
+
+msgid "Mtu amenitumia APK kwenye WhatsApp. Niisakinishe?"
+msgstr "Mtu amenitumia APK kwenye WhatsApp. Niisakinishe?"
+
+msgid ""
+"Hapana. Pakua kutoka wifi.jamiitek.co.tz/app tu. Faili linalotumwa na mtu "
+"linaweza kuwa limebadilishwa."
+msgstr ""
+"Hapana. Pakua kutoka wifi.jamiitek.co.tz/app tu. Faili linalotumwa na mtu "
+"linaweza kuwa limebadilishwa."
+
+msgid "Tayari kuanza?"
+msgstr "Tayari kuanza?"
+
+msgid "Pakua app, ingia, na uone mauzo yako yakiingia moja kwa moja."
+msgstr "Pakua app, ingia, na uone mauzo yako yakiingia moja kwa moja."
+
+msgid "Umekwama? Tuandikie WhatsApp"
+msgstr "Umekwama? Tuandikie WhatsApp"
+
+msgid "Biashara yako ya WiFi, <em>mfukoni mwako.</em>"
+msgstr "Biashara yako ya WiFi, <em>mfukoni mwako.</em>"
+
+msgid ""
+"<strong>Kanuni moja muhimu:</strong> pakua app kutoka ukurasa huu tu "
+"(wifi.jamiitek.co.tz/app). Usisakinishe APK uliyotumiwa kwenye WhatsApp au "
+"na mtu mwingine."
+msgstr ""
+"<strong>Kanuni moja muhimu:</strong> pakua app kutoka ukurasa huu tu "
+"(wifi.jamiitek.co.tz/app). Usisakinishe APK uliyotumiwa kwenye WhatsApp au "
+"na mtu mwingine."
+
+msgid ""
+"Hakikisha jina ni <strong>JamiiLite 5G</strong> na lina nembo ya WiFi ya "
+"dhahabu."
+msgstr ""
+"Hakikisha jina ni <strong>JamiiLite 5G</strong> na lina nembo ya WiFi ya "
+"dhahabu."
+
+msgid "Pakua app ya Android"
+msgstr "Pakua app ya Android"
+
+msgid "Simamia biashara kutoka simu yako"
+msgstr "Simamia biashara kutoka simu yako"
+
+msgid "Simu inalia kila mteja akilipa"
+msgstr "Simu inalia kila mteja akilipa"
+
+msgid "Tengeneza vocha na uzitume kwa WhatsApp"
+msgstr "Tengeneza vocha na uzitume kwa WhatsApp"
+
+msgid "Kata mteja, ongeza muda au zima WiFi ukiwa popote"
+msgstr "Kata mteja, ongeza muda au zima WiFi ukiwa popote"
+
+msgid "App"
+msgstr "App"

@@ -49,6 +49,7 @@
         <a href="{% url 'pages:home' %}#bei">{% translate "Bei" %}</a>
         <a href="{% url 'pages:mahitaji' %}" {% if request.resolver_match.url_name == 'mahitaji' %}aria-current="page"{% endif %}>{% translate "Mahitaji" %}</a>
         <a href="{% url 'pages:mwongozo' %}" {% if request.resolver_match.url_name == 'mwongozo' %}aria-current="page"{% endif %}>{% translate "Mwongozo" %}</a>
+        <a href="{% url 'pages:app' %}" {% if request.resolver_match.url_name == 'app' %}aria-current="page"{% endif %}>{% translate "App" %}</a>
         <span class="nav-lang">{% include "ui/_lang_links.html" %}</span>
         <a class="nav-login" href="{% url 'dashboard:login' %}">{% translate "Ingia" %}</a>
         <a class="nav-cta" href="{% url 'dashboard:signup' %}">{% translate "Anza bure" %}</a>
@@ -73,6 +74,7 @@
       <a href="{% url 'pages:home' %}#bei">{% translate "Bei" %}</a>
       <a href="{% url 'pages:mahitaji' %}" {% if here == 'mahitaji' %}aria-current="page"{% endif %}>{% translate "Mahitaji" %}</a>
       <a href="{% url 'pages:mwongozo' %}" {% if here == 'mwongozo' %}aria-current="page"{% endif %}>{% translate "Mwongozo wa kuunganisha" %}</a>
+      <a href="{% url 'pages:app' %}" {% if here == 'app' %}aria-current="page"{% endif %}>{% translate "App ya Android" %}</a>
 
       <p class="side-group">{% translate "Makala" %}</p>
       <a href="{% url 'pages:makala' %}" {% if here == 'makala' %}aria-current="page"{% endif %}>{% translate "Makala zote" %}</a>

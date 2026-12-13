@@ -1,67 +1,323 @@
 {% extends "pages/base.html" %}
-{% load i18n %}
+{% load static i18n %}
 
 {% block title %}{% translate "App ya Android" %} · JamiiLite 5G{% endblock %}
 {% block description %}{% translate "Pakua app ya JamiiLite 5G kwa Android: ona mauzo, tengeneza vocha na simamia routers zako popote ulipo." %}{% endblock %}
-
-{% block head %}
-<style>
-  .app-hero { display: grid; gap: 28px; align-items: center; }
-  .app-card { padding: 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); text-align: center; }
-  .app-icon { width: 84px; height: 84px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 24px; background: var(--grad); color: var(--brand-text); }
-  .app-card .btn { width: 100%; justify-content: center; margin-top: 16px; }
-  .app-meta { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
-  .app-note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--brand-soft); color: var(--text); font-size: 0.95rem; text-align: left; }
-  @media (min-width: 820px) { .app-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
-</style>
-{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/apppage.css' %}">{% endblock %}
 
 {% block content %}
-<section class="page-head">
-  <div class="wrap app-hero">
+{% with apk=release.apk_url %}
+<div class="ap">
+
+{# ================= Hero ================= #}
+<section class="ap-hero">
+  <div class="wrap ap-hero-grid">
     <div>
-      <p class="eyebrow">{% translate "App ya Android" %}</p>
-      <h1>{% translate "Biashara yako ya WiFi, mfukoni mwako" %}</h1>
-      <p class="lead">{% translate "Ona mauzo yanavyoingia, tengeneza vocha na uzishiriki kwa WhatsApp, na simamia routers zako bila kufungua kivinjari." %}</p>
-    </div>
-    <div class="app-card" id="pakua">
-      <div class="app-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 10.5a11 11 0 0 1 15 0"/><path d="M7.8 13.8a6.5 6.5 0 0 1 8.4 0"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+      <p class="ap-eyebrow">{% translate "App ya Android" %}{% if release.version %} · {% blocktranslate with version=release.version %}Toleo {{ version }}{% endblocktranslate %}{% endif %}</p>
+      <h1>{% blocktranslate %}Biashara yako ya WiFi, <em>mfukoni mwako.</em>{% endblocktranslate %}</h1>
+      <p class="ap-lead">{% translate "Ona kila malipo yakiingia, tengeneza vocha na uzitume kwa WhatsApp, kata mteja au zima WiFi, yote kutoka kwenye simu yako." %}</p>
+
+      {% if apk %}
+      <div class="ap-get" id="pakua">
+        <a class="ap-dl" href="{{ apk }}" download>
+          <span class="ap-dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+          <span><b>{% translate "Pakua app bure" %}</b><small>{% translate "Android" %}{% if release_size_mb %} · {{ release_size_mb }} MB{% endif %}</small></span>
+        </a>
+        <p class="ap-get-meta">{% translate "Inachukua chini ya dakika 2." %}<br><a href="#hatua">{% translate "Tazama hatua za kusakinisha" %} ↓</a></p>
       </div>
-      <h2>JamiiLite 5G</h2>
-      {% if release.apk_url %}
-        <p class="app-meta">{% blocktranslate with version=release.version %}Toleo {{ version }}{% endblocktranslate %}{% if release_size_mb %} · {{ release_size_mb }} MB{% endif %} · Android</p>
-        <a class="btn btn-primary" href="{{ release.apk_url }}" download>{% translate "Pakua APK" %}</a>
-        <p class="app-note">{% translate "App ni ya wamiliki wa WiFi waliojisajili. Ingia kwa namba ya simu na password ile ile ya website." %}</p>
+      <p class="ap-desktop-hint">{% translate "Uko kwenye kompyuta? Fungua" %} <code>wifi.jamiitek.co.tz/app</code> {% translate "kwenye simu yako ya Android." %}</p>
       {% else %}
-        <p class="app-meta">{% translate "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari." %}</p>
-        <a class="btn btn-primary" href="{% url 'dashboard:login' %}">{% translate "Ingia kwenye dashboard" %}</a>
+      <div class="ap-get">
+        <a class="ap-dl" href="{% url 'dashboard:login' %}"><span><b>{% translate "Ingia kwenye dashboard" %}</b><small>{% translate "App inakuja hivi karibuni. Kwa sasa tumia dashboard kwenye kivinjari." %}</small></span></a>
+      </div>
       {% endif %}
+
+      <ul class="ap-trust">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{% translate "Imesainiwa na JamiiTek" %}</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{% translate "Haisomi SMS wala picha zako" %}</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{% translate "Inajisasisha yenyewe" %}</li>
+      </ul>
+    </div>
+
+    <div class="ap-phones" aria-hidden="true">
+      <div class="ap-phone ap-phone-left"><img src="{% static 'img/app/router.webp' %}" alt="" width="540" height="1170" loading="lazy"></div>
+      <div class="ap-phone ap-phone-right"><img src="{% static 'img/app/wallet.webp' %}" alt="" width="540" height="1170" loading="lazy"></div>
+      <div class="ap-phone ap-phone-main"><img src="{% static 'img/app/home.webp' %}" alt="" width="540" height="1170" fetchpriority="high"></div>
+      <div class="ap-float-chip ap-chip-sale"><span class="dot"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7.5C17 5.6 14.8 4 12 4S7 5.6 7 7.5 9.2 11 12 11.5s5 1.9 5 4-2.2 3.5-5 3.5-5-1.6-5-3.5"/></svg></span><span><b>+ Tsh 1,000</b><small>{% translate "Malipo mapya sasa hivi" %}</small></span></div>
+      <div class="ap-float-chip ap-chip-safe"><span class="dot"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>{% translate "Dakika 2" %}</b><small>{% translate "Kusakinisha" %}</small></span></div>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap narrow">
-    <h2 class="section-title left">{% translate "Jinsi ya kusakinisha" %}</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-num">1</span>
-        <h3>{% translate "Pakua APK" %}</h3>
-        <p>{% translate "Fungua ukurasa huu kwenye simu yako ya Android na ubonyeze “Pakua APK”." %}</p>
-      </li>
-      <li class="step">
-        <span class="step-num">2</span>
-        <h3>{% translate "Ruhusu kusakinisha" %}</h3>
-        <p>{% translate "Fungua faili ulilopakua. Simu ikiuliza, ruhusu “Sakinisha app zisizojulikana” kwa kivinjari chako. Ukiona onyo la Play Protect, chagua “Sakinisha hata hivyo”: app haiko Play Store bado." %}</p>
-      </li>
-      <li class="step">
-        <span class="step-num">3</span>
-        <h3>{% translate "Ingia" %}</h3>
-        <p>{% translate "Tumia namba ya simu na password ile ile unayotumia kwenye website." %}</p>
-      </li>
-    </ol>
-    <p class="muted">{% translate "Matoleo mapya yanakuja ndani ya app yenyewe: ukiambiwa kuna toleo jipya, bonyeza “Sasisha” na app itajisasisha." %}</p>
+{# ================= Vipengele ================= #}
+<section class="ap-block" style="padding-top: 20px">
+  <div class="wrap">
+    <div class="ap-center">
+      <p class="ap-eyebrow">{% translate "Ndani ya app" %}</p>
+      <h2 class="ap-title">{% translate "Kila kitu cha dashboard, kwa kidole kimoja" %}</h2>
+    </div>
+    <ul class="ap-features">
+      <li><span class="ap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><h3>{% translate "Arifa ya kila malipo" %}</h3><p>{% translate "Simu inalia mteja akilipa, hata app ikiwa imefungwa." %}</p></li>
+      <li><span class="ap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4 2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><h3>{% translate "Vocha kwa sekunde" %}</h3><p>{% translate "Tengeneza vocha na uzitume kwa WhatsApp au SMS papo hapo." %}</p></li>
+      <li><span class="ap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8 13l-2-6M16 13l2-6"/></svg></span><h3>{% translate "Router mkononi" %}</h3><p>{% translate "Ona walio online, kata mteja, ongeza muda, zima WiFi au punguza kasi." %}</p></li>
+      <li><span class="ap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h.01"/><path d="M3 10h18"/></svg></span><h3>{% translate "Salio na kutoa pesa" %}</h3><p>{% translate "Ona salio lako na utoe pesa kwenda namba yako, kwa password." %}</p></li>
+    </ul>
   </div>
 </section>
+
+{# ================= Utakachokiona ================= #}
+<section class="ap-block" id="kabla" style="padding-top: 0">
+  <div class="wrap">
+    <div class="ap-safe">
+      <div class="ap-safe-head">
+        <span class="ap-shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></span>
+        <div>
+          <h2 class="ap-title">{% translate "Kabla hujaanza, jua utakachokiona" %}</h2>
+          <p class="ap-sub" style="max-width: 760px">{% translate "App hii inapakuliwa kutoka website yetu, si Play Store. Kwa hiyo Android itakuonyesha jumbe chache za tahadhari na kukuomba ruhusa kabla ya kusakinisha. Ni kawaida kwa kila app inayopakuliwa nje ya Play Store, na kila ujumbe una kitufe chake cha kuendelea." %}</p>
+        </div>
+      </div>
+
+      <div class="ap-safe-grid">
+        <div class="ap-why">
+          <h3>{% translate "1. Chrome itauliza" %}</h3>
+          <p>{% translate "Inakuuliza kama unataka kuweka faili la app. Unagusa “Download anyway”." %}</p>
+        </div>
+        <div class="ap-why">
+          <h3>{% translate "2. Simu itaomba ruhusa" %}</h3>
+          <p>{% translate "Mara ya kwanza tu, unairuhusu Chrome kusakinisha app. Unawasha kitufe kimoja na kurudi." %}</p>
+        </div>
+        <div class="ap-why">
+          <h3>{% translate "3. Play Protect inaweza kuuliza" %}</h3>
+          <p>{% translate "Inasema haimjui msanidi kwa sababu app haiko Play Store. Unagusa “More details”, kisha “Install anyway”." %}</p>
+        </div>
+      </div>
+
+      <div class="ap-perm">
+        <div class="ap-perm-card">
+          <h3><span class="ap-yes">✓</span>{% translate "Ruhusa 4 tu ambazo app inaomba" %}</h3>
+          <ul>
+            <li><span class="ap-yes">✓</span><div>{% translate "Intaneti" %}<small>{% translate "Kupata mauzo na vocha zako kutoka server." %}</small></div></li>
+            <li><span class="ap-yes">✓</span><div>{% translate "Arifa" %}<small>{% translate "Kukuambia mteja akilipa au pesa ikitoka." %}</small></div></li>
+            <li><span class="ap-yes">✓</span><div>{% translate "Alama ya kidole" %}<small>{% translate "Kufunga app ukitaka. Alama yako haitoki kwenye simu." %}</small></div></li>
+            <li><span class="ap-yes">✓</span><div>{% translate "Kusakinisha sasisho" %}<small>{% translate "Ili app ijisasishe yenyewe toleo jipya likitoka." %}</small></div></li>
+          </ul>
+        </div>
+        <div class="ap-perm-card">
+          <h3><span class="ap-no">✕</span>{% translate "Vitu ambavyo app haiwezi kuona" %}</h3>
+          <div class="ap-tags">
+            <span>SMS</span><span>{% translate "Majina ya simu" %}</span><span>{% translate "Picha na faili" %}</span><span>{% translate "Mahali ulipo" %}</span><span>{% translate "Kamera" %}</span><span>{% translate "Maikrofoni" %}</span><span>{% translate "Pesa za simu yako" %}</span>
+          </div>
+          <p class="ap-golden">{% blocktranslate %}<strong>Kanuni moja muhimu:</strong> pakua app kutoka ukurasa huu tu (wifi.jamiitek.co.tz/app). Usisakinishe APK uliyotumiwa kwenye WhatsApp au na mtu mwingine.{% endblocktranslate %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================= Hatua ================= #}
+<section class="ap-block" id="hatua" style="padding-top: 0">
+  <div class="wrap">
+    <div class="ap-center">
+      <p class="ap-eyebrow">{% translate "Hatua kwa hatua" %}</p>
+      <h2 class="ap-title">{% translate "Jinsi ya kusakinisha, bila kukwama" %}</h2>
+      <p class="ap-sub">{% translate "Picha zinaonyesha simu nyingi za Android. Kwenye simu yako maneno au rangi zinaweza kutofautiana kidogo, lakini hatua ni zile zile. Kitufe chenye mduara wa dhahabu ndicho cha kugusa." %}</p>
+    </div>
+
+    <ol class="ap-steps">
+      {# 1. Chrome #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">1</span>{% translate "Pakua" %}</p>
+          <h3>{% translate "Gusa “Pakua app bure”, kisha “Download anyway”" %}</h3>
+          <p>{% translate "Chrome itauliza kama unataka kupakua faili kwa sababu ni app (.apk). Hii ni kawaida kwa kila app inayopakuliwa nje ya Play Store." %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} Download anyway</span>
+          <p class="ap-calm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{% translate "Ujumbe huu unatokea kwa kila faili la app (.apk) linalopakuliwa kwenye Chrome." %}</p>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:41</span><span>●●● 4G</span></div>
+          <div class="ap-chrome"><i></i>wifi.jamiitek.co.tz/app</div>
+          <div class="ap-page"><i class="pg-pill"></i><i class="pg-h"></i><i class="pg-h s"></i><i class="pg-t"></i><i class="pg-t"></i><i class="pg-btn"></i></div>
+          <div class="ap-dim"></div>
+          <div class="ap-dialog">
+            <h4>Download file?</h4>
+            <p>This type of file can harm your device. Do you want to keep JamiiLite-5G.apk anyway?</p>
+            <div class="ap-btns"><span>Cancel</span><span class="ap-tap">Download anyway<i class="ap-touch"></i></span></div>
+          </div>
+        </div></div>
+      </li>
+
+      {# 2. Fungua #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">2</span>{% translate "Fungua" %}</p>
+          <h3>{% translate "Ikimaliza kupakua, gusa “Open”" %}</h3>
+          <p>{% translate "Utaona ujumbe chini ya skrini au kwenye arifa. Kama umeukosa, fungua app ya “Files” au “Downloads” na uguse JamiiLite-5G.apk." %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} Open</span>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:42</span><span>●●● 4G</span></div>
+          <div class="ap-chrome"><i></i>wifi.jamiitek.co.tz/app</div>
+          <div class="ap-page"><i class="pg-pill"></i><i class="pg-h"></i><i class="pg-h s"></i><i class="pg-t"></i><i class="pg-t"></i><i class="pg-btn"></i></div>
+          <div class="ap-dialog" style="padding: 14px 16px">
+            <div class="app-line" style="margin-bottom: 4px"><span class="ap-micon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/></svg></span><span>JamiiLite-5G.apk<br><small style="font-weight: 400; color: #5f6878">Download complete</small></span></div>
+            <div class="ap-btns"><span class="ap-tap fill">Open<i class="ap-touch"></i></span></div>
+          </div>
+        </div></div>
+      </li>
+
+      {# 3. Ruhusa #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">3</span>{% translate "Ruhusu" %}</p>
+          <h3>{% translate "Simu ikisema “not allowed”, gusa “Settings”" %}</h3>
+          <p>{% translate "Mara ya kwanza tu, simu inataka uthibitishe kwamba unaruhusu Chrome (au Files) kusakinisha app. Hii haiwashi kitu kingine." %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} Settings</span>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:42</span><span>●●● 4G</span></div>
+          <div class="ap-page" style="margin-top: 20px"><i class="pg-pill"></i><i class="pg-h"></i><i class="pg-h s"></i><i class="pg-t"></i><i class="pg-t"></i><i class="pg-btn"></i></div>
+          <div class="ap-dim"></div>
+          <div class="ap-dialog mid">
+            <h4>Install blocked</h4>
+            <p>For your security, your phone currently isn't allowed to install unknown apps from this source. You can change this in Settings.</p>
+            <div class="ap-btns"><span>Cancel</span><span class="ap-tap">Settings<i class="ap-touch"></i></span></div>
+          </div>
+        </div></div>
+      </li>
+
+      {# 4. Washa #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">4</span>{% translate "Ruhusu" %}</p>
+          <h3>{% translate "Washa “Allow from this source”, kisha rudi nyuma" %}</h3>
+          <p>{% translate "Washa kitufe hicho kimoja, kisha bonyeza kishale cha kurudi (←). Dirisha la kusakinisha litarudi lenyewe." %}</p>
+          <span class="ap-tapchip">{% translate "Washa:" %} Allow from this source</span>
+          <p class="ap-calm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{% translate "Ukimaliza kusakinisha unaweza kuzima ruhusa hii tena. App itaendelea kufanya kazi." %}</p>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:43</span><span>●●● 4G</span></div>
+          <div class="ap-settings">
+            <div class="back">← Install unknown apps</div>
+            <div class="row-app"><span class="ap-micon" style="background: #fff; box-shadow: 0 0 0 1px #d5dbe6"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10" fill="#1a73e8"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg></span>Chrome</div>
+            <div class="ap-toggle-row ap-tap" style="border-radius: 18px">Allow from this source<span class="ap-toggle"></span><i class="ap-touch" style="right: 4px; bottom: -6px"></i></div>
+            <p class="note">Your phone and personal data are more vulnerable to attack by unknown apps.</p>
+          </div>
+        </div></div>
+      </li>
+
+      {# 5. Install #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">5</span>{% translate "Sakinisha" %}</p>
+          <h3>{% translate "Gusa “Install”" %}</h3>
+          <p>{% blocktranslate %}Hakikisha jina ni <strong>JamiiLite 5G</strong> na lina nembo ya WiFi ya dhahabu.{% endblocktranslate %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} Install</span>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:43</span><span>●●● 4G</span></div>
+          <div class="ap-page" style="margin-top: 20px"><i class="pg-pill"></i><i class="pg-h"></i><i class="pg-h s"></i><i class="pg-t"></i><i class="pg-t"></i><i class="pg-btn"></i></div>
+          <div class="ap-dim"></div>
+          <div class="ap-dialog">
+            <div class="app-line"><span class="ap-micon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 10.5a11 11 0 0 1 15 0"/><path d="M7.8 13.8a6.5 6.5 0 0 1 8.4 0"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>JamiiLite 5G</div>
+            <p>Do you want to install this app?</p>
+            <div class="ap-btns"><span>Cancel</span><span class="ap-tap">Install<i class="ap-touch"></i></span></div>
+          </div>
+        </div></div>
+      </li>
+
+      {# 6. Play Protect #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">6</span>{% translate "Play Protect" %}</p>
+          <h3>{% translate "Play Protect ikiuliza: “More details”, kisha “Install anyway”" %}</h3>
+          <p>{% translate "Play Protect inasema haimjui msanidi (developer) kwa sababu app haiko Play Store bado. Gusa “More details” ili kuona kitufe cha “Install anyway”." %}</p>
+          <p>{% translate "Ikikupa “Scan app”, iguse: itaichunguza app na kukuambia haina tatizo, kisha uguse “Install”. Usizime Play Protect." %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} More details → Install anyway</span>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-screen">
+          <div class="ap-status"><span>9:43</span><span>●●● 4G</span></div>
+          <div class="ap-page" style="margin-top: 20px"><i class="pg-pill"></i><i class="pg-h"></i><i class="pg-h s"></i><i class="pg-t"></i><i class="pg-t"></i><i class="pg-btn"></i></div>
+          <div class="ap-dim"></div>
+          <div class="ap-dialog mid center">
+            <span class="ap-pp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></span>
+            <h4>Blocked by Play Protect</h4>
+            <p>Play Protect doesn't recognise this app's developer. Apps from unknown developers can sometimes be unsafe.</p>
+            <div class="ap-more">More details ⌃<br>This app was not found on the Play Store.</div>
+            <div class="ap-btns stack"><span class="fill">OK</span><span class="ap-tap">Install anyway<i class="ap-touch"></i></span></div>
+          </div>
+        </div></div>
+      </li>
+
+      {# 7. Ingia #}
+      <li class="ap-step">
+        <div class="ap-step-copy">
+          <p class="ap-step-kicker"><span class="ap-step-num">7</span>{% translate "Tayari" %}</p>
+          <h3>{% translate "Fungua app na uingie" %}</h3>
+          <p>{% translate "Tumia namba ya simu na password ile ile unayotumia kwenye website. Huna akaunti? Jisajili bure kwenye website kwanza." %}</p>
+          <p>{% translate "Kuanzia hapo, matoleo mapya yanakuja ndani ya app: ukiambiwa kuna toleo jipya, gusa “Sasisha” na app itajisasisha yenyewe." %}</p>
+          <span class="ap-tapchip">{% translate "Gusa:" %} Open</span>
+        </div>
+        <div class="ap-mock" aria-hidden="true"><div class="ap-shot"><img src="{% static 'img/app/signin.webp' %}" alt="" width="540" height="1170" loading="lazy"></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{# ================= Maswali ================= #}
+<section class="ap-block" style="padding-top: 0">
+  <div class="wrap narrow">
+    <div class="ap-center">
+      <p class="ap-eyebrow">{% translate "Ukikwama" %}</p>
+      <h2 class="ap-title">{% translate "Maswali ya kawaida" %}</h2>
+    </div>
+    <div class="ap-faq">
+      <details>
+        <summary>{% translate "Sioni kitufe cha “Install anyway”." %}</summary>
+        <p>{% translate "Gusa “More details” au kishale (⌄) chini ya ujumbe wa Play Protect, kitufe kinajitokeza hapo. Kwenye simu nyingine unagusa “Scan app” kwanza, kisha “Install”." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Simu inasema “App not installed”." %}</summary>
+        <p>{% translate "Mara nyingi ni nafasi ndogo kwenye simu, au faili halikumaliza kupakuliwa. Futa APK ya zamani kwenye Downloads, hakikisha kuna nafasi ya MB 100, kisha pakua tena kutoka ukurasa huu." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Je, app hii ni salama kweli?" %}</summary>
+        <p>{% translate "Ndiyo. Ni app ile ile ya JamiiLite 5G unayotumia kwenye website, imetengenezwa na kusainiwa na JamiiTek. Inaomba ruhusa 4 tu zilizoorodheshwa hapo juu, na haina uwezo wa kusoma SMS, picha, majina au pesa za simu yako." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Nitapataje matoleo mapya?" %}</summary>
+        <p>{% translate "Hupaswi kurudi hapa. App inakuletea arifa toleo jipya likitoka, na ukigusa “Sasisha” inajipakua na kujisakinisha juu ya ile ya zamani. Data yako haipotei." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Nina iPhone. Naweza kutumia?" %}</summary>
+        <p>{% translate "Kwa sasa app ni ya Android tu. Kwenye iPhone, fungua dashboard kwenye Safari: ina kila kitu ambacho app inacho." %}</p>
+      </details>
+      <details>
+        <summary>{% translate "Mtu amenitumia APK kwenye WhatsApp. Niisakinishe?" %}</summary>
+        <p>{% translate "Hapana. Pakua kutoka wifi.jamiitek.co.tz/app tu. Faili linalotumwa na mtu linaweza kuwa limebadilishwa." %}</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{# ================= Mwisho ================= #}
+<section class="ap-block" style="padding-top: 0">
+  <div class="wrap">
+    <div class="ap-final">
+      <h2 class="ap-title">{% translate "Tayari kuanza?" %}</h2>
+      <p class="ap-sub" style="margin: 0 auto">{% translate "Pakua app, ingia, na uone mauzo yako yakiingia moja kwa moja." %}</p>
+      <div class="ap-get">
+        {% if apk %}
+        <a class="ap-dl" href="{{ apk }}" download>
+          <span class="ap-dl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+          <span><b>{% translate "Pakua app bure" %}</b><small>{% translate "Android" %}{% if release.version %} · {% blocktranslate with version=release.version %}Toleo {{ version }}{% endblocktranslate %}{% endif %}</small></span>
+        </a>
+        {% endif %}
+        {% if whatsapp_url %}<a class="ap-help" href="{{ whatsapp_url }}" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>{% translate "Umekwama? Tuandikie WhatsApp" %}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+{% endwith %}
 {% endblock %}
