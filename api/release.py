@@ -18,6 +18,29 @@ log = logging.getLogger(__name__)
 MANIFEST_PATH = "app/latest.json"
 CACHE_KEY = "app-release:v1"
 CACHE_SECONDS = 300
+NOTE_LANGUAGES = ("en", "sw")
+MAX_NOTES = 6
+MAX_NOTE_LENGTH = 140
+
+
+def _notes(raw):
+    """Nini kipya, kwa kila lugha: {"en": [...], "sw": [...]}; mistari michache na mifupi tu."""
+    if not isinstance(raw, dict):
+        return {}
+    notes = {}
+    for lang in NOTE_LANGUAGES:
+        items = raw.get(lang)
+        if isinstance(items, list):
+            clean = [str(i).strip()[:MAX_NOTE_LENGTH] for i in items if str(i).strip()]
+            if clean:
+                notes[lang] = clean[:MAX_NOTES]
+    return notes
+
+
+def release_notes(release, lang):
+    """Maelezo ya toleo kwa lugha ya mmiliki (Kiingereza ikikosekana, kisha Kiswahili)."""
+    notes = release.get("notes") or {}
+    return notes.get(lang) or notes.get("en") or notes.get("sw") or []
 
 
 def _from_storage():
@@ -37,6 +60,7 @@ def _from_storage():
         "apk_url": default_storage.url(apk_path) if apk_path else "",
         "size_bytes": int(data.get("size_bytes") or 0),
         "released_at": str(data.get("released_at") or ""),
+        "notes": _notes(data.get("notes")),
     }
 
 
@@ -50,6 +74,7 @@ def latest_release():
             "apk_url": settings.JAMIILITE_APP_APK_URL,
             "size_bytes": 0,
             "released_at": "",
+            "notes": {},
         }
     release = cache.get(CACHE_KEY)
     if release is None:

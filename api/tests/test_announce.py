@@ -13,6 +13,7 @@ from .test_api import ApiTestCase
 
 def release(build=8, hours_ago=1, version="1.2.0"):
     return {"version": version, "build": build, "min_version": "", "apk_url": "", "size_bytes": 1,
+            "notes": {"en": ["Your logo on the payment page"], "sw": ["Logo yako kwenye ukurasa wa kulipia"]},
             "released_at": (timezone.now() - timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
@@ -46,8 +47,11 @@ class AnnounceTests(ApiTestCase):
         self.assertTrue(data["announced"])
         self.assertEqual(data["devices"], 2)
         titles = sorted(c.args[1] for c in self.run.call_args_list)
-        self.assertTrue(any(t.startswith("Toleo jipya 1.2.0") for t in titles))
-        self.assertTrue(any("1.2.0" in t and t.startswith("New version") for t in titles))
+        self.assertIn("🚀 JamiiLite 5G 1.2.0 imefika!", titles)
+        self.assertIn("🚀 JamiiLite 5G 1.2.0 is here!", titles)
+        bodies = {c.args[1]: c.args[2] for c in self.run.call_args_list}
+        self.assertEqual(bodies["🚀 JamiiLite 5G 1.2.0 is here!"], "Your logo on the payment page · Tap to update now.")
+        self.assertEqual(bodies["🚀 JamiiLite 5G 1.2.0 imefika!"], "Logo yako kwenye ukurasa wa kulipia · Gusa kusasisha sasa.")
         self.assertEqual({c.args[3]["kind"] for c in self.run.call_args_list}, {"update"})
 
         again = self.announce(release())

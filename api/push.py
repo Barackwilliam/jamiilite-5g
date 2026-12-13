@@ -138,9 +138,13 @@ def withdrawal(withdrawal):
     notify(owner, title, body, kind="withdrawal", id=withdrawal.pk)
 
 
-def app_update(version):
-    """Toleo jipya la app: arifa kwa simu zote, kila mmiliki kwa lugha yake. Inarudisha idadi ya simu."""
+def app_update(version, release=None):
+    """Toleo jipya la app: arifa kwa simu zote, kila mmiliki kwa lugha yake. Inarudisha idadi ya simu.
+
+    Maandishi yanavutia (kichwa cha "imefika", na kipya kikubwa zaidi kutoka `notes` za toleo).
+    """
     from .models import Device
+    from .release import release_notes
 
     if not enabled():
         return 0
@@ -149,7 +153,8 @@ def app_update(version):
         groups.setdefault(lang or settings.LANGUAGE_CODE, []).append(token)
     for lang, tokens in groups.items():
         with translation.override(lang):
-            title = _("Toleo jipya %(version)s liko tayari") % {"version": version}
-            body = _("Gusa kusasisha JamiiLite 5G.")
+            title = "🚀 " + _("JamiiLite 5G %(version)s imefika!") % {"version": version}
+            notes = release_notes(release or {}, lang)
+            body = (notes[0] + " · " + _("Gusa kusasisha sasa.")) if notes else _("Maboresho mapya yanakusubiri. Gusa kusasisha sasa.")
         threading.Thread(target=_run, args=(tokens, title, body, {"kind": "update", "version": version}), daemon=True).start()
     return sum(len(t) for t in groups.values())

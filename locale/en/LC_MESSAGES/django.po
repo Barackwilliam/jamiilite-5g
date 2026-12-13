@@ -4513,3 +4513,12 @@ msgstr "Choose a time from the list."
 
 msgid "Chagua kasi kwenye orodha."
 msgstr "Choose a speed from the list."
+
+msgid "JamiiLite 5G %(version)s imefika!"
+msgstr "JamiiLite 5G %(version)s is here!"
+
+msgid "Gusa kusasisha sasa."
+msgstr "Tap to update now."
+
+msgid "Maboresho mapya yanakusubiri. Gusa kusasisha sasa."
+msgstr "New improvements are waiting for you. Tap to update now."
