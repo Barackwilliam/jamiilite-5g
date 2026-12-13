@@ -33,12 +33,13 @@ from billing import subscriptions, wallet
 from billing.models import Payment, Voucher
 from billing.phone import normalize_tz_phone
 from core import config
-from core.models import Owner, Package, RouterCommand, generate_provision_token
+from core.models import NetworkEvent, Owner, Package, RouterCommand, generate_provision_token
 from dashboard.forms import DURATION_UNITS, LoginForm, OwnerSettingsForm, PackageForm, RouterForm, VoucherBatchForm, WithdrawForm
 from dashboard.stats import local_day_start, sales_summary
 from dashboard.views import STARTER_PACKAGES, guide_pdf_url, owner_payments, subscription_status
 from dashboard.voucher_pdf import render as voucher_pdf_render
 from radius import routeros
+from ui import live as live_data
 from ui import ratelimit
 from ui.charts import daily_totals
 
@@ -240,6 +241,19 @@ class OverviewView(OwnerView):
             "setup_steps_done": sum(done),
             "next_setup_step": done.index(False) + 1 if not all(done) else 0,
         })
+
+
+class LiveView(OwnerView):
+    """Mtandao live kwa app: data ile ile ya ramani ya dashboard (`ui.live`). `?since=<cursor>` kwa matukio mapya tu."""
+
+    def get(self, request):
+        owner = request.owner
+        return live_data.payload(
+            request,
+            routers=owner.routers.filter(is_active=True),
+            events=NetworkEvent.objects.filter(router__owner=owner),
+            payments=owner_payments(owner),
+        )
 
 
 class SalesView(OwnerView):

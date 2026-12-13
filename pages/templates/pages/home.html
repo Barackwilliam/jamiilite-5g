@@ -21,6 +21,7 @@
         <a class="lp-btn lp-btn-primary" href="{% url 'dashboard:signup' %}">{% blocktranslate count days=trial_days %}Anza bure, siku {{ days }}{% plural %}Anza bure, siku {{ days }}{% endblocktranslate %}<span aria-hidden="true">→</span></a>
         <a class="lp-btn lp-btn-glass" href="#jaribu" data-open-tab="sim"><span class="lp-play" aria-hidden="true"></span>{% translate "Jaribu kama mteja" %}</a>
       </div>
+      <a class="lp-app-link" href="{% url 'pages:app' %}"><span class="lp-app-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6"/><path d="m9.5 11.5 2.5 2.5 2.5-2.5"/></svg></span><span><b>{% translate "Pakua app ya Android" %}</b><small>{% translate "Simamia biashara kutoka simu yako" %}</small></span><span class="lp-app-arrow" aria-hidden="true">→</span></a>
       <ul class="lp-pay-chips" aria-label="{% translate 'Njia za malipo' %}">
         {% for method in payment_methods %}<li>{{ method }}</li>{% endfor %}
       </ul>
@@ -127,6 +128,26 @@
       <li data-spot><span class="lp-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg></span>{% translate "Simamia ukiwa popote" %}</li>
       <li data-spot><span class="lp-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>{% translate "Vocha za kuchapisha" %}</li>
     </ul>
+  </div>
+</section>
+
+{# ================= App ya simu ================= #}
+<section class="lp-section lp-appsec" id="app">
+  <div class="wrap lp-app-grid" data-reveal>
+    <div class="lp-app-phone" aria-hidden="true"><img src="{% static 'img/app/home.webp' %}" alt="" width="540" height="1170" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="lp-eyebrow">{% translate "App ya Android" %}</p>
+      <h2 class="lp-title left">{% translate "Biashara yako ya WiFi, mfukoni mwako" %}</h2>
+      <ul class="lp-app-list">
+        <li>{% translate "Simu inalia kila mteja akilipa" %}</li>
+        <li>{% translate "Tengeneza vocha na uzitume kwa WhatsApp" %}</li>
+        <li>{% translate "Kata mteja, ongeza muda au zima WiFi ukiwa popote" %}</li>
+      </ul>
+      <div class="lp-actions">
+        <a class="lp-btn lp-btn-primary" href="{% url 'pages:app' %}">{% translate "Pakua app bure" %} <span aria-hidden="true">→</span></a>
+        <a class="lp-btn lp-btn-glass" href="{% url 'pages:app' %}#hatua">{% translate "Jinsi ya kusakinisha" %}</a>
+      </div>
+    </div>
   </div>
 </section>
 

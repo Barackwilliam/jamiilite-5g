@@ -1,0 +1,187 @@
+/* JamiiLite 5G: ukurasa wa kupakua app (/app/). Hero ya simu, uhakikisho, na hatua za kusakinisha. */
+
+.ap { --ap-line: rgba(255, 255, 255, 0.1); --ap-card: rgba(255, 255, 255, 0.045); --ap-ok: #3ccf7e; --ap-no: #f0786a; overflow-x: clip; }
+.ap section { position: relative; }
+.ap-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ap-line); background: rgba(255, 255, 255, 0.05); color: var(--brand-strong); font: 600 0.8rem/1 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
+.ap-title { font-size: clamp(1.6rem, 4.4vw, 2.5rem); margin-bottom: 12px; }
+.ap-sub { color: var(--muted); font-size: 1.05rem; max-width: 620px; }
+.ap-center { text-align: center; }
+.ap-center .ap-sub { margin-left: auto; margin-right: auto; }
+.ap-block { padding: clamp(56px, 9vw, 96px) 0; }
+
+/* --- Hero --- */
+.ap-hero { padding: clamp(36px, 7vw, 80px) 0 clamp(40px, 6vw, 70px); }
+.ap-hero-grid { display: grid; gap: 44px; align-items: center; }
+.ap-hero h1 { font-size: clamp(2.1rem, 6.4vw, 3.6rem); letter-spacing: -0.035em; margin-bottom: 16px; }
+.ap-hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ap-lead { color: var(--muted); font-size: clamp(1.02rem, 2.4vw, 1.18rem); max-width: 540px; margin-bottom: 26px; }
+
+.ap-get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.ap-dl { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 24px 10px 14px; border-radius: 18px; background: var(--grad); color: var(--brand-text); text-decoration: none; box-shadow: 0 18px 40px -14px rgba(245, 140, 35, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45); transition: transform 0.18s ease, box-shadow 0.18s ease; isolation: isolate; }
+.ap-dl::after { content: ""; position: absolute; inset: -3px; border-radius: 20px; background: var(--grad); filter: blur(18px); opacity: 0.35; z-index: -1; transition: opacity 0.2s; }
+.ap-dl:hover { transform: translateY(-2px); }
+.ap-dl:hover::after { opacity: 0.6; }
+.ap-dl:active { transform: translateY(0) scale(0.98); }
+.ap-dl-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: rgba(42, 23, 2, 0.12); }
+.ap-dl b { display: block; font: 800 1.12rem/1.15 var(--font-head); letter-spacing: -0.01em; }
+.ap-dl small { display: block; font-size: 0.82rem; font-weight: 600; opacity: 0.78; }
+.ap-get-meta { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+.ap-get-meta strong { color: var(--text); }
+.ap-desktop-hint { display: none; margin-top: 14px; color: var(--muted); font-size: 0.92rem; }
+.ap-desktop-hint code { color: var(--brand-strong); background: rgba(255, 255, 255, 0.06); padding: 2px 8px; border-radius: 6px; }
+@media (hover: hover) and (pointer: fine) { .ap-desktop-hint { display: block; } }
+
+
+/* Simu tatu zilizopangwa kama feni */
+.ap-phones { position: relative; height: clamp(430px, 62vw, 560px); display: grid; place-items: center; }
+.ap-phones::before { content: ""; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(245, 166, 35, 0.32), rgba(34, 184, 224, 0.12) 45%, transparent 70%); filter: blur(10px); }
+.ap-phone { position: absolute; width: clamp(170px, 27vw, 236px); aspect-ratio: 540 / 1170; border-radius: 34px; padding: 7px; background: linear-gradient(160deg, #2a3b5c, #0b1428 55%, #1c2a46); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.ap-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 28px; background: #061128; }
+.ap-phone::after { content: ""; position: absolute; top: 15px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: #050a16; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05); }
+.ap-phone-main { z-index: 3; transform: translateY(-8px); animation: ap-float 7s ease-in-out infinite; }
+.ap-phone-left { z-index: 2; transform: translateX(-58%) rotate(-9deg) scale(0.86); opacity: 0.9; }
+.ap-phone-right { z-index: 1; transform: translateX(58%) rotate(9deg) scale(0.86); opacity: 0.9; }
+@keyframes ap-float { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(-20px); } }
+
+.ap-float-chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(9, 22, 48, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8); font-size: 0.84rem; line-height: 1.25; }
+.ap-float-chip b { display: block; font-size: 0.92rem; }
+.ap-float-chip small { color: var(--muted); }
+.ap-float-chip .dot { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: rgba(60, 207, 126, 0.16); color: var(--ap-ok); flex: none; }
+.ap-chip-sale { top: 13%; right: 0; animation: ap-bob 6s ease-in-out infinite; }
+.ap-chip-safe { bottom: 12%; left: 0; animation: ap-bob 6s ease-in-out 1.5s infinite; }
+.ap-chip-safe .dot { background: rgba(245, 166, 35, 0.16); color: var(--brand-strong); }
+@keyframes ap-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* --- Vipengele --- */
+.ap-features { display: grid; gap: 14px; margin: 34px 0 0; padding: 0; list-style: none; }
+.ap-features li { padding: 22px; border-radius: 20px; background: var(--ap-card); border: 1px solid var(--ap-line); }
+.ap-features h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+.ap-features p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.ap-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--brand-soft); color: var(--brand-strong); }
+
+/* --- Uhakikisho: kwa nini onyo --- */
+.ap-safe { border-radius: 28px; padding: clamp(26px, 5vw, 52px); background: linear-gradient(160deg, rgba(60, 207, 126, 0.09), rgba(34, 184, 224, 0.05) 40%, rgba(255, 255, 255, 0.02)); border: 1px solid rgba(60, 207, 126, 0.22); }
+.ap-safe-head { display: grid; gap: 18px; grid-template-columns: auto 1fr; align-items: start; }
+.ap-shield { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 20px; background: rgba(60, 207, 126, 0.15); color: var(--ap-ok); box-shadow: 0 0 0 8px rgba(60, 207, 126, 0.06); }
+.ap-safe-grid { display: grid; gap: 14px; margin-top: 30px; }
+.ap-why { padding: 20px; border-radius: 18px; background: rgba(2, 11, 31, 0.45); border: 1px solid var(--ap-line); }
+.ap-why h3 { font-size: 1rem; margin-bottom: 6px; }
+.ap-why p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.ap-perm { display: grid; gap: 14px; margin-top: 14px; }
+.ap-perm-card { padding: 20px; border-radius: 18px; background: rgba(2, 11, 31, 0.45); border: 1px solid var(--ap-line); }
+.ap-perm-card h3 { font-size: 1rem; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ap-perm-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.ap-perm-card li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; }
+.ap-perm-card li small { display: block; color: var(--muted); font-size: 0.84rem; }
+.ap-yes, .ap-no { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 0.75rem; font-weight: 800; margin-top: 1px; }
+.ap-yes { background: rgba(60, 207, 126, 0.18); color: var(--ap-ok); }
+.ap-no { background: rgba(240, 120, 106, 0.16); color: var(--ap-no); }
+.ap-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-tags span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: rgba(240, 120, 106, 0.1); color: #ffc2b9; font-size: 0.86rem; text-decoration: line-through; text-decoration-color: rgba(240, 120, 106, 0.7); }
+.ap-golden { margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--brand-soft); border: 1px solid rgba(245, 166, 35, 0.3); font-size: 0.97rem; }
+.ap-golden strong { color: var(--brand-strong); }
+
+/* --- Hatua za kusakinisha --- */
+.ap-steps { margin: 40px 0 0; padding: 0; list-style: none; counter-reset: ap; display: grid; gap: 26px; }
+.ap-step { position: relative; display: grid; gap: 24px; align-items: center; padding: clamp(20px, 4vw, 34px); border-radius: 26px; background: var(--ap-card); border: 1px solid var(--ap-line); }
+.ap-step-num { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--grad); color: var(--brand-text); font: 800 1.05rem/1 var(--font-head); box-shadow: 0 10px 24px -10px rgba(245, 140, 35, 0.8); }
+.ap-step-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--muted); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.ap-step h3 { font-size: clamp(1.15rem, 2.6vw, 1.4rem); margin-bottom: 10px; }
+.ap-step p { color: var(--muted); }
+.ap-step p strong { color: var(--text); }
+.ap-tapchip { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 9px 14px; border-radius: 12px; background: rgba(245, 166, 35, 0.12); border: 1px dashed rgba(245, 166, 35, 0.5); color: var(--brand-strong); font-weight: 600; font-size: 0.93rem; }
+.ap-calm { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(60, 207, 126, 0.08); border: 1px solid rgba(60, 207, 126, 0.2); font-size: 0.92rem; color: #cdeedb; }
+.ap-calm svg { flex: none; color: var(--ap-ok); margin-top: 2px; }
+
+/* Simu ndogo ya mfano (kama Android) */
+.ap-mock { justify-self: center; position: relative; width: min(280px, 100%); aspect-ratio: 9 / 17.5; border-radius: 36px; padding: 8px; background: linear-gradient(160deg, #2a3b5c, #0b1428 55%, #1c2a46); box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.ap-screen { position: relative; height: 100%; border-radius: 29px; overflow: hidden; background: #e9edf3; color: #1b1f27; font: 14px/1.4 Roboto, var(--font-body); display: flex; flex-direction: column; }
+.ap-status { display: flex; justify-content: space-between; padding: 9px 18px 4px; font-size: 11px; font-weight: 600; color: #3a4150; }
+.ap-chrome { display: flex; align-items: center; gap: 8px; margin: 4px 10px 0; padding: 8px 12px; border-radius: 999px; background: #fff; font-size: 11.5px; color: #555d6b; }
+.ap-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #9aa3b2; flex: none; }
+.ap-page { flex: 1; margin: 10px; padding: 18px 14px; border-radius: 14px; background: radial-gradient(160px 120px at 90% 10%, rgba(245, 166, 35, 0.25), transparent 70%), linear-gradient(180deg, #0B1A36, #132b55); display: flex; flex-direction: column; gap: 8px; }
+.ap-page i { display: block; border-radius: 999px; background: rgba(255, 255, 255, 0.85); height: 12px; }
+.ap-page .pg-pill { width: 42%; height: 9px; background: rgba(245, 166, 35, 0.6); margin-bottom: 6px; }
+.ap-page .pg-h { width: 88%; height: 15px; }
+.ap-page .pg-h.s { width: 60%; background: #F5A623; }
+.ap-page .pg-t { width: 80%; height: 7px; background: rgba(255, 255, 255, 0.3); }
+.ap-page .pg-btn { width: 70%; height: 30px; border-radius: 10px; margin-top: 10px; background: linear-gradient(100deg, #FFB627, #FF7A3D); }
+.ap-dim { position: absolute; inset: 0; background: rgba(10, 14, 22, 0.42); }
+
+.ap-dialog { position: absolute; left: 12px; right: 12px; bottom: 16px; padding: 18px 18px 12px; border-radius: 24px; background: #f6f8fc; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4); }
+.ap-dialog.mid { top: 50%; bottom: auto; transform: translateY(-50%); }
+.ap-dialog h4 { margin: 0 0 8px; font: 500 16px/1.3 Roboto, var(--font-body); color: #1b1f27; letter-spacing: 0; }
+.ap-dialog p { margin: 0 0 6px; font-size: 12.5px; color: #4a5160; }
+.ap-dialog .app-line { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
+.ap-btns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.ap-btns span { position: relative; padding: 9px 12px; border-radius: 999px; font-weight: 600; font-size: 12.5px; color: #1a5fd0; }
+.ap-btns span.fill { background: #1a5fd0; color: #fff; }
+.ap-btns.stack { flex-direction: column; align-items: stretch; }
+.ap-btns.stack span { text-align: center; border: 1px solid #c9d2e3; }
+.ap-btns.stack span.fill { border-color: transparent; }
+.ap-micon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: linear-gradient(135deg, #FFB627, #FF7A3D); color: #2A1702; }
+.ap-pp { width: 36px; height: 36px; margin: 0 auto 10px; display: grid; place-items: center; border-radius: 50%; background: #e3ecfd; color: #1a5fd0; }
+.ap-dialog.center { text-align: center; }
+.ap-more { margin: 8px 0 2px; padding: 10px 12px; border-radius: 14px; background: #eaeff8; text-align: left; font-size: 12px; color: #4a5160; }
+
+.ap-notif { margin: 8px 10px; padding: 12px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
+.ap-notif-top { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #5f6878; margin-bottom: 6px; }
+.ap-notif b { display: block; font-size: 13px; }
+.ap-notif small { color: #5f6878; font-size: 12px; }
+.ap-notif .ap-btns { justify-content: flex-start; margin-top: 6px; }
+
+.ap-settings { flex: 1; padding: 10px 16px; background: #f6f8fc; }
+.ap-settings .back { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 16px; font-weight: 500; }
+.ap-settings .row-app { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: 600; }
+.ap-toggle-row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border-radius: 18px; background: #fff; font-size: 13.5px; }
+.ap-toggle { width: 42px; height: 24px; border-radius: 999px; background: #1a5fd0; position: relative; flex: none; }
+.ap-toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.ap-settings .note { margin-top: 14px; font-size: 11.5px; color: #5f6878; }
+
+.ap-shot { height: 100%; border-radius: 29px; overflow: hidden; background: #061128; }
+.ap-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+/* Pete ya "gusa hapa" */
+.ap-tap { outline: 2px solid #F5A623; outline-offset: 2px; }
+.ap-tap::before, .ap-tap::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid rgba(245, 166, 35, 0.9); animation: ap-ring 1.8s ease-out infinite; pointer-events: none; }
+.ap-tap::after { animation-delay: 0.9s; }
+@keyframes ap-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+.ap-touch { position: absolute; right: 6px; bottom: -10px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.75); border: 2px solid rgba(26, 95, 208, 0.55); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); pointer-events: none; z-index: 3; animation: ap-press 1.8s ease-in-out infinite; }
+@keyframes ap-press { 0%, 100% { transform: scale(1); opacity: 0.95; } 45% { transform: scale(0.78); opacity: 1; } }
+
+/* --- FAQ + mwisho --- */
+.ap-faq { display: grid; gap: 10px; margin-top: 28px; }
+.ap-faq details { border-radius: 16px; background: var(--ap-card); border: 1px solid var(--ap-line); padding: 0 18px; }
+.ap-faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 600; position: relative; }
+.ap-faq summary::-webkit-details-marker { display: none; }
+.ap-faq summary::after { content: "+"; position: absolute; right: 0; top: 13px; font-size: 1.3rem; color: var(--brand); transition: transform 0.2s; }
+.ap-faq details[open] summary::after { transform: rotate(45deg); }
+.ap-faq details p { color: var(--muted); padding-bottom: 6px; }
+
+.ap-final { text-align: center; padding: clamp(36px, 6vw, 60px) clamp(20px, 4vw, 40px); border-radius: 28px; background: radial-gradient(600px 260px at 50% 0%, rgba(245, 166, 35, 0.22), transparent 70%), var(--ap-card); border: 1px solid var(--ap-line); }
+.ap-final .ap-get { justify-content: center; margin-top: 22px; }
+.ap-help { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--ap-line); background: rgba(255, 255, 255, 0.05); color: var(--text); text-decoration: none; font-weight: 600; }
+.ap-help:hover { background: rgba(255, 255, 255, 0.1); }
+.ap-help svg { color: #3ccf7e; }
+
+@media (min-width: 700px) {
+  .ap-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap-safe-grid, .ap-perm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .ap-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .ap-features { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ap-safe-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ap-step { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); padding: 34px 44px; }
+  .ap-step:nth-child(even) .ap-step-copy { order: 2; }
+}
+@media (max-width: 520px) {
+  .ap-safe-head { grid-template-columns: 1fr; }
+  .ap-dl { width: 100%; }
+  .ap-float-chip { font-size: 0.78rem; padding: 8px 11px; }
+  .ap-chip-sale { right: -4px; }
+  .ap-chip-safe { left: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-phone-main, .ap-float-chip, .ap-touch, .ap-tap::before, .ap-tap::after { animation: none; }
+}
