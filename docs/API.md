@@ -9,6 +9,7 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `POST auth/login/` | `{phone, password}` | `{token, owner}` · 400 kosa · 403 si mmiliki/amesimamishwa · 429 majaribio mengi |
 | `POST auth/logout/` | `{device?}` | 204 (token inafutwa kwenye vifaa vyote; `device` = token ya FCM ya simu hii, inaacha kupokea arifa) |
 | `GET me/` | – | biashara, lugha, logo, usajili `{state, ends_at, days_left, monthly_fee}`, tangazo, WhatsApp, PDF ya mwongozo |
+| `PATCH me/` | `business_name`, `phone`, `language`, `logo` (multipart, picha ≤ MB 2), `remove_logo`; `password` ikiwa namba inabadilika | wasifu kama `GET me/` |
 | `GET overview/` | – | salio, `summary` (leo/wiki/mwezi), `week` [7 siku], routers online, wateja online, mauzo 6 ya karibuni, hatua ya kuanza |
 | `GET sales/?page=N` | – | mauzo 30 kwa ukurasa, `pages`, `summary` |
 | `GET routers/` · `POST routers/` | `{name, location?, wifi_name?}` | orodha · router mpya pamoja na `setup_command` |

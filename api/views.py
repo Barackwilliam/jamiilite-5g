@@ -24,6 +24,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
 from rest_framework import status
 from rest_framework.authtoken.models import Token
+from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny, BasePermission
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -33,7 +34,7 @@ from billing.models import Payment, Voucher
 from billing.phone import normalize_tz_phone
 from core import config
 from core.models import Owner, Package, RouterCommand, generate_provision_token
-from dashboard.forms import DURATION_UNITS, LoginForm, PackageForm, RouterForm, VoucherBatchForm, WithdrawForm
+from dashboard.forms import DURATION_UNITS, LoginForm, OwnerSettingsForm, PackageForm, RouterForm, VoucherBatchForm, WithdrawForm
 from dashboard.stats import local_day_start, sales_summary
 from dashboard.views import STARTER_PACKAGES, guide_pdf_url, owner_payments, subscription_status
 from dashboard.voucher_pdf import render as voucher_pdf_render
@@ -178,10 +179,33 @@ def _owner_data(request, owner):
 
 
 class MeView(OwnerView):
+    # Logo inapakiwa kama multipart; sehemu nyingine zinaweza kuwa JSON.
+    parser_classes = [JSONParser, MultiPartParser, FormParser]
+
     def get(self, request):
         subscriptions.ensure_active(request.owner)
         request.owner.refresh_from_db()
         return Response(_owner_data(request, request.owner))
+
+    def patch(self, request):
+        """Wasifu: jina la biashara, namba ya kupokea pesa, lugha na logo (sheria za fomu ya dashboard)."""
+        owner = request.owner
+        old_phone = owner.phone
+        values = {
+            "business_name": str(request.data.get("business_name", owner.business_name)).strip(),
+            "phone": str(request.data.get("phone", owner.phone)).strip(),
+            "language": str(request.data.get("language", owner.language)).strip(),
+        }
+        form = OwnerSettingsForm(values, request.FILES, instance=owner)
+        if not form.is_valid():
+            return _form_errors(form)
+        # Namba ya kupokea pesa ni kama kutoa pesa: token peke yake (simu iliyoibiwa) haitoshi.
+        if form.cleaned_data["phone"] != old_phone and not request.user.check_password(str(request.data.get("password", ""))):
+            return Response({"errors": {"password": _("Password si sahihi.")}}, status=status.HTTP_400_BAD_REQUEST)
+        owner = form.save()
+        if _truthy(request.data.get("remove_logo")) and owner.logo:
+            owner.logo.delete(save=True)
+        return Response(_owner_data(request, owner))
 
 
 def _sale_data(payment):
