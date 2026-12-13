@@ -31,9 +31,6 @@
 .ap-desktop-hint code { color: var(--brand-strong); background: rgba(255, 255, 255, 0.06); padding: 2px 8px; border-radius: 6px; }
 @media (hover: hover) and (pointer: fine) { .ap-desktop-hint { display: block; } }
 
-.ap-trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
-.ap-trust li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--ap-line); font-size: 0.86rem; color: var(--text); }
-.ap-trust svg { color: var(--ap-ok); flex: none; }
 
 /* Simu tatu zilizopangwa kama feni */
 .ap-phones { position: relative; height: clamp(430px, 62vw, 560px); display: grid; place-items: center; }

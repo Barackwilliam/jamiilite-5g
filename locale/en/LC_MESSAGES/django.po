@@ -4548,15 +4548,6 @@ msgstr "On a computer? Open"
 msgid "kwenye simu yako ya Android."
 msgstr "on your Android phone."
 
-msgid "Imesainiwa na JamiiTek"
-msgstr "Signed by JamiiTek"
-
-msgid "Haisomi SMS wala picha zako"
-msgstr "Never reads your SMS or photos"
-
-msgid "Inajisasisha yenyewe"
-msgstr "Updates itself"
-
 msgid "Malipo mapya sasa hivi"
 msgstr "New payment just now"
 

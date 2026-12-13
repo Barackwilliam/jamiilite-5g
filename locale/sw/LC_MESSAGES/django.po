@@ -4554,15 +4554,6 @@ msgstr "Uko kwenye kompyuta? Fungua"
 msgid "kwenye simu yako ya Android."
 msgstr "kwenye simu yako ya Android."
 
-msgid "Imesainiwa na JamiiTek"
-msgstr "Imesainiwa na JamiiTek"
-
-msgid "Haisomi SMS wala picha zako"
-msgstr "Haisomi SMS wala picha zako"
-
-msgid "Inajisasisha yenyewe"
-msgstr "Inajisasisha yenyewe"
-
 msgid "Malipo mapya sasa hivi"
 msgstr "Malipo mapya sasa hivi"
 
