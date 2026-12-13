@@ -113,7 +113,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Arifa za app zinatumwa na backend kupitia FCM HTTP v1 (`api/push.py`, google-auth) baada ya transaction na kwenye thread, kwa sababu malipo ya mteja yasisubiri Google na kosa la arifa lisivunje malipo.
 - Toleo jipya linatangazwa na Codemagic kwa `POST /api/v1/app/announce/` bila siri, kwa sababu backend inasoma `latest.json` yenyewe, inatangaza kila build mara moja tu na si toleo la zamani kuliko saa 24.
 - Udhibiti wa router kutoka app (kata mteja, muda wa bure, WiFi, kasi, jina) ni foleni ya `RouterCommand` inayotekelezwa kwenye check-in (~sekunde 10), kwa sababu router iko nyuma ya NAT na haipokei miunganisho kutoka nje; kila amri iko ndani ya `:parse` + on-error ili kosa moja lisivunje vocha.
-- Token ya app inaisha (siku 30) na kutoa pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
+- Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
 - Naming: snake_case (Python), majina ya URL/views kwa Kiswahili (mfano `mahitaji`, `vifurushi`).
@@ -134,6 +134,7 @@ Imekamilika:
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; ukurasa wa kupakua `/app/`
+- Wasifu kwa API (`PATCH me/`): jina, namba, lugha na logo (WebP 256px, fomu ile ile ya dashboard)
 
 Inaendelea:
 - Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
@@ -145,11 +146,11 @@ Inaendelea:
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 1. Jaribu udhibiti wa router (kata, muda, WiFi, kasi) kwenye MikroTik halisi (hAP lite na hAP ax)
-2. Thibitisha arifa za mauzo na toleo jipya kwenye simu halisi (app 1.2.0)
+2. Thibitisha arifa, logo ya wasifu na udhibiti wa router kwenye simu halisi (app 1.4.0)
 3. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
 4. Jaribio la malipo halisi kwa Airtel Money na Mixx
 5. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")
 6. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
 7. Backup za kila wiki na Sentry
 
-Ilisasishwa mwisho: 2026-12-12 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-13 (Claude ataisasisha kila update).
