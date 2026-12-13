@@ -136,7 +136,7 @@ Imekamilika:
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app
-- Ukurasa wa `/app/` (premium): simu zenye picha halisi za app, hatua 7 za kusakinisha zenye michoro ya dirisha la Android na kitufe cha kugusa, maswali; homepage ina kitufe na sehemu ya app, menyu ina "App"
+- Ukurasa wa `/app/` (premium): simu zenye picha halisi za app, ruhusa 4, hatua 7 za kusakinisha zenye michoro ya dirisha la Android na kitufe cha kugusa, maswali; homepage ina kitufe na sehemu ya app, menyu ina "App"
 - Wasifu kwa API (`PATCH me/`): jina, namba, lugha na logo (WebP 256px, fomu ile ile ya dashboard)
 
 Inaendelea:
