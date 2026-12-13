@@ -7,10 +7,19 @@ class PublicPagesTests(TestCase):
         for name, text in [
             ("pages:home", "Uza WiFi yako kiotomatiki"),
             ("pages:mahitaji", "Una router gani sasa hivi?"),
-            ("pages:mwongozo", "Weka msimbo wa usanidi wa JamiiLite"),
+            ("pages:mwongozo", "Bandika mstari kwenye Terminal"),
         ]:
             with self.subTest(name):
                 self.assertContains(self.client.get(reverse(name)), text)
+
+    def test_mwongozo_uses_mikrotik_app_without_hotspot_setup(self):
+        body = self.client.get(reverse("pages:mwongozo")).content.decode()
+        self.assertEqual(body.count('class="scene"'), 8)
+        self.assertIn("play.google.com/store/apps/details?id=com.mikrotik.android.tikapp", body)
+        for name in ("login", "quicksetup", "home", "terminal"):
+            self.assertIn(f"img/mikrotik/{name}.webp", body)
+        self.assertIn("MAIN MENU", body)
+        self.assertNotIn("Hotspot Setup", body)
 
     @override_settings(JAMIILITE_WHATSAPP_NUMBER="255712345678")
     def test_whatsapp_button_uses_configured_number(self):
@@ -44,7 +53,7 @@ class LandingLanguageTests(TestCase):
         for name, text in [
             ("pages:home", "by itself."),
             ("pages:mahitaji", "Which router do you have right now?"),
-            ("pages:mwongozo", "Connect your router in 7 steps"),
+            ("pages:mwongozo", "Connect your router in 8 steps"),
         ]:
             with self.subTest(name):
                 response = self.client.get(reverse(name) + "?lang=en")

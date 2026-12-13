@@ -4929,3 +4929,140 @@ msgstr "Kata mteja, ongeza muda au zima WiFi ukiwa popote"
 
 msgid "App"
 msgstr "App"
+
+msgid ""
+"Hatua 8 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa picha "
+"halisi za app ya MikroTik."
+msgstr ""
+"Hatua 8 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa picha "
+"halisi za app ya MikroTik."
+
+msgid "Unganisha router yako kwa hatua 8"
+msgstr "Unganisha router yako kwa hatua 8"
+
+msgid "Hatua ya 1 kati ya 8"
+msgstr "Hatua ya 1 kati ya 8"
+
+msgid "Hatua ya 2 kati ya 8"
+msgstr "Hatua ya 2 kati ya 8"
+
+msgid "Hatua ya 3 kati ya 8"
+msgstr "Hatua ya 3 kati ya 8"
+
+msgid "Hatua ya 4 kati ya 8"
+msgstr "Hatua ya 4 kati ya 8"
+
+msgid "Hatua ya 5 kati ya 8"
+msgstr "Hatua ya 5 kati ya 8"
+
+msgid "Hatua ya 6 kati ya 8"
+msgstr "Hatua ya 6 kati ya 8"
+
+msgid "Hatua ya 7 kati ya 8"
+msgstr "Hatua ya 7 kati ya 8"
+
+msgid "Hatua ya 8 kati ya 8"
+msgstr "Hatua ya 8 kati ya 8"
+
+msgid "Fungua Play Store"
+msgstr "Fungua Play Store"
+
+msgid ""
+"Skrini ya kuingia ya app ya MikroTik: Address 192.168.88.1, Username admin "
+"na kitufe cha CONNECT"
+msgstr ""
+"Skrini ya kuingia ya app ya MikroTik: Address 192.168.88.1, Username admin "
+"na kitufe cha CONNECT"
+
+msgid ""
+"Unganisha simu yako kwenye WiFi ya MikroTik (jina lake huanza na "
+"<strong>MikroTik-</strong>). Fungua app, kwenye <strong>LOG IN</strong> weka"
+" <strong>192.168.88.1</strong> na <strong>admin</strong>, kisha bonyeza "
+"<strong>CONNECT</strong>."
+msgstr ""
+"Unganisha simu yako kwenye WiFi ya MikroTik (jina lake huanza na "
+"<strong>MikroTik-</strong>). Fungua app, kwenye <strong>LOG IN</strong> weka"
+" <strong>192.168.88.1</strong> na <strong>admin</strong>, kisha bonyeza "
+"<strong>CONNECT</strong>."
+
+msgid ""
+"Nenosiri liko kwenye kibandiko chini ya kifaa; kwa modeli za zamani acha "
+"wazi. Simu ikisema WiFi hii haina intaneti, chagua kubaki umeunganishwa: ni "
+"kawaida kwa sasa."
+msgstr ""
+"Nenosiri liko kwenye kibandiko chini ya kifaa; kwa modeli za zamani acha "
+"wazi. Simu ikisema WiFi hii haina intaneti, chagua kubaki umeunganishwa: ni "
+"kawaida kwa sasa."
+
+msgid ""
+"Skrini ya Quick Setup ya app ya MikroTik yenye vitufe MAIN MENU na START"
+msgstr ""
+"Skrini ya Quick Setup ya app ya MikroTik yenye vitufe MAIN MENU na START"
+
+msgid "Ruka Quick Setup"
+msgstr "Ruka Quick Setup"
+
+msgid ""
+"Ikifunguka skrini ya <strong>Quick Setup</strong>, bonyeza <strong>MAIN "
+"MENU</strong>, si START. Usibadilishe chochote hapa: mstari wa JamiiLite "
+"utasanidi hotspot yote wenyewe."
+msgstr ""
+"Ikifunguka skrini ya <strong>Quick Setup</strong>, bonyeza <strong>MAIN "
+"MENU</strong>, si START. Usibadilishe chochote hapa: mstari wa JamiiLite "
+"utasanidi hotspot yote wenyewe."
+
+msgid "Skrini ya mwanzo ya app ya MikroTik inayoonyesha toleo la RouterOS"
+msgstr "Skrini ya mwanzo ya app ya MikroTik inayoonyesha toleo la RouterOS"
+
+msgid "Angalia toleo la RouterOS"
+msgstr "Angalia toleo la RouterOS"
+
+msgid ""
+"Juu ya skrini ya mwanzo kuna mstari wa <strong>RouterOS</strong>. Unatakiwa "
+"uwe <strong>7.15</strong> au zaidi."
+msgstr ""
+"Juu ya skrini ya mwanzo kuna mstari wa <strong>RouterOS</strong>. Unatakiwa "
+"uwe <strong>7.15</strong> au zaidi."
+
+msgid ""
+"Kama namba inaanza na 6 (kama kwenye picha hii), router inahitaji "
+"kupandishwa hadi 7 kwanza. Tuandikie WhatsApp, tutakuelekeza hatua kwa "
+"hatua."
+msgstr ""
+"Kama namba inaanza na 6 (kama kwenye picha hii), router inahitaji "
+"kupandishwa hadi 7 kwanza. Tuandikie WhatsApp, tutakuelekeza hatua kwa "
+"hatua."
+
+msgid "Terminal ya app ya MikroTik ikisubiri amri"
+msgstr "Terminal ya app ya MikroTik ikisubiri amri"
+
+msgid "Bandika mstari kwenye Terminal"
+msgstr "Bandika mstari kwenye Terminal"
+
+msgid ""
+"Kwenye akaunti yako ya JamiiLite fungua <strong>Routers</strong>, chagua "
+"router, kisha bonyeza <strong>Nakili</strong>. Rudi kwenye app ya MikroTik, "
+"fungua <strong>Terminal</strong>, gusa na ushikilie ili ubandike mstari, "
+"kisha bonyeza <strong>Enter</strong>."
+msgstr ""
+"Kwenye akaunti yako ya JamiiLite fungua <strong>Routers</strong>, chagua "
+"router, kisha bonyeza <strong>Nakili</strong>. Rudi kwenye app ya MikroTik, "
+"fungua <strong>Terminal</strong>, gusa na ushikilie ili ubandike mstari, "
+"kisha bonyeza <strong>Enter</strong>."
+
+msgid ""
+"Maandishi yatapita kwa sekunde chache, ni kawaida. Kila router ina mstari "
+"wake wa siri: usimpe mtu."
+msgstr ""
+"Maandishi yatapita kwa sekunde chache, ni kawaida. Kila router ina mstari "
+"wake wa siri: usimpe mtu."
+
+msgid "Ingia kwenye MikroTik yako"
+msgstr "Ingia kwenye MikroTik yako"
+
+msgid ""
+"Tumia app ya MikroTik kwenye simu (fungua <b>Terminal</b>) au Winbox kwenye "
+"kompyuta (bonyeza <b>New Terminal</b>)."
+msgstr ""
+"Tumia app ya MikroTik kwenye simu (fungua <b>Terminal</b>) au Winbox kwenye "
+"kompyuta (bonyeza <b>New Terminal</b>)."
