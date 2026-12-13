@@ -132,7 +132,7 @@ Imekamilika:
 - Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
 - Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
 - Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
-- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
+- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, live, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app
@@ -149,7 +149,7 @@ Inaendelea:
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 1. Jaribu udhibiti wa router (kata, muda, WiFi, kasi) kwenye MikroTik halisi (hAP lite na hAP ax)
-2. Thibitisha arifa, logo ya wasifu na udhibiti wa router kwenye simu halisi (app 1.4.0)
+2. Toa app 1.4.1 (kichupo cha Live, karatasi mpya ya sasisho); thibitisha arifa, logo na udhibiti wa router kwenye simu halisi
 3. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
 4. Jaribio la malipo halisi kwa Airtel Money na Mixx
 5. Rekebisha ukurasa wa `/mwongozo/` ufanane na PDF (ondoa "Hotspot Setup")

@@ -12,6 +12,7 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | `PATCH me/` | `business_name`, `phone`, `language`, `logo` (multipart, picha ≤ MB 2), `remove_logo`; `password` ikiwa namba inabadilika | wasifu kama `GET me/` |
 | `GET overview/` | – | salio, `summary` (leo/wiki/mwezi), `week` [7 siku], routers online, wateja online, mauzo 6 ya karibuni, hatua ya kuanza |
 | `GET sales/?page=N` | – | mauzo 30 kwa ukurasa, `pages`, `summary` |
+| `GET live/?since=cursor` | – | ramani live (kama dashboard): `stats` za leo, `routers`, `events` mapya tangu `cursor`, `backfill` mara ya kwanza |
 | `GET routers/` · `POST routers/` | `{name, location?, wifi_name?}` | orodha · router mpya pamoja na `setup_command` |
 | `GET routers/<id>/` · `PATCH routers/<id>/` | `{name?, location?, wifi_name?}` | router + `setup_command`, `portal_url`, `clients` (walio online: code, mac, package, seconds_left, down, up), `pending` (maagizo yanayosubiri), `wifi_enabled`, `speed_limit`, `speed_choices`, `add_time_choices`. WiFi mpya = reapply kwenye router |
 | `POST routers/<id>/action/` | `{action: reboot \| reapply \| rotate}` · `{action: kick, code, mac?, end?}` · `{action: add_time, code, seconds}` · `{action: wifi, on}` · `{action: speed, limit}` | router. Maagizo yanatekelezwa kwenye ripoti inayofuata ya router (~sekunde 10). `end` = vocha inaisha sasa; `add_time` inaongeza muda kwenye kila router yenye vocha |
