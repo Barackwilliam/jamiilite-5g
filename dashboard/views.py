@@ -1,5 +1,6 @@
 import math
 import secrets
+from urllib.parse import urlsplit
 from datetime import timedelta
 from functools import wraps
 
@@ -27,7 +28,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from billing import subscriptions, wallet
 from billing.phone import normalize_tz_phone
-from billing.models import Payment, SubscriptionCharge, Voucher
+from billing.models import Payment, SubscriptionCharge, SubscriptionPayment, Voucher
 from core import config
 from core.models import NetworkEvent, Owner, Package, RouterCommand, generate_provision_token
 from radius import routeros
@@ -609,6 +610,8 @@ def wallet_view(request):
 @require_http_methods(["GET", "POST"])
 def subscription(request):
     owner = request.owner
+    if request.method == "POST" and request.POST.get("pay_with") == "mobile":
+        return _start_mobile_subscription(request, owner)
     if request.method == "POST":
         months = 3 if request.POST.get("months") == "3" else 1
         try:
@@ -621,7 +624,53 @@ def subscription(request):
     return render_owner(
         request, "dashboard/subscription.html",
         {"balance": wallet.balance(owner), "charges": owner.subscription_charges.all()[:12],
-         "fee_3": config.current().monthly_fee * 3, "cash_source": SubscriptionCharge.Source.CASH},
+         "fee_3": config.current().monthly_fee * 3, "cash_source": SubscriptionCharge.Source.CASH,
+         "pay_phone": _local_phone(owner.phone)},
+        "subscription", _("Usajili"),
+    )
+
+
+def _local_phone(phone):
+    return "0" + phone[3:] if phone.startswith("255") else phone
+
+
+# Maombi 3 ya kulipia ada kwa simu kwa dakika 10, ili mtu asitumie ukurasa kutuma maombi mengi.
+MOBILE_SUB_LIMIT = (3, timedelta(minutes=10))
+PESAPAL_CHECKOUT_HOSTS = ("pay.pesapal.com", "cybqa.pesapal.com")
+
+
+def _start_mobile_subscription(request, owner):
+    months = 3 if request.POST.get("months") == "3" else 1
+    try:
+        phone = normalize_tz_phone(request.POST.get("phone", ""))
+    except ValidationError as exc:
+        messages.error(request, exc.messages[0])
+        return redirect("dashboard:subscription")
+    key = f"subpay:owner:{owner.pk}"
+    if ratelimit.is_blocked(key, MOBILE_SUB_LIMIT[0]):
+        messages.error(request, _("Maombi mengi ya malipo. Subiri dakika chache, kisha ujaribu tena."))
+        return redirect("dashboard:subscription")
+    ratelimit.hit(key, MOBILE_SUB_LIMIT[1])
+    sub_payment = subscriptions.start_mobile_payment(owner, months, phone)
+    if sub_payment.status == SubscriptionPayment.Status.FAILED:
+        messages.error(request, sub_payment.failure_reason or _("Malipo hayakukamilika."))
+        return redirect("dashboard:subscription")
+    checkout = sub_payment.checkout_url
+    if sub_payment.status == SubscriptionPayment.Status.PENDING and checkout and urlsplit(checkout).scheme == "https" \
+            and urlsplit(checkout).hostname in PESAPAL_CHECKOUT_HOSTS:
+        return redirect(checkout)
+    return redirect("dashboard:subscription_payment", pk=sub_payment.pk)
+
+
+@owner_required
+@require_http_methods(["GET"])
+def subscription_payment(request, pk):
+    """Pesapal inamrudisha mmiliki hapa baada ya kulipa; tunamuuliza Pesapal hali halisi."""
+    sub_payment = get_object_or_404(SubscriptionPayment, pk=pk, owner=request.owner)
+    if sub_payment.status == SubscriptionPayment.Status.PENDING:
+        sub_payment = subscriptions.sync_mobile_payment(sub_payment)
+    return render_owner(
+        request, "dashboard/subscription_payment.html", {"sub_payment": sub_payment},
         "subscription", _("Usajili"),
     )
 

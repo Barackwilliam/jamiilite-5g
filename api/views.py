@@ -663,6 +663,13 @@ class AppVersionView(APIView):
             "min_version": release.get("min_version", ""),
             "apk_url": apk_url,
             "size_bytes": release.get("size_bytes", 0),
+            # APK ndogo kwa kila aina ya simu: app mpya inachagua inayolingana na simu yake
+            # (nusu ya ukubwa); app za zamani zinaendelea kutumia `apk_url` (APK ya pamoja).
+            "apks": {
+                abi: {"url": request.build_absolute_uri(item["url"]) if item["url"].startswith("/") else item["url"],
+                      "size_bytes": item["size_bytes"]}
+                for abi, item in (release.get("apks") or {}).items()
+            },
             # Nini kipya: app ya zamani inaonyesha hii kwenye karatasi ya kusasisha.
             "notes": release_notes(release, "sw" if request.headers.get("Accept-Language", "").lower().startswith("sw") else "en"),
             "download_page": request.build_absolute_uri(reverse("pages:app")),

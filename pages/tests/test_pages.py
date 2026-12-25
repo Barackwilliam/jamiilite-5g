@@ -44,7 +44,7 @@ class LandingLanguageTests(TestCase):
         for name, text in [
             ("pages:home", "by itself."),
             ("pages:mahitaji", "Which router do you have right now?"),
-            ("pages:mwongozo", "Connect your router in 7 steps"),
+            ("pages:mwongozo", "Connect your router in 6 steps"),
         ]:
             with self.subTest(name):
                 response = self.client.get(reverse(name) + "?lang=en")

@@ -102,3 +102,25 @@ class PayLimitTests(TestCase):
         self.assertContains(response, "Maombi mengi", status_code=429)
         self.assertEqual(Payment.objects.count(), 3)
         self.assertEqual(self.pay(phone="0754000111").status_code, 302)
+
+
+class CloudflareClientIpTests(TestCase):
+    def request(self, forwarded, cf=None):
+        from django.test import RequestFactory
+        meta = {"HTTP_X_FORWARDED_FOR": forwarded}
+        if cf is not None:
+            meta["HTTP_CF_CONNECTING_IP"] = cf
+        return RequestFactory().get("/", **meta)
+
+    @override_settings(JAMIILITE_PROXY_HOPS=1, JAMIILITE_TRUST_CLOUDFLARE=True)
+    def test_real_ip_behind_cloudflare(self):
+        self.assertEqual(ratelimit.client_ip(self.request("41.59.1.2, 104.16.0.5", cf="41.59.1.2")), "41.59.1.2")
+
+    @override_settings(JAMIILITE_PROXY_HOPS=1, JAMIILITE_TRUST_CLOUDFLARE=True)
+    def test_header_is_ignored_without_cloudflare(self):
+        # Ombi la moja kwa moja (onrender.com) haliwezi kujifanya kuwa IP nyingine.
+        self.assertEqual(ratelimit.client_ip(self.request("41.59.1.2", cf="8.8.8.8")), "41.59.1.2")
+
+    @override_settings(JAMIILITE_PROXY_HOPS=1, JAMIILITE_TRUST_CLOUDFLARE=False)
+    def test_can_be_switched_off(self):
+        self.assertEqual(ratelimit.client_ip(self.request("41.59.1.2, 104.16.0.5", cf="41.59.1.2")), "104.16.0.5")

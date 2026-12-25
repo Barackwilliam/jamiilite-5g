@@ -6,6 +6,7 @@ Salio lisipotosha, mauzo mapya yanasimama, lakini vocha zilizokwisha kuuzwa
 zinaendelea kufanya kazi hadi ziishe.
 """
 
+import logging
 from datetime import timedelta
 
 from django.core.exceptions import ValidationError
@@ -15,8 +16,13 @@ from django.utils.translation import gettext as _
 
 from core import config
 
-from .models import LedgerEntry, SubscriptionCharge
+
+from .models import LedgerEntry, SubscriptionCharge, SubscriptionPayment
+from .providers import get_provider
+from .providers.base import PaymentRequestResult
 from .wallet import balance, lock_owner
+
+logger = logging.getLogger(__name__)
 
 PERIOD = timedelta(days=30)
 
@@ -86,3 +92,93 @@ def ensure_active(owner, now=None):
         return False
     owner.refresh_from_db()
     return owner.has_active_subscription(now)
+
+
+# --- Kulipia ada kwa simu (Pesapal) ---------------------------------------------------
+
+MOBILE_PENDING_TIMEOUT = timedelta(minutes=30)
+MOBILE_CHECK_EVERY = timedelta(seconds=5)
+
+
+def start_mobile_payment(owner, months, phone):
+    """Anzisha malipo ya ada kwa simu. Yakithibitishwa, usajili unaongezwa wenyewe."""
+    provider = get_provider()
+    sub_payment = SubscriptionPayment.objects.create(
+        owner=owner, months=months, amount=config.current().monthly_fee * months,
+        phone=phone, provider=provider.name,
+    )
+    try:
+        result = provider.request_subscription_payment(sub_payment)
+    except Exception as exc:  # Mtoa huduma hakujibu: malipo yasibaki "yanasubiri".
+        logger.exception("Ombi la malipo ya ada %s limeshindwa", sub_payment.pk)
+        result = PaymentRequestResult(error=_("Imeshindwa kuwasiliana na mtoa huduma wa malipo. Jaribu tena.") + f" ({type(exc).__name__})")
+    if result.error:
+        sub_payment.status = SubscriptionPayment.Status.FAILED
+        sub_payment.failure_reason = result.error[:255]
+        sub_payment.save(update_fields=["status", "failure_reason"])
+        return sub_payment
+    sub_payment.provider_reference = result.reference
+    sub_payment.checkout_url = result.checkout_url
+    sub_payment.save(update_fields=["provider_reference", "checkout_url"])
+    if result.confirmed:
+        confirm_mobile_payment(sub_payment.pk)
+        sub_payment.refresh_from_db()
+    return sub_payment
+
+
+def confirm_mobile_payment(sub_payment_id, now=None):
+    """Malipo ya ada yamethibitishwa: ongeza usajili. Salama kuitwa mara nyingi."""
+    now = now or timezone.now()
+    with transaction.atomic():
+        sub_payment = SubscriptionPayment.objects.select_for_update().get(pk=sub_payment_id)
+        if sub_payment.status == SubscriptionPayment.Status.PAID:
+            return sub_payment
+        owner = lock_owner(sub_payment.owner)
+        period_end = _extend(owner, sub_payment.months, now)
+        sub_payment.charge = SubscriptionCharge.objects.create(
+            owner=owner, months=sub_payment.months, amount=sub_payment.amount,
+            source=SubscriptionCharge.Source.MOBILE, period_end=period_end,
+        )
+        sub_payment.status = SubscriptionPayment.Status.PAID
+        sub_payment.paid_at = now
+        sub_payment.save(update_fields=["charge", "status", "paid_at"])
+        return sub_payment
+
+
+def sync_mobile_payment(sub_payment, throttle=True, now=None):
+    """Muulize mtoa huduma hali ya malipo ya ada; kiasi na sarafu lazima vilingane."""
+    now = now or timezone.now()
+    if sub_payment.status == SubscriptionPayment.Status.PAID:
+        return sub_payment
+    if throttle and sub_payment.last_checked_at and now - sub_payment.last_checked_at < MOBILE_CHECK_EVERY:
+        return sub_payment
+    SubscriptionPayment.objects.filter(pk=sub_payment.pk).update(last_checked_at=now)
+    provider = get_provider()
+    if provider.name != sub_payment.provider:
+        return sub_payment
+    try:
+        result = provider.check_status(sub_payment)
+    except Exception:
+        logger.exception("Kukagua malipo ya ada %s kumeshindwa", sub_payment.pk)
+        return sub_payment
+    if result is None or result.state == "pending":
+        if (sub_payment.status == SubscriptionPayment.Status.PENDING
+                and now - sub_payment.created_at > MOBILE_PENDING_TIMEOUT):
+            SubscriptionPayment.objects.filter(pk=sub_payment.pk, status=SubscriptionPayment.Status.PENDING).update(
+                status=SubscriptionPayment.Status.FAILED, failure_reason=_("Muda wa kuthibitisha malipo umeisha."),
+            )
+    elif result.state == "paid":
+        if result.amount != sub_payment.amount or (result.currency and result.currency != "TZS"):
+            logger.error("Malipo ya ada %s: kiasi %s %s hakilingani na %s TZS",
+                         sub_payment.pk, result.amount, result.currency, sub_payment.amount)
+        else:
+            confirm_mobile_payment(sub_payment.pk, now=now)
+            if result.confirmation:
+                SubscriptionPayment.objects.filter(pk=sub_payment.pk).update(confirmation_code=result.confirmation[:100])
+    elif sub_payment.status == SubscriptionPayment.Status.PENDING:
+        SubscriptionPayment.objects.filter(pk=sub_payment.pk, status=SubscriptionPayment.Status.PENDING).update(
+            status=SubscriptionPayment.Status.FAILED,
+            failure_reason=(result.reason or _("Malipo hayakukamilika."))[:255],
+        )
+    sub_payment.refresh_from_db()
+    return sub_payment

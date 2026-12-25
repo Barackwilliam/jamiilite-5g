@@ -5,6 +5,7 @@ na kumtumia mtu maombi ya malipo yasiyoisha.
 Hesabu zinakaa kwenye database ili gunicorn workers wote waone hesabu moja.
 """
 
+import ipaddress
 import random
 from datetime import timedelta
 from functools import wraps
@@ -20,16 +21,47 @@ from core.models import RateLimit
 PRUNE_CHANCE = 0.01
 
 
+# Anwani za Cloudflare (https://www.cloudflare.com/ips/). Ombi linalofika kutoka hapa limepita
+# Cloudflare, na Cloudflare inaandika IP halisi ya mteja kwenye CF-Connecting-IP.
+CLOUDFLARE_NETWORKS = tuple(ipaddress.ip_network(net) for net in (
+    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22", "141.101.64.0/18",
+    "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22", "198.41.128.0/17",
+    "162.158.0.0/15", "104.16.0.0/13", "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
+    "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32", "2405:8100::/32",
+    "2a06:98c0::/29", "2c0f:f248::/32",
+))
+
+
+def is_cloudflare(ip):
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    return any(address in net for net in CLOUDFLARE_NETWORKS)
+
+
 def client_ip(request):
     """
     IP ya mtumiaji. Nyuma ya proxy (Render), anwani ya kweli ni ile ambayo proxy
     yetu iliiona: ya mwisho kwenye X-Forwarded-For. Za mwanzo mtu anaweza kuziandika mwenyewe.
+
+    Domain iko nyuma ya Cloudflare: anwani hiyo ikiwa ya Cloudflare, IP ya mteja ni
+    CF-Connecting-IP. Ombi la moja kwa moja (onrender.com) haliwezi kuighushi, kwa sababu
+    anwani ambayo Render iliiona si ya Cloudflare.
     """
     hops = settings.JAMIILITE_PROXY_HOPS
     forwarded = [p.strip() for p in request.META.get("HTTP_X_FORWARDED_FOR", "").split(",") if p.strip()]
     if hops and len(forwarded) >= hops:
-        return forwarded[-hops][:45]
-    return request.META.get("REMOTE_ADDR", "")[:45]
+        seen = forwarded[-hops][:45]
+    else:
+        seen = request.META.get("REMOTE_ADDR", "")[:45]
+    if settings.JAMIILITE_TRUST_CLOUDFLARE and is_cloudflare(seen):
+        real = request.META.get("HTTP_CF_CONNECTING_IP", "").strip()
+        try:
+            return str(ipaddress.ip_address(real))[:45]
+        except ValueError:
+            pass
+    return seen
 
 
 def is_blocked(key, limit, now=None):

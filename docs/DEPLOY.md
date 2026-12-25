@@ -173,26 +173,32 @@ moja kwa moja, kisha vocha inatoka na mteja anaunganishwa.
 - **Majaribio mengi yanazuiwa:**
   - Kuingia: namba moja inapewa majaribio 5 kwa dakika 15, na IP moja 30.
   - Kujisajili: akaunti 10 kwa saa kutoka IP moja.
-  - `/admin/`: majaribio 20 kwa dakika 15.
+  - Django admin (`/control/django-admin/`, au `DJANGO_ADMIN_PATH`): majaribio 20 kwa dakika 15.
   - Kitufe cha "Lipa": namba moja inapewa maombi 3 kwa dakika 5.
 
   IP inasomwa kutoka `X-Forwarded-For` kwa kuzingatia `JAMIILITE_PROXY_HOPS`. Kwa Render
-  chaguo-msingi ni `1`, na hakuna haja ya kuigusa.
+  chaguo-msingi ni `1`, na hakuna haja ya kuigusa. Ombi likipita Cloudflare (anwani ya Cloudflare),
+  IP ya mteja inasomwa kutoka `CF-Connecting-IP` (`JAMIILITE_TRUST_CLOUDFLARE`, chaguo-msingi `True`).
 - **Mstari wa usanidi ukivuja:** Routers → router → **Badilisha siri**, kisha bandika mstari mpya.
 
 ---
 
 ## Kusasisha mfumo
 
-Render inajisasisha yenyewe kila code mpya inapoingia `main`. Routers hazihitaji kitu.
+Render inajisasisha yenyewe kila PR inapounganishwa kwenye `main` (`autoDeployTrigger: commit`
+kwenye `render.yaml`). Routers hazihitaji kitu.
 Kama mabadiliko yanagusa usanidi wa router, kwenye superadmin chagua router → **Weka upya usanidi**.
 
 ---
 
 ## Kabla ya wateja halisi ⚠️
 
-- **Malipo halisi ni kupitia Pesapal** (angalia "Hatua 7"). Mpaka hapo, `PAYMENT_PROVIDER=sandbox`
-  inampa kila mteja vocha **bila kulipa**: ni kwa majaribio tu.
+- **Malipo halisi ni kupitia Pesapal** (angalia "Hatua 7"). Production inatumia `pesapal` kwa
+  chaguo-msingi; `sandbox` (vocha **bila kulipa**) ni ya kompyuta ya developer tu.
+- **Ada ya mwezi kwa simu:** mmiliki anaweza kulipia usajili kwa Pesapal (Dashboard › Usajili),
+  na usajili unaongezwa wenyewe malipo yakithibitishwa.
+- **Malipo yaliyorudishwa (chargeback):** IPN ya Pesapal ikiripoti REVERSED, mauzo yanaondolewa
+  kwenye salio la mmiliki na vocha inaisha.
 - **Free tier haina uhakika wa 100%.** Wamiliki wakianza kulipa, Render Starter
   (takriban $7 kwa mwezi) inapendekezwa.
 - **Mteja anasubiri sekunde chache** baada ya kulipa, mpaka router ipokee vocha

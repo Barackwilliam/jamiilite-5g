@@ -126,6 +126,25 @@ class PesapalProvider(PaymentProvider):
             reference=body.get("order_tracking_id", ""), checkout_url=body.get("redirect_url", ""),
         )
 
+    def request_subscription_payment(self, sub_payment):
+        callback = settings.JAMIILITE_PUBLIC_URL.rstrip("/") + reverse(
+            "dashboard:subscription_payment", args=[sub_payment.pk]
+        )
+        phone = sub_payment.phone
+        local_phone = "0" + phone[3:] if phone.startswith("255") else phone
+        body = _call("POST", "/Transactions/SubmitOrderRequest", {
+            "id": str(sub_payment.pk),
+            "currency": "TZS",
+            "amount": sub_payment.amount,
+            "description": f"JamiiLite 5G · miezi {sub_payment.months} · {sub_payment.owner.business_name}"[:100],
+            "callback_url": callback,
+            "notification_id": ipn_id(),
+            "billing_address": {"phone_number": local_phone, "country_code": "TZ", "email_address": ""},
+        }, token=access_token())
+        return PaymentRequestResult(
+            reference=body.get("order_tracking_id", ""), checkout_url=body.get("redirect_url", ""),
+        )
+
     def check_status(self, payment):
         if not payment.provider_reference:
             return PaymentStatusResult(state="pending")
@@ -134,7 +153,7 @@ class PesapalProvider(PaymentProvider):
             token=access_token(), timeout=STATUS_TIMEOUT,
         )
         code = int(body.get("status_code") or 0)
-        state = {COMPLETED: "paid", FAILED: "failed", REVERSED: "failed"}.get(code, "pending")
+        state = {COMPLETED: "paid", FAILED: "failed", REVERSED: "reversed"}.get(code, "pending")
         if str(body.get("merchant_reference", "")) not in ("", str(payment.pk)):
             logger.error("Pesapal: malipo %s yana merchant_reference tofauti", payment.pk)
             state = "pending"

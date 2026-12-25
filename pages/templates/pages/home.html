@@ -35,7 +35,7 @@
   <ul class="wrap lp-facts">
     <li><b>{% translate "Dakika 5" %}</b><span>{% translate "kuunganisha router" %}</span></li>
     <li><b>24/7</b><span>{% translate "inauza hata ukiwa umelala" %}</span></li>
-    <li><b>Tsh {{ monthly_fee }}</b><span>{% translate "kwa mwezi, bila kamisheni" %}</span></li>
+    <li><b>Tsh {{ monthly_fee }}</b><span>{% if sale_fee_percent %}{% blocktranslate with n=sale_fee_percent %}kwa mwezi, + ada ya malipo {{ n }}%{% endblocktranslate %}{% else %}{% translate "kwa mwezi, bila kamisheni" %}{% endif %}</span></li>
     <li><b>{% blocktranslate count days=trial_days %}Siku {{ days }}{% plural %}Siku {{ days }}{% endblocktranslate %}</b><span>{% translate "za kujaribu bure" %}</span></li>
   </ul>
 </section>

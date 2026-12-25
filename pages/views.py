@@ -102,6 +102,7 @@ class PublicPage(CachedPublicPage, TemplateView):
             monthly_fee=f"{fee:,}",
             monthly_fee_value=fee,
             trial_days=cfg.trial_days,
+            sale_fee_percent=cfg.sale_fee_percent,
             daily_fee=f"{math.ceil(fee / 30):,}",
             example_package_price=f"{EXAMPLE_PACKAGE_PRICE:,}",
             breakeven_packages=math.ceil(fee / EXAMPLE_PACKAGE_PRICE),
@@ -208,7 +209,6 @@ def robots_txt(request):
         "User-agent: *",
         # Maeneo ya ndani, ya routers na ya malipo hayana maana kwenye matokeo ya utafutaji.
         "Disallow: /control/",
-        "Disallow: /admin/",
         "Disallow: /r/",
         "Disallow: /p/",
         "Disallow: /api/",

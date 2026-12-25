@@ -1,0 +1,21 @@
+{% extends "ui/app_base.html" %}
+{% load i18n ui_tags %}
+
+{% block head %}{% if sub_payment.status == "pending" %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+
+{% block content %}
+<section class="card">
+  {% if sub_payment.status == "paid" %}
+    <div class="card-head"><h2>{% translate "Asante! Malipo yamepokelewa" %}</h2><span class="pill pill-good">{% translate "Imelipwa" %}</span></div>
+    <p>{% blocktranslate count n=sub_payment.months with amount=sub_payment.amount|tsh %}Umelipia mwezi {{ n }} ({{ amount }}). Usajili wako umeongezwa.{% plural %}Umelipia miezi {{ n }} ({{ amount }}). Usajili wako umeongezwa.{% endblocktranslate %}</p>
+  {% elif sub_payment.status == "pending" %}
+    <div class="card-head"><h2>{% translate "Tunasubiri uthibitisho wa malipo" %}</h2><span class="pill pill-info">{% translate "Inasubiri" %}</span></div>
+    <p class="muted">{% translate "Ukurasa huu unajisasisha wenyewe. Ukishathibitisha kwa PIN, subiri sekunde chache." %}</p>
+    {% if sub_payment.checkout_url %}<p><a class="btn btn-ghost" href="{{ sub_payment.checkout_url }}">{% translate "Rudi kwenye ukurasa wa kulipia" %}</a></p>{% endif %}
+  {% else %}
+    <div class="card-head"><h2>{% translate "Malipo hayakukamilika" %}</h2><span class="pill pill-bad">{% translate "Imeshindwa" %}</span></div>
+    <p class="muted">{{ sub_payment.failure_reason }}</p>
+  {% endif %}
+  <p><a class="btn btn-primary" href="{% url 'dashboard:subscription' %}">{% translate "Rudi kwenye usajili" %}</a></p>
+</section>
+{% endblock %}
