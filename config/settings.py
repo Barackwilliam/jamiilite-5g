@@ -269,7 +269,8 @@ STORAGES = {
 # "sandbox" inathibitisha malipo papo hapo bila pesa halisi. Ni kwa majaribio
 # tu, kwa hiyo inakataliwa DEBUG ikiwa False, isipokuwa
 # ALLOW_SANDBOX_PAYMENTS=True imewekwa wazi.
-PAYMENT_PROVIDER = os.environ.get("PAYMENT_PROVIDER", "sandbox")
+# Production inatumia Pesapal halisi kwa chaguo-msingi; sandbox ni ya DEBUG (kompyuta ya developer) tu.
+PAYMENT_PROVIDER = os.environ.get("PAYMENT_PROVIDER", "sandbox" if DEBUG else "pesapal")
 ALLOW_SANDBOX_PAYMENTS = env_bool("ALLOW_SANDBOX_PAYMENTS", DEBUG)
 
 # Pesapal (PAYMENT_PROVIDER=pesapal). Keys zinapatikana kwenye akaunti ya Pesapal ya biashara.
@@ -308,6 +309,12 @@ JAMIILITE_CHECKIN_SECONDS = max(5, int(os.environ.get("JAMIILITE_CHECKIN_SECONDS
 # Idadi ya proxies mbele ya server (Render = 1). IP ya mtumiaji inasomwa kutoka X-Forwarded-For
 # kulingana na hii, kwa ajili ya kuzuia majaribio mengi. 0 = tumia REMOTE_ADDR moja kwa moja.
 JAMIILITE_PROXY_HOPS = int(os.environ.get("JAMIILITE_PROXY_HOPS", "0" if DEBUG else "1"))
+# Cloudflare iko mbele ya domain: ombi likifika kupitia anwani ya Cloudflare, IP ya mteja
+# inasomwa kutoka CF-Connecting-IP (Cloudflare inaiandika upya, mteja hawezi kuighushi).
+JAMIILITE_TRUST_CLOUDFLARE = env_bool("JAMIILITE_TRUST_CLOUDFLARE", True)
+
+# Django admin haiko kwenye /admin/ (anwani ambayo kila bot inajaribu). Super Admin anaifikia kutoka /control/.
+DJANGO_ADMIN_PATH = os.environ.get("DJANGO_ADMIN_PATH", "control/django-admin/").strip("/") + "/"
 # Hosts za ziada ambazo mteja anaruhusiwa kuzifikia kabla ya kulipa, mfano
 # ukurasa wa malipo wa mtoa huduma: "checkout.example.co.tz,api.example.co.tz".
 JAMIILITE_WALLED_GARDEN_EXTRA = env_list("JAMIILITE_WALLED_GARDEN_EXTRA")
@@ -336,7 +343,7 @@ JAMIILITE_VOUCHER_SITE = os.environ.get("JAMIILITE_VOUCHER_SITE", "wifi.jamiitek
 # --- Biashara ya JamiiLite -----------------------------------------------------
 # Ada ya mmiliki kwa mwezi, na siku za majaribio bure kwa mmiliki mpya.
 JAMIILITE_MONTHLY_FEE = int(os.environ.get("JAMIILITE_MONTHLY_FEE", "10000"))
-JAMIILITE_TRIAL_DAYS = int(os.environ.get("JAMIILITE_TRIAL_DAYS", "14"))
+JAMIILITE_TRIAL_DAYS = int(os.environ.get("JAMIILITE_TRIAL_DAYS", "30"))
 # Asilimia inayokatwa kwenye kila mauzo kufidia ada za mtoa huduma wa malipo
 # (Selcom/AzamPay...). 0 = mmiliki anapata kiasi chote.
 JAMIILITE_SALE_FEE_PERCENT = int(os.environ.get("JAMIILITE_SALE_FEE_PERCENT", "0"))

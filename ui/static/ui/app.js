@@ -187,14 +187,15 @@ document.querySelectorAll("[data-stepper]").forEach(function (stepper) {
 
 /* Usajili: kitufe kinaonyesha kiasi cha mpango uliochaguliwa. */
 (function () {
-  var form = document.querySelector("[data-plan-form]");
-  var button = form && form.querySelector("[data-plan-button]");
-  if (!button) return;
-  var label = button.querySelector("span");
-  function sync() {
-    var picked = form.querySelector("input[name=months]:checked");
-    if (picked) label.textContent = button.dataset.label.replace("%(amount)s", picked.dataset.price);
-  }
-  form.addEventListener("change", sync);
-  sync();
+  document.querySelectorAll("[data-plan-form]").forEach(function (form) {
+    var button = form.querySelector("[data-plan-button]");
+    if (!button) return;
+    var label = button.querySelector("span");
+    function sync() {
+      var picked = form.querySelector("input[name=months]:checked");
+      if (picked) label.textContent = button.dataset.label.replace("%(amount)s", picked.dataset.price);
+    }
+    form.addEventListener("change", sync);
+    sync();
+  });
 })();

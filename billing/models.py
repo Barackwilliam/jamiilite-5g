@@ -23,6 +23,8 @@ class Payment(models.Model):
         PENDING = "pending", _("Inasubiri")
         PAID = "paid", _("Imelipwa")
         FAILED = "failed", _("Imeshindwa")
+        # Pesapal ilirudisha pesa kwa mteja baada ya kulipwa (mfano chargeback ya kadi).
+        REVERSED = "reversed", _("Imerudishwa")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     router = models.ForeignKey(
@@ -194,6 +196,7 @@ class LedgerEntry(models.Model):
 
     class Kind(models.TextChoices):
         SALE = "sale", _("Mauzo")
+        SALE_REVERSAL = "sale_reversal", _("Mauzo yamerudishwa")
         SUBSCRIPTION = "subscription", _("Ada ya mwezi")
         WITHDRAWAL = "withdrawal", _("Kutoa pesa")
         WITHDRAWAL_REVERSAL = "withdrawal_reversal", _("Kutoa pesa kumerudishwa")
@@ -260,6 +263,7 @@ class SubscriptionCharge(models.Model):
     class Source(models.TextChoices):
         BALANCE = "balance", _("Kutoka kwenye salio")
         CASH = "cash", _("Pesa taslimu / nje ya mfumo")
+        MOBILE = "mobile", _("Kwa simu (Pesapal)")
 
     owner = models.ForeignKey(
         "core.Owner", on_delete=models.PROTECT, related_name="subscription_charges", verbose_name="mmiliki"
@@ -280,3 +284,50 @@ class SubscriptionCharge(models.Model):
 
     def __str__(self):
         return f"{self.owner} - miezi {self.months}"
+
+
+class SubscriptionPayment(models.Model):
+    """
+    Mmiliki analipia ada ya mwezi kwa simu (Pesapal), hata kama salio lake halitoshi.
+    Malipo yakithibitishwa na mtoa huduma, usajili unaongezwa wenyewe.
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", _("Inasubiri")
+        PAID = "paid", _("Imelipwa")
+        FAILED = "failed", _("Imeshindwa")
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(
+        "core.Owner", on_delete=models.PROTECT, related_name="subscription_payments", verbose_name="mmiliki"
+    )
+    months = models.PositiveSmallIntegerField("miezi", default=1)
+    amount = models.PositiveIntegerField("kiasi (Tsh)")
+    phone = models.CharField("namba ya simu", max_length=12)
+    status = models.CharField("hali", max_length=10, choices=Status.choices, default=Status.PENDING)
+    provider = models.CharField("mtoa huduma", max_length=30)
+    provider_reference = models.CharField("kumbukumbu ya mtoa huduma", max_length=100, blank=True)
+    checkout_url = models.URLField("ukurasa wa kulipia", max_length=500, blank=True)
+    confirmation_code = models.CharField("namba ya muamala", max_length=100, blank=True)
+    failure_reason = models.CharField("sababu ya kushindwa", max_length=255, blank=True)
+    last_checked_at = models.DateTimeField("ilikaguliwa mwisho", null=True, blank=True)
+    charge = models.OneToOneField(
+        SubscriptionCharge, on_delete=models.PROTECT, null=True, blank=True, related_name="mobile_payment"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "malipo ya ada kwa simu"
+        verbose_name_plural = "malipo ya ada kwa simu"
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["provider", "provider_reference"],
+                condition=~models.Q(provider_reference=""),
+                name="subpayment_provider_reference_unique",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.owner} - Tsh {self.amount:,} ({self.get_status_display()})"

@@ -89,3 +89,39 @@ class AppReleaseTests(TestCase):
         default_storage.save(MANIFEST_PATH, ContentFile(b"{not json"))
         with self.assertLogs("api.release", level="WARNING"):
             self.assertEqual(latest_release(), {})
+
+
+@override_settings(
+    JAMIILITE_APP_VERSION="",
+    MEDIA_URL="/media/",
+    STORAGES={
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    },
+)
+class SplitApkTests(TestCase):
+    def setUp(self):
+        self.media = tempfile.TemporaryDirectory()
+        self.addCleanup(self.media.cleanup)
+        override = override_settings(MEDIA_ROOT=self.media.name)
+        override.enable()
+        self.addCleanup(override.disable)
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def test_version_lists_small_apk_per_phone_type(self):
+        manifest = {"version": "1.5.0", "build": 20, "apk_path": "app/all.apk", "size_bytes": 30,
+                    "apks": {"arm64-v8a": {"path": "app/arm64.apk", "size_bytes": 14},
+                             "armeabi-v7a": {"path": "app/arm.apk", "size_bytes": 12},
+                             "x86": {"path": "app/x86.apk"}}}
+        default_storage.save(MANIFEST_PATH, ContentFile(json.dumps(manifest).encode()))
+        data = APIClient().get(reverse("api:app_version")).json()
+        self.assertTrue(data["apk_url"].endswith("/media/app/all.apk"))
+        self.assertEqual(sorted(data["apks"]), ["arm64-v8a", "armeabi-v7a"])
+        self.assertTrue(data["apks"]["arm64-v8a"]["url"].endswith("/media/app/arm64.apk"))
+        self.assertEqual(data["apks"]["armeabi-v7a"]["size_bytes"], 12)
+
+    def test_old_manifest_has_no_split_apks(self):
+        manifest = {"version": "1.4.1", "build": 14, "apk_path": "app/all.apk", "size_bytes": 30}
+        default_storage.save(MANIFEST_PATH, ContentFile(json.dumps(manifest).encode()))
+        self.assertEqual(APIClient().get(reverse("api:app_version")).json()["apks"], {})

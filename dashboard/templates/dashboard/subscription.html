@@ -41,10 +41,38 @@
         </label>
       </div>
       {% if balance < monthly_fee %}
-        <p class="muted small">{% translate "Salio halitoshi. Unaweza pia kulipa kupitia WhatsApp ya JamiiLite." %}</p>
+        <p class="muted small">{% translate "Salio halitoshi. Lipia kwa simu hapa chini." %}</p>
       {% else %}
         <button type="submit" class="btn btn-primary btn-block btn-tall" data-plan-button data-label="{% translate 'Lipia %(amount)s' %}">{% icon "check" 18 %} <span>{% translate "Lipia" %}</span></button>
       {% endif %}
+    </form>
+  </section>
+
+  <section class="card plan-pay" id="lipa-kwa-simu">
+    <div class="card-head"><h2>{% translate "Lipia kwa simu" %}</h2><span class="muted small">Airtel Money · Mixx by Yas · Visa</span></div>
+    <form method="post" class="form-stack" data-plan-form>
+      {% csrf_token %}
+      <input type="hidden" name="pay_with" value="mobile">
+      <div class="tiles plan-tiles">
+        <label class="tile">
+          <input type="radio" name="months" value="1" data-price="{{ monthly_fee|tsh }}" checked>
+          <span class="tile-check" aria-hidden="true">{% icon "check" 12 %}</span>
+          <span class="tile-name">{% translate "Mwezi 1" %}</span>
+          <span class="tile-price">{{ monthly_fee|tsh }}</span>
+        </label>
+        <label class="tile">
+          <input type="radio" name="months" value="3" data-price="{{ fee_3|tsh }}">
+          <span class="tile-check" aria-hidden="true">{% icon "check" 12 %}</span>
+          <span class="tile-name">{% translate "Miezi 3" %}</span>
+          <span class="tile-price">{{ fee_3|tsh }}</span>
+        </label>
+      </div>
+      <div class="field">
+        <label for="pay-phone">{% translate "Namba ya simu" %}</label>
+        <input type="tel" id="pay-phone" name="phone" value="{{ pay_phone }}" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" required>
+      </div>
+      <p class="muted small">{% translate "Utathibitisha kwenye ukurasa wa Pesapal. Malipo yakikamilika, usajili unaongezwa wenyewe." %}</p>
+      <button type="submit" class="btn btn-primary btn-block btn-tall" data-plan-button data-label="{% translate 'Lipa %(amount)s kwa simu' %}">{% icon "check" 18 %} <span>{% translate "Lipa kwa simu" %}</span></button>
     </form>
   </section>
 </div>

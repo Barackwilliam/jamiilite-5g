@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import LedgerEntry, Payment, SubscriptionCharge, Voucher, Withdrawal
+from .models import LedgerEntry, Payment, SubscriptionCharge, SubscriptionPayment, Voucher, Withdrawal
 
 
 @admin.register(Payment)
@@ -53,3 +53,12 @@ class SubscriptionChargeAdmin(admin.ModelAdmin):
     search_fields = ("owner__business_name",)
     list_select_related = ("owner",)
     readonly_fields = ("owner", "months", "amount", "source", "period_end", "created_at", "created_by")
+
+
+@admin.register(SubscriptionPayment)
+class SubscriptionPaymentAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "owner", "months", "amount", "status", "provider")
+    list_filter = ("status", "provider")
+    search_fields = ("owner__business_name", "phone", "provider_reference")
+    list_select_related = ("owner",)
+    readonly_fields = ("id", "created_at", "paid_at", "charge")

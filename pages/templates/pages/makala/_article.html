@@ -19,7 +19,7 @@
 
   <aside class="article-cta">
     <p class="article-cta-title">Anza kuuza WiFi yako leo</p>
-    <p>Siku {{ trial_days }} za majaribio bure, kisha Tsh {{ monthly_fee }} kwa mwezi. Hakuna kamisheni kwenye mauzo yako.</p>
+    <p>Siku {{ trial_days }} za majaribio bure, kisha Tsh {{ monthly_fee }} kwa mwezi. {% if sale_fee_percent %}Ada ya malipo ni {{ sale_fee_percent }}% ya kila mauzo, kufidia gharama za mtandao wa malipo.{% else %}Hakuna kamisheni kwenye mauzo yako.{% endif %}</p>
     <div class="article-cta-actions">
       <a class="btn btn-primary" href="{% url 'dashboard:signup' %}">Anza bure</a>
       <a class="btn btn-ghost" href="{% url 'pages:mahitaji' %}">Ona mahitaji</a>
