@@ -5156,3 +5156,33 @@ msgstr "Bank"
 
 msgid "Usajili umefungwa kwa sasa. Wasiliana nasi."
 msgstr "Sign-ups are closed for now. Contact us."
+
+msgid "Biashara yako ya WiFi, mfukoni mwako."
+msgstr "Your WiFi business, right in your pocket."
+
+msgid "Uza. Unganisha. Lipwa. Rudia."
+msgstr "Sell. Connect. Get paid. Repeat."
+
+msgid "Fungua akaunti yako"
+msgstr "Open your account"
+
+msgid "Ingia kuona mauzo ya WiFi yako."
+msgstr "Log in to see your WiFi sales."
+
+msgid "Fupi mno"
+msgstr "Too short"
+
+msgid "Imara"
+msgstr "Strong"
+
+msgid "Angalau herufi 8"
+msgstr "At least 8 characters"
+
+msgid "Utaingia kwa namba hii"
+msgstr "You'll log in with this number"
+
+msgid "Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."
+msgid_plural ""
+"Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."
+msgstr[0] "Takes less than a minute. %(days)s day free first, no card."
+msgstr[1] "Takes less than a minute. %(days)s days free first, no card."

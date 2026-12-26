@@ -26,8 +26,8 @@ class LanguageTests(TestCase):
 
     def test_browser_language_used_before_login(self):
         response = self.client.get(reverse("dashboard:login"), HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
-        self.assertContains(response, "Log in to your dashboard")
-        self.assertContains(self.client.get(reverse("dashboard:login")), "Ingia kwenye dashboard yako")
+        self.assertContains(response, "Log in to see your WiFi sales.")
+        self.assertContains(self.client.get(reverse("dashboard:login")), "Ingia kuona mauzo ya WiFi yako.")
 
     def test_owner_choice_beats_browser(self):
         owner = make_owner(language="sw")
