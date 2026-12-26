@@ -94,6 +94,8 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - `JAMIILITE_APP_TOKEN_DAYS`: siku ambazo token ya app inadumu (30)
 - `FIREBASE_SERVICE_ACCOUNT`: JSON ya service account ya Firebase kwa arifa (push) za app; tupu = zimezimwa
 - `JAMIILITE_APP_VERSION`, `JAMIILITE_APP_MIN_VERSION`, `JAMIILITE_APP_APK_URL`: hiari, zinashinda `app/latest.json` ya Supabase (dharura tu)
+- `JAMIILITE_TRUST_CLOUDFLARE` (True): soma IP ya mteja kutoka `CF-Connecting-IP` ombi likitoka Cloudflare
+- `DJANGO_ADMIN_PATH` (`control/django-admin/`): anwani ya Django admin
 - `RADIUS_PUBLIC_ADDRESS`, `RADIUS_REQUIRE_MESSAGE_AUTHENTICATOR`: RADIUS (tu kama AUTH_MODE si local)
 
 ## 🧭 Maamuzi muhimu
@@ -116,6 +118,8 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Udhibiti wa router kutoka app (kata mteja, muda wa bure, WiFi, kasi, jina) ni foleni ya `RouterCommand` inayotekelezwa kwenye check-in (~sekunde 10), kwa sababu router iko nyuma ya NAT na haipokei miunganisho kutoka nje; kila amri iko ndani ya `:parse` + on-error ili kosa moja lisivunje vocha.
 - Ukurasa wa `/app/` unaeleza kwa utulivu kila ujumbe wa Android (Chrome, ruhusa, Play Protect) kwa michoro ya HTML/CSS, si picha za simu halisi, kwa sababu maneno yanatofautiana kwa simu na michoro inatafsirika; picha halisi za app ziko `static/img/app/*.webp` (540px).
 - Mwongozo unaelekeza app rasmi ya MikroTik ya simu (Play Store) kwanza na Winbox kama mbadala, kwa sababu wamiliki wengi hawana kompyuta.
+- Router ya MikroTik (RouterOS 7.15+) ni lazima: ndiyo inayopokea mstari wa usanidi (ukurasa wa vifurushi, vocha, kukata). Router za 4G (Huawei, ZTE) na Access Point kama Cudy AX3000 haziwezi kuchukua nafasi yake; zinatumika tu kuleta intaneti (kabla ya ether1) au kupanua WiFi (baada ya MikroTik, AP mode, DHCP imezimwa, WiFi bila password). Mbadala wa vifaa vichache: MikroTik yenye LTE ndani (Chateau LTE, hAP ax lite LTE6).
+- Ada ya mwezi inalipwa kwa simu moja kwa moja (si salio), kwa sababu mmiliki mpya hana mauzo bado; pesa haipiti kwenye salio lake.
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
@@ -136,24 +140,30 @@ Imekamilika:
 - API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, live, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
-- App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app
+- App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; toleo 1.5.0 (build 15) liko hewani tangu 2026-12-26, APK ndogo za arm64 (~MB 19.6) na arm (~MB 17.2) kwa sasisho, ya pamoja (~MB 34) kwa website
 - Ukurasa wa `/app/` (premium): simu zenye picha halisi za app, ruhusa 4, hatua 7 za kusakinisha zenye michoro ya dirisha la Android na kitufe cha kugusa, maswali; homepage ina kitufe na sehemu ya app, menyu ina "App"
 - Mwongozo `/mwongozo/` hatua 8 kama PDF, kwa picha halisi za app ya MikroTik (`static/img/mikrotik/*.webp`): kuingia, Quick Setup › MAIN MENU, RouterOS 7.15+, Terminal; kitufe cha Play Store
 - Wasifu kwa API (`PATCH me/`): jina, namba, lugha na logo (WebP 256px, fomu ile ile ya dashboard)
+- Malipo ya production ni Pesapal kwa chaguo-msingi (sandbox ni DEBUG tu); `render.yaml` ina `autoDeployTrigger: commit`
+- Ada ya mwezi kwa simu (`SubscriptionPayment`, Dashboard › Usajili): Pesapal ikithibitisha, usajili unaongezwa wenyewe
+- Malipo yaliyorudishwa (REVERSED) kwenye IPN: mauzo yanaondolewa kwenye salio (`sale_reversal`) na vocha inaisha
+- IP ya mteja nyuma ya Cloudflare inasomwa kutoka `CF-Connecting-IP` (anwani ya Cloudflare tu); Django admin iko `/control/django-admin/`
 
 Inaendelea:
 - Majaribio ya malipo halisi (Airtel/Mixx) kwa wateja wa kwanza
 
 ## 🐛 Bugs zinazojulikana
 - Render Free inalala baada ya dakika 15: mtu wa kwanza anasubiri sekunde 30–60.
+- Codemagic haianzi build yenyewe PR ya app ikiunganishwa (webhook ya GitHub haijaunganishwa ingawa `codemagic.yaml` ina trigger ya push): kwa sasa build inaanzishwa kwa API (`POST /builds`, workflow `android-release`, branch `main`).
 - Cloudflare "Managed robots.txt" inaongeza `Content-Signal`, SEO inabaki 92 mpaka izimwe.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 1. Jaribu udhibiti wa router (kata, muda, WiFi, kasi) kwenye MikroTik halisi (hAP lite na hAP ax)
-2. Toa app 1.4.1 (kichupo cha Live, karatasi mpya ya sasisho); thibitisha arifa, logo na udhibiti wa router kwenye simu halisi
-3. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
-4. Jaribio la malipo halisi kwa Airtel Money na Mixx
-5. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
-6. Backup za kila wiki na Sentry
+2. Thibitisha app 1.5.0 kwenye simu halisi: sasisho dogo (APK ya arm64/arm), arifa ya toleo, kulipa usajili kwa simu, logo na udhibiti wa router
+3. Unganisha webhook ya GitHub kwenye Codemagic (Settings › Webhooks) ili build zianze zenyewe kila merge ya `main`
+4. Kuondoa usingizi wa Render (Starter au UptimeRobot kwa `/healthz/` kila dakika 5)
+5. Jaribio la malipo halisi kwa Airtel Money na Mixx
+6. Zima "Manage robots.txt" ya Cloudflare; thibitisha Google Search Console na Bing
+7. Backup za kila wiki na Sentry
 
-Ilisasishwa mwisho: 2026-12-13 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-26 (Claude ataisasisha kila update).

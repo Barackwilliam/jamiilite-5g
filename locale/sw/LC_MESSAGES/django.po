@@ -4931,6 +4931,95 @@ msgid "App"
 msgstr "App"
 
 msgid ""
+"Hatua 6 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa michoro "
+"inayosogea."
+msgstr ""
+"Hatua 6 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa michoro "
+"inayosogea."
+
+msgid "Unganisha router yako kwa hatua 6"
+msgstr "Unganisha router yako kwa hatua 6"
+
+msgid "Hatua ya 1 kati ya 6"
+msgstr "Hatua ya 1 kati ya 6"
+
+msgid "Hatua ya 2 kati ya 6"
+msgstr "Hatua ya 2 kati ya 6"
+
+msgid "Hatua ya 3 kati ya 6"
+msgstr "Hatua ya 3 kati ya 6"
+
+msgid "Hatua ya 4 kati ya 6"
+msgstr "Hatua ya 4 kati ya 6"
+
+msgid "Hatua ya 5 kati ya 6"
+msgstr "Hatua ya 5 kati ya 6"
+
+msgid "Hatua ya 6 kati ya 6"
+msgstr "Hatua ya 6 kati ya 6"
+
+#, python-format
+msgid "kwa mwezi, + ada ya malipo %(n)s%%"
+msgstr "kwa mwezi, + ada ya malipo %(n)s%%"
+
+msgid "Imerudishwa"
+msgstr "Imerudishwa"
+
+msgid "Mauzo yamerudishwa"
+msgstr "Mauzo yamerudishwa"
+
+msgid "Kwa simu (Pesapal)"
+msgstr "Kwa simu (Pesapal)"
+
+msgid "Pesa imerudishwa kwa mteja."
+msgstr "Pesa imerudishwa kwa mteja."
+
+msgid "Salio halitoshi. Lipia kwa simu hapa chini."
+msgstr "Salio halitoshi. Lipia kwa simu hapa chini."
+
+msgid "Lipia kwa simu"
+msgstr "Lipia kwa simu"
+
+#, python-format
+msgid "Lipa %(amount)s kwa simu"
+msgstr "Lipa %(amount)s kwa simu"
+
+msgid ""
+"Utathibitisha kwenye ukurasa wa Pesapal. Malipo yakikamilika, usajili "
+"unaongezwa wenyewe."
+msgstr ""
+"Utathibitisha kwenye ukurasa wa Pesapal. Malipo yakikamilika, usajili "
+"unaongezwa wenyewe."
+
+msgid "Maombi mengi ya malipo. Subiri dakika chache, kisha ujaribu tena."
+msgstr "Maombi mengi ya malipo. Subiri dakika chache, kisha ujaribu tena."
+
+#, python-format
+msgid "Umelipia mwezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+msgid_plural "Umelipia miezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+msgstr[0] "Umelipia mwezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+msgstr[1] "Umelipia miezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+
+msgid "Tunasubiri uthibitisho wa malipo"
+msgstr "Tunasubiri uthibitisho wa malipo"
+
+msgid ""
+"Ukurasa huu unajisasisha wenyewe. Ukishathibitisha kwa PIN, subiri sekunde "
+"chache."
+msgstr ""
+"Ukurasa huu unajisasisha wenyewe. Ukishathibitisha kwa PIN, subiri sekunde "
+"chache."
+
+msgid "Rudi kwenye ukurasa wa kulipia"
+msgstr "Rudi kwenye ukurasa wa kulipia"
+
+msgid "Malipo hayakukamilika"
+msgstr "Malipo hayakukamilika"
+
+msgid "Rudi kwenye usajili"
+msgstr "Rudi kwenye usajili"
+
+msgid ""
 "Hatua 8 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa picha "
 "halisi za app ya MikroTik."
 msgstr ""

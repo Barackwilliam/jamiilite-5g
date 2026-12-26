@@ -8,7 +8,7 @@ ukiisha.
 
 ## Hali ya sasa
 
-- **Wamiliki, routers na vifurushi** kupitia admin panel (`/admin/`)
+- **Wamiliki, routers na vifurushi** kupitia Super Admin (`/control/`)
 - **Ukurasa wa kulipia** kwa Kiswahili kwa kila router: `/p/<kitambulisho>/`
 - **Malipo ya majaribio (sandbox)**: kila malipo yanafanikiwa papo hapo, kisha mteja anapewa vocha
 - **RADIUS server** (`python manage.py radius_server`): MikroTik inauliza mfumo huu kama vocha ni halali
@@ -39,7 +39,7 @@ python manage.py runserver
 ```
 
 Fungua `http://127.0.0.1:8000/p/demo/` kuona ukurasa wa kulipia, na
-`http://127.0.0.1:8000/admin/` kwa usimamizi.
+`http://127.0.0.1:8000/control/` kwa usimamizi (Django admin: `/control/django-admin/`).
 
 Bila `DATABASE_URL`, na `DEBUG=True`, mfumo unatumia SQLite. Bila keys za
 Supabase Storage, picha zinahifadhiwa kwenye folda `media/`.

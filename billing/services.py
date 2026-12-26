@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from api import push
 from core import events
 
-from .models import Payment, Voucher
+from .models import LedgerEntry, Payment, Voucher
 from .providers import get_provider
 from .providers.base import PaymentRequestResult
 
@@ -106,13 +106,21 @@ def expire_if_stale(payment, now=None):
 CHECK_EVERY = timedelta(seconds=5)
 
 
-def sync_with_provider(payment, throttle=True, now=None):
+def sync_with_provider(payment, throttle=True, now=None, check_paid=False):
     """
     Muulize mtoa huduma hali ya malipo yanayosubiri, kisha yathibitishe au yaweke "yameshindwa".
     Kiasi na sarafu lazima vilingane na malipo yetu, vinginevyo hayathibitishwi.
+
+    `check_paid` (IPN ya Pesapal): malipo yaliyokwisha lipwa nayo yanaulizwa, ili pesa
+    iliyorudishwa kwa mteja (chargeback) iondolewe kwenye salio la mmiliki.
     """
     now = now or timezone.now()
+    if payment.status == Payment.Status.REVERSED:
+        return payment
     if payment.status == Payment.Status.PAID:
+        if check_paid:
+            _check_reversal(payment)
+            payment.refresh_from_db()
         return payment
     if throttle and payment.last_checked_at and now - payment.last_checked_at < CHECK_EVERY:
         return payment
@@ -127,7 +135,9 @@ def sync_with_provider(payment, throttle=True, now=None):
         return payment
     if result is None or result.state == "pending":
         return payment
-    if result.state == "paid":
+    if result.state == "reversed" and payment.status == Payment.Status.PAID:
+        reverse_payment(payment.pk, result.reason)
+    elif result.state == "paid":
         if result.amount != payment.amount or (result.currency and result.currency != "TZS"):
             logger.error("Malipo %s: kiasi %s %s hakilingani na %s TZS", payment.pk, result.amount, result.currency, payment.amount)
             return payment
@@ -141,4 +151,53 @@ def sync_with_provider(payment, throttle=True, now=None):
         ):
             events.record(payment.router, events.Kind.PAYMENT_FAILED, mac=payment.client_mac, amount=payment.amount, detail=reason[:160])
     payment.refresh_from_db()
+    return payment
+
+
+def _check_reversal(payment):
+    provider = get_provider()
+    if provider.name != payment.provider:
+        return
+    try:
+        result = provider.check_status(payment)
+    except Exception:
+        logger.exception("Kukagua malipo %s (yaliyolipwa) kumeshindwa", payment.pk)
+        return
+    if result is not None and result.state == "reversed":
+        reverse_payment(payment.pk, result.reason)
+
+
+def reverse_payment(payment_id, reason="", now=None):
+    """
+    Pesa ilirudishwa kwa mteja baada ya kulipwa: ondoa mauzo kwenye salio la mmiliki
+    na umalize vocha yake (router inaiondoa kwenye ripoti inayofuata).
+    Ni salama kuitwa zaidi ya mara moja.
+    """
+    now = now or timezone.now()
+    with transaction.atomic():
+        payment = Payment.objects.select_for_update().select_related("router__owner").get(pk=payment_id)
+        if payment.status != Payment.Status.PAID:
+            return payment
+        payment.status = Payment.Status.REVERSED
+        payment.failure_reason = (reason or _("Pesa imerudishwa kwa mteja."))[:255]
+        payment.save(update_fields=["status", "failure_reason"])
+
+        sale = LedgerEntry.objects.filter(payment=payment).first()
+        if sale is not None and sale.amount:
+            LedgerEntry.objects.create(
+                owner=payment.router.owner,
+                kind=LedgerEntry.Kind.SALE_REVERSAL,
+                amount=-sale.amount,
+                description=f"{payment.package.name} · {payment.phone}"[:200],
+            )
+        voucher = Voucher.objects.filter(payment=payment).first()
+        if voucher is not None and not voucher.is_expired(now):
+            voucher.activated_at = voucher.activated_at or now
+            voucher.expires_at = now
+            voucher.save(update_fields=["activated_at", "expires_at"])
+        events.record(
+            payment.router, events.Kind.PAYMENT_FAILED, mac=payment.client_mac, amount=payment.amount,
+            detail=payment.failure_reason[:160],
+        )
+    logger.warning("Malipo %s yamerudishwa: %s", payment.pk, payment.failure_reason)
     return payment

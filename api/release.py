@@ -61,7 +61,23 @@ def _from_storage():
         "size_bytes": int(data.get("size_bytes") or 0),
         "released_at": str(data.get("released_at") or ""),
         "notes": _notes(data.get("notes")),
+        "apks": _apks(data.get("apks")),
     }
+
+
+ABIS = ("arm64-v8a", "armeabi-v7a")
+
+
+def _apks(raw):
+    """APK ndogo kwa kila aina ya simu (ABI), kwa sasisho ndani ya app: {"arm64-v8a": {"url", "size_bytes"}}."""
+    if not isinstance(raw, dict):
+        return {}
+    apks = {}
+    for abi in ABIS:
+        item = raw.get(abi)
+        if isinstance(item, dict) and item.get("path"):
+            apks[abi] = {"url": default_storage.url(str(item["path"])), "size_bytes": int(item.get("size_bytes") or 0)}
+    return apks
 
 
 def latest_release():
@@ -75,6 +91,7 @@ def latest_release():
             "size_bytes": 0,
             "released_at": "",
             "notes": {},
+            "apks": {},
         }
     release = cache.get(CACHE_KEY)
     if release is None:

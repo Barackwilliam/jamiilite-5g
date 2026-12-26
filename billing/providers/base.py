@@ -19,7 +19,7 @@ class PaymentRequestResult:
 class PaymentStatusResult:
     """Hali ya malipo kama mtoa huduma anavyoiona."""
 
-    state: str  # "paid", "failed" au "pending"
+    state: str  # "paid", "failed", "pending" au "reversed" (ilirudishwa baada ya kulipwa)
     amount: int = 0
     currency: str = ""
     confirmation: str = ""
@@ -38,6 +38,10 @@ class PaymentProvider:
     name = ""
 
     def request_payment(self, payment) -> PaymentRequestResult:
+        raise NotImplementedError
+
+    def request_subscription_payment(self, sub_payment) -> PaymentRequestResult:
+        """Mmiliki analipia ada ya mwezi kwa simu (`billing.models.SubscriptionPayment`)."""
         raise NotImplementedError
 
     def check_status(self, payment):

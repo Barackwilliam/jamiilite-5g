@@ -22,5 +22,6 @@ urlpatterns = [
     path("dashboard/mauzo/", views.sales, name="sales"),
     path("dashboard/salio/", views.wallet_view, name="wallet"),
     path("dashboard/usajili/", views.subscription, name="subscription"),
+    path("dashboard/usajili/malipo/<uuid:pk>/", views.subscription_payment, name="subscription_payment"),
     path("dashboard/mipangilio/", views.settings_view, name="settings"),
 ]

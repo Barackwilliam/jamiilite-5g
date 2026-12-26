@@ -4927,6 +4927,95 @@ msgid "App"
 msgstr "App"
 
 msgid ""
+"Hatua 6 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa michoro "
+"inayosogea."
+msgstr "6 animated steps to connect your MikroTik router to JamiiLite 5G."
+
+msgid "Unganisha router yako kwa hatua 6"
+msgstr "Connect your router in 6 steps"
+
+msgid "Hatua ya 1 kati ya 6"
+msgstr "Step 1 of 6"
+
+msgid "Hatua ya 2 kati ya 6"
+msgstr "Step 2 of 6"
+
+msgid "Hatua ya 3 kati ya 6"
+msgstr "Step 3 of 6"
+
+msgid "Hatua ya 4 kati ya 6"
+msgstr "Step 4 of 6"
+
+msgid "Hatua ya 5 kati ya 6"
+msgstr "Step 5 of 6"
+
+msgid "Hatua ya 6 kati ya 6"
+msgstr "Step 6 of 6"
+
+#, python-format
+msgid "kwa mwezi, + ada ya malipo %(n)s%%"
+msgstr "a month, + %(n)s%% payment fee"
+
+msgid "Imerudishwa"
+msgstr "Reversed"
+
+msgid "Mauzo yamerudishwa"
+msgstr "Sale reversed"
+
+msgid "Kwa simu (Pesapal)"
+msgstr "By phone (Pesapal)"
+
+msgid "Pesa imerudishwa kwa mteja."
+msgstr "The money was returned to the customer."
+
+msgid "Salio halitoshi. Lipia kwa simu hapa chini."
+msgstr "Your balance is too low. Pay by phone below."
+
+msgid "Lipia kwa simu"
+msgstr "Pay by phone"
+
+#, python-format
+msgid "Lipa %(amount)s kwa simu"
+msgstr "Pay %(amount)s by phone"
+
+msgid ""
+"Utathibitisha kwenye ukurasa wa Pesapal. Malipo yakikamilika, usajili "
+"unaongezwa wenyewe."
+msgstr ""
+"You'll confirm on Pesapal's page. Once paid, your subscription is extended "
+"automatically."
+
+msgid "Maombi mengi ya malipo. Subiri dakika chache, kisha ujaribu tena."
+msgstr "Too many payment requests. Wait a few minutes, then try again."
+
+#, python-format
+msgid "Umelipia mwezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+msgid_plural "Umelipia miezi %(n)s (%(amount)s). Usajili wako umeongezwa."
+msgstr[0] ""
+"You paid for %(n)s month (%(amount)s). Your subscription has been extended."
+msgstr[1] ""
+"You paid for %(n)s months (%(amount)s). Your subscription has been extended."
+
+msgid "Tunasubiri uthibitisho wa malipo"
+msgstr "Waiting for payment confirmation"
+
+msgid ""
+"Ukurasa huu unajisasisha wenyewe. Ukishathibitisha kwa PIN, subiri sekunde "
+"chache."
+msgstr ""
+"This page refreshes by itself. After you confirm with your PIN, wait a few "
+"seconds."
+
+msgid "Rudi kwenye ukurasa wa kulipia"
+msgstr "Back to the payment page"
+
+msgid "Malipo hayakukamilika"
+msgstr "Payment not completed"
+
+msgid "Rudi kwenye usajili"
+msgstr "Back to subscription"
+
+msgid ""
 "Hatua 8 za kuunganisha router yako ya MikroTik na JamiiLite 5G, kwa picha "
 "halisi za app ya MikroTik."
 msgstr ""

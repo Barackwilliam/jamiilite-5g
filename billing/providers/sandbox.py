@@ -10,3 +10,6 @@ class SandboxProvider(PaymentProvider):
 
     def request_payment(self, payment):
         return PaymentRequestResult(reference=f"SBX-{secrets.token_hex(6)}", confirmed=True)
+
+    def request_subscription_payment(self, sub_payment):
+        return PaymentRequestResult(reference=f"SBX-{secrets.token_hex(6)}", confirmed=True)
