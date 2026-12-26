@@ -587,3 +587,27 @@ body::before {
     radial-gradient(1px 1px at 92% 58%, rgba(255, 255, 255, 0.4), transparent 60%);
   -webkit-mask-image: none; mask-image: none;
 }
+
+/* ============================================================
+   Mwongozo: picha halisi za app ya MikroTik ndani ya fremu ya simu
+   ============================================================ */
+.scene-art.scene-shot { display: grid; place-items: center; padding: 16px 12px; }
+.mt-phone {
+  position: relative; margin: 0; width: min(100%, 230px); padding: 6px; border-radius: 22px;
+  background: linear-gradient(160deg, #2a3b5c, #0b1428 55%, #1c2a46);
+  box-shadow: 0 28px 50px -26px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.mt-phone img { display: block; width: 100%; height: auto; border-radius: 16px; background: #fff; }
+.mt-phone-dark img { background: #202838; }
+.mt-hot { position: absolute; border-radius: 8px; outline: 2px solid #F5A623; outline-offset: 1px; pointer-events: none; }
+.mt-hot::before, .mt-hot::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid rgba(245, 166, 35, 0.9); animation: mt-ring 1.8s ease-out infinite; }
+.mt-hot::after { animation-delay: 0.9s; }
+@keyframes mt-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18); } }
+/* Nafasi ni asilimia za picha yenyewe */
+.mt-screen { position: relative; display: block; }
+.mt-hot-login { left: 50%; top: 85.4%; width: 42.4%; height: 9.2%; }
+.mt-hot-menu { left: 12.7%; top: 82.3%; width: 37%; height: 15.3%; }
+.mt-hot-version { left: 38.5%; top: 14.3%; width: 41.5%; height: 6.2%; }
+.mt-hot-prompt { left: 1.5%; top: 70.4%; width: 40%; height: 5.4%; }
+.mt-store { margin-top: 2px; justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .mt-hot::before, .mt-hot::after { animation: none; } }
