@@ -7,6 +7,7 @@ Makosa: `{"errors": {"<sehemu>": "ujumbe", "detail": "ujumbe wa jumla"}}` kwa lu
 | Njia | Ombi | Jibu |
 | --- | --- | --- |
 | `POST auth/login/` | `{phone, password}` | `{token, owner}` · 400 kosa · 403 si mmiliki/amesimamishwa · 429 majaribio mengi |
+| `POST auth/signup/` | `{business_name, phone, password, language}` | 201 `{token, owner, trial_days}` · 400 `{errors: {business_name, phone, password}}` · 403 usajili umefungwa · 429 akaunti nyingi kutoka IP moja |
 | `POST auth/logout/` | `{device?}` | 204 (token inafutwa kwenye vifaa vyote; `device` = token ya FCM ya simu hii, inaacha kupokea arifa) |
 | `GET me/` | – | biashara, lugha, logo, usajili `{state, ends_at, days_left, monthly_fee}`, tangazo, WhatsApp, PDF ya mwongozo |
 | `PATCH me/` | `business_name`, `phone`, `language`, `logo` (multipart, picha ≤ MB 2), `remove_logo`; `password` ikiwa namba inabadilika | wasifu kama `GET me/` |

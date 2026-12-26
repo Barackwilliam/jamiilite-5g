@@ -5155,3 +5155,9 @@ msgid ""
 msgstr ""
 "Tumia app ya MikroTik kwenye simu (fungua <b>Terminal</b>) au Winbox kwenye "
 "kompyuta (bonyeza <b>New Terminal</b>)."
+
+msgid "Benki"
+msgstr "Benki"
+
+msgid "Usajili umefungwa kwa sasa. Wasiliana nasi."
+msgstr "Usajili umefungwa kwa sasa. Wasiliana nasi."

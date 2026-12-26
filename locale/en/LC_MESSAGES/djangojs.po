@@ -166,3 +166,6 @@ msgstr "1 customer"
 #: ui/static/ui/live.js:395
 msgid "wateja %(n)s"
 msgstr "%(n)s customers"
+
+msgid "Benki (mfano)"
+msgstr "Bank (demo)"

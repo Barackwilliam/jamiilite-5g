@@ -17,7 +17,7 @@ FIRST_LOAD = 15  # matukio ya karibuni ya kujaza log mara ya kwanza
 MAX_BATCH = 150
 MAX_ROUTERS = 30
 
-PROVIDER_LABELS = {"sandbox": _("Malipo (majaribio)"), "pesapal": "Pesapal"}
+PROVIDER_LABELS = {"sandbox": _("Malipo (majaribio)"), "pesapal": _("Benki")}  # mmiliki anaona pesa inakoenda (benki), si jina la mtoa huduma
 
 
 def _mac_tail(mac):

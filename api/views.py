@@ -34,9 +34,10 @@ from billing.models import Payment, Voucher
 from billing.phone import normalize_tz_phone
 from core import config
 from core.models import NetworkEvent, Owner, Package, RouterCommand, generate_provision_token
-from dashboard.forms import DURATION_UNITS, LoginForm, OwnerSettingsForm, PackageForm, RouterForm, VoucherBatchForm, WithdrawForm
+from dashboard.accounts import create_owner_account
+from dashboard.forms import DURATION_UNITS, LoginForm, SignupForm, OwnerSettingsForm, PackageForm, RouterForm, VoucherBatchForm, WithdrawForm
 from dashboard.stats import local_day_start, sales_summary
-from dashboard.views import STARTER_PACKAGES, guide_pdf_url, owner_payments, subscription_status
+from dashboard.views import SIGNUP_LIMIT, STARTER_PACKAGES, guide_pdf_url, owner_payments, subscription_status
 from dashboard.voucher_pdf import render as voucher_pdf_render
 from radius import routeros
 from ui import live as live_data
@@ -129,6 +130,46 @@ class LoginView(APIView):
             token = Token.objects.create(user=form.user)
         translation.activate(owner.language or settings.LANGUAGE_CODE)
         return Response({"token": token.key, "owner": _owner_data(request, owner)})
+
+
+class SignupView(APIView):
+    """Kufungua akaunti ndani ya app: fomu na kikomo vilevile vya website, kisha token papo hapo."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        cfg = config.current()
+        if not cfg.signups_open:
+            return Response({"errors": {"detail": _("Usajili umefungwa kwa sasa. Wasiliana nasi.")}}, status=status.HTTP_403_FORBIDDEN)
+        password = str(request.data.get("password", ""))
+        language = str(request.data.get("language", ""))
+        data = {
+            "business_name": str(request.data.get("business_name", "")),
+            "phone": str(request.data.get("phone", "")),
+            "password1": password,
+            "password2": password,  # app inaonyesha password kwa jicho badala ya kuirudia
+            "language": language if language in dict(settings.LANGUAGES) else "",
+        }
+        limit, window = SIGNUP_LIMIT
+        key = f"signup:ip:{ratelimit.client_ip(request)}"  # kikomo kimoja na website
+        if ratelimit.hit(key, window) > limit:
+            msg = _("Akaunti nyingi zimefunguliwa kutoka hapa. Subiri dakika %(n)s, kisha ujaribu tena.") % {"n": ratelimit.minutes_left(key)}
+            return Response({"errors": {"detail": msg}}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+        form = SignupForm(data)
+        if not form.is_valid():
+            errors = _form_errors(form)
+            if "password1" in errors.data["errors"]:
+                errors.data["errors"]["password"] = errors.data["errors"].pop("password1")
+            errors.data["errors"].pop("password2", None)
+            return errors
+        owner = create_owner_account(
+            form.cleaned_data["business_name"], form.cleaned_data["phone"], password,
+            language=form.cleaned_data["language"] or settings.LANGUAGE_CODE,
+        )
+        token = Token.objects.create(user=owner.user)
+        translation.activate(owner.language)
+        return Response({"token": token.key, "owner": _owner_data(request, owner), "trial_days": cfg.trial_days}, status=status.HTTP_201_CREATED)
 
 
 class LogoutView(OwnerView):
