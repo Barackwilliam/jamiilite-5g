@@ -1,3 +1,5 @@
+import secrets
+
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -169,8 +171,11 @@ class OwnerDataTests(ApiTestCase):
 class SignupTests(TestCase):
     """Kufungua akaunti ndani ya app (`auth/signup/`)."""
 
+    # password ya nasibu kila jaribio, ili kusiwe na password iliyoandikwa kwenye code
+    strong = secrets.token_urlsafe(12) + "-7a"
+
     def post(self, **data):
-        body = {"business_name": "Kariakoo WiFi", "phone": "0713 000 111", "password": "nguvu-sana-77", "language": "sw"}
+        body = {"business_name": "Kariakoo WiFi", "phone": "0713 000 111", "password": self.strong, "language": "sw"}
         body.update(data)
         return APIClient().post(reverse("api:signup"), body, format="json")
 
