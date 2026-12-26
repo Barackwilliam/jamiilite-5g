@@ -1,39 +1,24 @@
 // JamiiLite 5G: kuingia na kujisajili.
-// Simu ya mmiliki inapokea mauzo, password inaweza kuonyeshwa, na nguvu yake inapimwa.
+// Sehemu sahihi zinapata alama, password inaweza kuonyeshwa, na nguvu yake inapimwa.
 (function () {
   "use strict";
 
   var body = document.body;
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var money = function (n) { return Math.round(n).toLocaleString("en-US"); };
 
-  // ---- Matukio kwenye simu ya mmiliki ----
-  var feed = document.querySelector("[data-auth-feed]");
-  var tpl = document.querySelector("[data-auth-events]");
-  var balanceEl = document.querySelector("[data-auth-balance]");
-  if (feed && tpl && balanceEl && !reduceMotion) {
-    var events = Array.prototype.slice.call(tpl.content.children);
-    var balance = parseInt(balanceEl.textContent.replace(/,/g, ""), 10) || 0;
-    var next = 0;
-    var countUp = function (from, to) {
-      var start = performance.now();
-      (function step(now) {
-        var p = Math.min(1, (now - start) / 700);
-        balanceEl.textContent = money(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      })(start);
-      var box = balanceEl.parentNode;
-      box.classList.remove("is-bump"); void box.offsetWidth; box.classList.add("is-bump");
-    };
-    setInterval(function () {
-      if (document.hidden) return;
-      var li = events[next % events.length].cloneNode(true);
-      next += 1;
-      feed.insertBefore(li, feed.firstChild);
-      while (feed.children.length > 2) feed.removeChild(feed.lastChild);
-      var amount = parseInt(li.dataset.amount || "0", 10);
-      if (amount) { countUp(balance, balance + amount); balance += amount; }
-    }, 2800);
+  // ---- Alama ya kijani sehemu ikiwa sahihi (mwongozo tu; server ndiyo inaamua) ----
+  var checks = {
+    id_business_name: function (v) { return v.trim().length >= 2; },
+    id_phone: function (v) { var d = v.replace(/\D/g, ""); return /^0[67]\d{8}$/.test(d) || /^255[67]\d{8}$/.test(d); }
+  };
+  if (document.querySelector(".auth-card form[data-strength]")) {
+    Object.keys(checks).forEach(function (id) {
+      var input = document.getElementById(id);
+      if (!input) return;
+      var field = input.closest(".field");
+      var mark = function () { field.classList.toggle("is-ok", checks[id](input.value) && !field.classList.contains("has-error")); };
+      input.addEventListener("input", function () { field.classList.remove("has-error"); mark(); });
+      mark();
+    });
   }
 
   // ---- Onyesha / ficha password ----

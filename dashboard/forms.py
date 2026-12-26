@@ -48,9 +48,13 @@ class SignupForm(forms.Form):
         label=_("Jina la biashara yako"), max_length=120,
         widget=forms.TextInput(attrs={"placeholder": _("mfano JamiiTek WiFi"), "autocomplete": "organization"}),
     )
-    phone = PhoneField()
-    password1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}))
-    password2 = forms.CharField(label=_("Rudia nenosiri"), widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}))
+    phone = PhoneField(help_text=_("Utaingia kwa namba hii"))
+    password1 = forms.CharField(
+        label=_("Password"),
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password", "placeholder": _("Angalau herufi 8")}),
+    )
+    # Hiari: fomu ina jicho la kuonyesha password badala ya kuirudia; ikitumwa, lazima ilingane.
+    password2 = forms.CharField(label=_("Rudia nenosiri"), required=False, widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}))
     language = LanguageField(required=False)
 
     def clean_phone(self):
@@ -62,7 +66,7 @@ class SignupForm(forms.Form):
     def clean(self):
         cleaned = super().clean()
         p1, p2 = cleaned.get("password1"), cleaned.get("password2")
-        if p1 and p2 and p1 != p2:
+        if p1 and p2 and p1 != p2:  # p2 tupu = fomu mpya isiyoirudia
             self.add_error("password2", _("Password hazilingani."))
         elif p1:
             try:

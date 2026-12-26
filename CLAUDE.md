@@ -121,6 +121,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Router ya MikroTik (RouterOS 7.15+) ni lazima: ndiyo inayopokea mstari wa usanidi (ukurasa wa vifurushi, vocha, kukata). Router za 4G (Huawei, ZTE) na Access Point kama Cudy AX3000 haziwezi kuchukua nafasi yake; zinatumika tu kuleta intaneti (kabla ya ether1) au kupanua WiFi (baada ya MikroTik, AP mode, DHCP imezimwa, WiFi bila password). Mbadala wa vifaa vichache: MikroTik yenye LTE ndani (Chateau LTE, hAP ax lite LTE6).
 - Ada ya mwezi inalipwa kwa simu moja kwa moja (si salio), kwa sababu mmiliki mpya hana mauzo bado; pesa haipiti kwenye salio lake.
 - App inafungua akaunti yenyewe kwa `POST /api/v1/auth/signup/` (fomu `SignupForm` na kikomo cha IP vilevile vya website, inarudisha token), kwa sababu kumpeleka mmiliki kwenye browser kulimpoteza.
+- Kurasa za kujisajili/kuingia za website zinafanana na app: logo ya Muhuri (`static/img/jamiilite-muhuri*.webp`) ndani ya duara la vistari, bila data ya mfano; kujisajili ni sehemu 3 (lugha inatoka kitufe cha EN/SW, `password2` ni hiari na ikitumwa lazima ilingane), kwa sababu mmiliki alitaka fomu fupi isiyo na vitu visivyo na maana.
 - Ramani ya Live inaonyesha "Benki" kwa Pesapal, kwa sababu mmiliki anajali pesa inakoenda, si jina la mtoa huduma.
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 

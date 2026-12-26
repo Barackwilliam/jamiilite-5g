@@ -5161,3 +5161,35 @@ msgstr "Benki"
 
 msgid "Usajili umefungwa kwa sasa. Wasiliana nasi."
 msgstr "Usajili umefungwa kwa sasa. Wasiliana nasi."
+
+msgid "Biashara yako ya WiFi, mfukoni mwako."
+msgstr "Biashara yako ya WiFi, mfukoni mwako."
+
+msgid "Uza. Unganisha. Lipwa. Rudia."
+msgstr "Uza. Unganisha. Lipwa. Rudia."
+
+msgid "Fungua akaunti yako"
+msgstr "Fungua akaunti yako"
+
+msgid "Ingia kuona mauzo ya WiFi yako."
+msgstr "Ingia kuona mauzo ya WiFi yako."
+
+msgid "Fupi mno"
+msgstr "Fupi mno"
+
+msgid "Imara"
+msgstr "Imara"
+
+msgid "Angalau herufi 8"
+msgstr "Angalau herufi 8"
+
+msgid "Utaingia kwa namba hii"
+msgstr "Utaingia kwa namba hii"
+
+msgid "Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."
+msgid_plural ""
+"Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."
+msgstr[0] ""
+"Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."
+msgstr[1] ""
+"Inachukua chini ya dakika moja. Siku %(days)s bure kwanza, bila kadi."

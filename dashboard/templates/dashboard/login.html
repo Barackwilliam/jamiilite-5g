@@ -2,8 +2,8 @@
 {% load i18n %}
 {% block title %}{% translate "Ingia" %}{% endblock %}
 {% block content %}
-  <p class="auth-eyebrow"><span class="auth-dot"></span>{% translate "Karibu tena" %}</p>
-  <h1>{% translate "Ingia kwenye dashboard yako" %}</h1>
+  <h1>{% translate "Karibu tena" %}</h1>
+  <p class="auth-sub">{% translate "Ingia kuona mauzo ya WiFi yako." %}</p>
   <form method="post" class="form-stack" novalidate>
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
