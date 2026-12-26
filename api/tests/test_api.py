@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 from billing import wallet
 from billing.models import LedgerEntry, Payment, Voucher
 from core.tests.factories import make_owner, make_package, make_router
+from core.models import Owner
 
 
 class ApiTestCase(TestCase):
@@ -163,3 +164,36 @@ class OwnerDataTests(ApiTestCase):
         data = APIClient().get(self.url("app_version")).json()
         self.assertEqual(data["latest_version"], "1.2.0")
         self.assertEqual(data["apk_url"], "https://example.test/app.apk")
+
+
+class SignupTests(TestCase):
+    """Kufungua akaunti ndani ya app (`auth/signup/`)."""
+
+    def post(self, **data):
+        body = {"business_name": "Kariakoo WiFi", "phone": "0713 000 111", "password": "nguvu-sana-77", "language": "sw"}
+        body.update(data)
+        return APIClient().post(reverse("api:signup"), body, format="json")
+
+    def test_signup_creates_owner_and_returns_working_token(self):
+        response = self.post()
+        self.assertEqual(response.status_code, 201)
+        owner = Owner.objects.get(user__username="255713000111")
+        self.assertEqual(owner.business_name, "Kariakoo WiFi")
+        self.assertEqual(owner.language, "sw")
+        self.assertIn("trial_days", response.json())
+        client = APIClient()
+        client.credentials(HTTP_AUTHORIZATION=f"Token {response.json()['token']}")
+        self.assertEqual(client.get(reverse("api:me")).status_code, 200)
+
+    def test_existing_phone_and_weak_password_are_refused(self):
+        self.assertEqual(self.post().status_code, 201)
+        errors = self.post(business_name="Nyingine").json()["errors"]
+        self.assertIn("phone", errors)
+        errors = self.post(phone="0713 999 888", password="123").json()["errors"]
+        self.assertIn("password", errors)
+        self.assertNotIn("password2", errors)
+
+    def test_signup_is_rate_limited_per_ip(self):
+        for i in range(10):
+            self.post(phone=f"07130002{i:02d}")
+        self.assertEqual(self.post(phone="0713 000 299").status_code, 429)

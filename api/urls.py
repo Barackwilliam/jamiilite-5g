@@ -6,6 +6,7 @@ app_name = "api"
 
 urlpatterns = [
     path("auth/login/", views.LoginView.as_view(), name="login"),
+    path("auth/signup/", views.SignupView.as_view(), name="signup"),
     path("auth/logout/", views.LogoutView.as_view(), name="logout"),
     path("me/", views.MeView.as_view(), name="me"),
     path("overview/", views.OverviewView.as_view(), name="overview"),

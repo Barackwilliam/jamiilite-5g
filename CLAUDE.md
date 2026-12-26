@@ -120,6 +120,8 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 - Mwongozo unaelekeza app rasmi ya MikroTik ya simu (Play Store) kwanza na Winbox kama mbadala, kwa sababu wamiliki wengi hawana kompyuta.
 - Router ya MikroTik (RouterOS 7.15+) ni lazima: ndiyo inayopokea mstari wa usanidi (ukurasa wa vifurushi, vocha, kukata). Router za 4G (Huawei, ZTE) na Access Point kama Cudy AX3000 haziwezi kuchukua nafasi yake; zinatumika tu kuleta intaneti (kabla ya ether1) au kupanua WiFi (baada ya MikroTik, AP mode, DHCP imezimwa, WiFi bila password). Mbadala wa vifaa vichache: MikroTik yenye LTE ndani (Chateau LTE, hAP ax lite LTE6).
 - Ada ya mwezi inalipwa kwa simu moja kwa moja (si salio), kwa sababu mmiliki mpya hana mauzo bado; pesa haipiti kwenye salio lake.
+- App inafungua akaunti yenyewe kwa `POST /api/v1/auth/signup/` (fomu `SignupForm` na kikomo cha IP vilevile vya website, inarudisha token), kwa sababu kumpeleka mmiliki kwenye browser kulimpoteza.
+- Ramani ya Live inaonyesha "Benki" kwa Pesapal, kwa sababu mmiliki anajali pesa inakoenda, si jina la mtoa huduma.
 - Token ya app inaisha (siku 30), na kutoa pesa au kubadili namba ya kupokea pesa kwenye API kunahitaji password tena, kwa sababu simu ikiibiwa token peke yake isitoshe kuchukua pesa.
 
 ## 📐 Conventions
@@ -137,7 +139,7 @@ Imekamilika:
 - Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
 - Control: mipangilio, tangazo la dhahabu (utepe/fremu), wamiliki, kutoa pesa
 - Cache ya kurasa za nje na mipangilio (server ~200 ms kutoka ~450 ms)
-- API ya app ya simu `/api/v1/` (kuingia, muhtasari, mauzo, live, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
+- API ya app ya simu `/api/v1/` (kuingia, kujisajili, muhtasari, mauzo, live, routers, vifurushi, vocha, salio, toleo la app, simu za arifa)
 - Udhibiti wa router kwa API: wateja walio online, kata (na kumaliza vocha), ongeza muda, WiFi on/off, kasi ya juu ya router (queue `jamiilite-cap`), kubadili jina
 - Arifa (push) za mauzo mapya, kutoa pesa na toleo jipya la app kupitia FCM (`FIREBASE_SERVICE_ACCOUNT` iko Render)
 - App ya Flutter (`jamiilite-app`): skrini zote, sasisho ndani ya app; toleo 1.5.0 (build 15) liko hewani tangu 2026-12-26, APK ndogo za arm64 (~MB 19.6) na arm (~MB 17.2) kwa sasisho, ya pamoja (~MB 34) kwa website

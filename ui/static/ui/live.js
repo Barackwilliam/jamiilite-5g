@@ -195,7 +195,7 @@
     this.routers = names.slice(0, 4).map(function (name, i) {
       return { id: "demo" + i, name: name, owner: _("Mfano"), online: true, clients: 2 + ((i * 3) % 5), seen: Date.now() };
     });
-    this.gateway = _("Pesapal (mfano)");
+    this.gateway = _("Benki (mfano)");
     this.stats = { today_amount: 18500, today_count: 21, accepts: 34, rejects: 2, clients: 0 };
     this.status("demo", _("MFANO"));
     this.layout(true);
