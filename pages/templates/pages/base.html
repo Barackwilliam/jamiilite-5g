@@ -138,6 +138,6 @@
   <script src="{% static 'js/site.js' %}" defer></script>
   {% block scripts %}{% endblock %}
   {# Salamu ya Mwaka Mpya: inapakiwa tarehe 1 Jan 2027 tu (saa za Dar es Salaam) #}
-  {% now "Ymd" as ny_today %}{% if ny_today == "20270101" %}<script src="{% static 'js/newyear.js' %}" data-ny-name="JamiiLite" data-ny-deep="2,11,31" data-ny-btn="#1590c0" data-ny-kick="#1590c0" defer></script>{% endif %}
+  {% now "Ymd" as ny_today %}{% if ny_today >= "20270101" and ny_today <= "20270107" %}<script src="{% static 'js/newyear.js' %}" data-ny-name="JamiiLite" data-ny-deep="2,11,31" data-ny-btn="#1590c0" data-ny-kick="#1590c0" defer></script>{% endif %}
 </body>
 </html>

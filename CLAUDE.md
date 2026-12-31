@@ -135,7 +135,7 @@ Majina tu, bila values. Values zinakaa kwenye Render / `.env` (haiko kwenye git)
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- Salamu ya Mwaka Mpya 2027 (fataki + kadi, SW/EN, mara moja kwa kila kikao, inajifunga baada ya sekunde 8): `static/js/newyear.js`, inapakiwa na `pages/templates/pages/base.html` tu (si portal ya hotspot wala dashboard). Template inaipakia tarehe 1 Jan 2027 tu (saa za EAT), JS inajizima 2 Jan 00:00 EAT; ondoa baada ya siku hiyo.
+- Salamu ya Mwaka Mpya 2027 (fataki + kadi, SW/EN, mara moja kwa kila kikao, inajifunga baada ya sekunde 8): `static/js/newyear.js`, inapakiwa na `pages/templates/pages/base.html` tu (si portal ya hotspot wala dashboard). Template inaipakia tarehe 1-7 Jan 2027 tu (saa za EAT, wiki 1 kwa ombi la mmiliki), JS inajizima 8 Jan 00:00 EAT; ondoa baada ya hapo.
 - Website ya nje (usiku navy, router hero, skyline), SEO, makala, sitemap, picha ya link (og.jpg)
 - Dashboard ya mmiliki, vocha PDF, usajili (siku za bure kutoka control), mwongozo PDF wa kuunganisha
 - Ukurasa wa hotspot mpya: kipima kasi, vichupo, "Maarufu", bei na "Lipa sasa" chini
